@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V2.5</title>
+<title>유성기어 시뮬레이터 V2.6</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1317,6 +1317,9 @@
   .v25-drag{cursor:grab}.v25-drag:active{cursor:grabbing}
   .v25-stage{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
   .v25-stage span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--panel2)}
+  /* V2.6: 정면도·측면도 병렬 (모바일은 세로) */
+  .v26-drawings{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  @media (max-width:760px){.v26-drawings{grid-template-columns:1fr}}
   .mode-main{white-space:normal;overflow:hidden;font-size:13px;
     letter-spacing:-.02em;word-break:keep-all;text-align:center}
   .mode-main span{white-space:normal;margin-right:0;padding:0 18px;
@@ -1372,7 +1375,7 @@
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V2.5",
+  "version": "V2.6",
   "version_date": "2026-12-19",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
   "generated_at_local": "기본값 스냅샷",
@@ -3072,7 +3075,7 @@
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V2.5 · 2026-12-19</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V2.6 · 2026-12-19</span></h1>
     <p>첫 화면은 신규 <b>4단 P2/P3 HEV 컨셉 설계</b>예요. 차량 요구 성능에서 기어비 가능 영역과 제작 가능한 잇수 후보를 찾습니다. A7TR1H 7단은 설계 완료된 레퍼런스로 보존돼요.</p>
   </header>
 
@@ -5980,9 +5983,10 @@
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V2.5 · 2026-12-19 — 4단 P2/P3 통합 설계·최적화(외접 잇수·축간거리·4축 배치) · 과속/후진/피크·SOC 수정 · 7단 레퍼런스 보존</p>
+    <p class="detail-summary">V2.6 · 2026-12-19 — 4단 P2/P3 구현 가능성·축배치 최적화 정확도(치합 판정·필수조건 우선 최적화·P3 합류 토크·축좌표 역설계) · 7단 레퍼런스 보존</p>
     <div class="detail-body" id="changelogBody" hidden>
     <ul class="warn-list">
+      <li><b>V2.6 (2026-12-19)</b> 4단 P2/P3 실제 구현 가능성·축배치 최적화 정확도: (1) 치합 판정 수정 — 요구 중심거리보다 가깝든 멀든 허용오차 초과 탈락, 정상 치합쌍 축방향 치폭 중첩·유효 치폭 검사, 동축 부품 내경·외경·축방향 점유 간섭 검사, meshRows 전부 만족해야 feasible. (2) 패키징 최적화는 간섭·중심거리·폭/높이/전장 필수조건 통과 후보 중에서만 최적 선정(폭 382mm 제한 위반 후보가 best이던 오류 수정), 유효 후보 없으면 최적안 없음+가장 가까운 위반 후보 별도 표시. (3) P3 합류 이후 실제 전달토크: tMain을 합류 전 4AT 출력토크로 정의, Tjoin=T4AT_out+TP3·iP3·ηP3, Ttransfer=Tjoin·iTransfer·ηTransfer로 치합별 Ft/Fr/Fa·굽힘·접촉·베어링 하중 재계산(구동/회생/후진/P3 단독/P2 단독/동시). (4) 축좌표 역설계: 메인·디프 상대좌표 고정 시 두 원 교점으로 트랜스퍼 위치 산출, P3 설치 영역·하우징 외곽·간섭 금지 영역, 축별 X/Y·실제 중심거리·배치각·최소 간극 표시. (5) 통합 최적화: 미정 시 예시 근접 우선 금지 유지, 기어비/P3/FDR/유성·외접 잇수/모듈·헬릭스각/A·B·C/배치각 연계, 첫 유효 배치 중단 없이 복수 유효 후보 비교, 배치각 빠른 30°/일반 15°/정밀 5°(단계 축소)/국부 1°, 비동기·취소. 축배치 정면도·측면도 나란히 표시, 후보 비교에 전체 크기·최소 간극·최대 반력·최소 안전율·차량 성능·예상 질량·제한 만족 추가. 7단 A7TR1H는 설계 완료 레퍼런스로 보존·신규 개발 없음, 4단 예시값은 확정값 아님. JSON v7(v1~v6 호환).</li>
       <li><b>V2.5 (2026-12-19)</b> 신규 4단 P2/P3 초기 컨셉 통합 설계: 변수 상태(확정/탐색/참고/미정)를 탐색에 실제 연동(목표 기어비 미정·참고 시 오차 점수 제외, 축간거리 일부 고정 혼합), P2 상시연결 과속 단수 탈락(180km/h·P2 3000rpm 재현 FAIL), 후진 K0 OPEN·엔진 0·P2/P3 역구동 시나리오, 모터 피크시간·연속정격·배터리 SOC 시간적분(간이 열모델), i1–i4 Heatmap, 외접기어 ZP/ZM/ZT/ZO/ZD 정수 잇수 탐색(ZM 소거 총감속 유지 검증), 축간거리 A/B/C 자동산출·역산 Mode 1~5, 4축 레이아웃·패키징 간섭(XY+Z)·드래그 정면/측면도, Stage 1~7 통합 최적화·구간별 후보 보존·설계안 A/B/C 확장 비교, 7단 레퍼런스 정규화 비교. 7단 A7TR1H는 설계 완료 레퍼런스로 보존·신규 최적화 없음. JSON v6(v1~v5 호환).</li>
       <li><b>V2.4 (2026-12-19)</b> 최우선 목표를 신규 4단 P2/P3 HEV 컨셉 설계로 전환: 첫 화면 4단, 설계 최적화 탭 맨 앞에 컨셉 설계(차량·엔진 곡선·P2/P3·배터리 입력, 변수별 확정/탐색/참고/미정·출처 표시, i1–i4 설계 영역, 차속별 구동력·RPM·배터리 그래프, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 기계 구동/균형/P3 활용 3안, 상위 20·Pareto·탈락 사유, A/B/C·적용/복원). P0 수정: 탐색 스냅샷에 하중·기하·차량 입력 포함(변경 시 취소·적용 차단), 피니언 간극 mm 실제 이끝원 기준, B1 단수별 반력, 베어링 운전점별 재계산(원심력 ∝rpm²), 운전빈도 시간/빈도 택일, 동력 흐름 중립·타이업·K0 개방·P3 단독 구분. 7단 A7TR1H는 설계 완료 레퍼런스로 원본 사양·계산·프리셋을 보존하고 4단 탐색/적용/복원이 7단 상태를 바꾸지 않음을 검증. JSON v5(v1~v4 호환).</li>
       <li><b>V2.3 (2026-12-19)</b> 선행설계 계산 정확도 강화: 헬리컬 외경 β 반영(D<sub>outer</sub>=d<sub>f</sub>+2t<sub>rim</sub>, 362.108mm 재현·340mm 탈락), 기준/작용 피치원·작용 중심거리·동축 검증, A7 표준 무전위 관계 불일치 경고(전위 확인 필요·운동학 유지), 내접 접촉응력 d<sub>1</sub>=피니언 수정(416.815→454.214MPa), 해석 하중 조건 6종 통일과 최대 설계 vs 현재 운전 안전율 병기, JSON V4(목표 기어비 복원·모드/단수/지지/운전빈도/후보), 하우징 반력과 부호합 지표 구분, 축방향 자유물체도 Mode A/B/C 접촉 해석, 하중 전달 경로도, 헬릭스 방향+각도 동시 최적화(32768설계×8단수·Pareto·A/B/C), 운전빈도 누적 수명(P<sub>eq</sub>/L<sub>10</sub>/D).</li>
@@ -5992,7 +5996,7 @@
       <li><b>V1.9 (2026-12-19)</b> A7TR1H 7단 HEV 모드 추가: FRONT 싱글(S1 고정·R1 입력)+MID 더블+REAR 라비뇨, D1~D7·후진(D1 역구동), 2D/ISO 3D, 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름), 레버 선도(고정 스케일), 작동표, 잇수·제원 조절, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건 시트 기준, 토크·회전수 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동.</li>
       <li><b>V1.8 (2026-12-19)</b> 회생 동력 평형 부호 수정(P<sub>out</sub>=P<sub>in</sub>−P<sub>loss</sub>), 하이브리드 경계별 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto, 입력 검증 통합, 마찰요소 독립 설계, 유성기어 강도, 피니언 베어링, 슬립 열해석, 5탭 UI, 검증 강화(PASS/FAIL/WARNING/NOT TESTED), 설정 JSON v3.</li>
       <li><b>V1.7 (2026-12-19)</b> 피니언 배치 직접 계산, 복합 위상 합동조건, 간섭 판정 통합, 모터 4사분면, 손실 개별 on/off, 잇수 최적화, 마찰 용량, 과속, 슬립 에너지, CSV·JSON v2.</li>
-      <li>버전 규칙: 업데이트마다 0.1씩 인상 (다음 V2.6).</li>
+      <li>버전 규칙: 업데이트마다 0.1씩 인상 (다음 V2.7).</li>
     </ul>
     </div>
     </div>
@@ -15452,7 +15456,7 @@
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="유성기어-계산결과-V2.5.csv";
+      a.href=url; a.download="유성기어-계산결과-V2.6.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -16720,8 +16724,8 @@
         (th.spec.massKg*th.spec.cp))<1e-9,
       "ΔT "+fmt(th.dT,2)+"°C · 반복 최고 "+fmt(th.peak,1)+"°C");
     var snap=specSnapshot();
-    add("설정 JSON v3 (v1/v2 불러오기 호환)",
-      snap.version===5&&snap.app_version==="V2.4",
+    add("설정 JSON v7 (v1~v6 불러오기 호환)",
+      snap.version===7&&snap.app_version==="V2.6",
       "version "+snap.version+" · 구버전 파일은 병합 적용");
     /* 최적화 전 단수 피니언 RPM 회귀 (38/102/32 · 42/114/36 · 6000rpm) */
     var saveMaxRpm=adv.opt.maxInputRpm;
@@ -17520,6 +17524,7 @@
       if(typeof verifyV23==="function") verifyV23(add);
       if(typeof verifyV24==="function") verifyV24(add);
       if(typeof verifyV25==="function") verifyV25(add);
+      if(typeof verifyV26==="function") verifyV26(add);
     }catch(err){
       add("교차 검증 실행",false,String(err&&err.message||err));
     }
@@ -17694,7 +17699,7 @@
     });
     return {
       handoff_version:1,
-      version:"V2.5",
+      version:"V2.6",
       version_date:"2026-12-19",
       generated_at:now.toISOString(),
       generated_at_local:now.toLocaleString("ko-KR"),
@@ -18051,7 +18056,7 @@
          detail:"효율·손실(상대동력×μ), P2·P3 성능맵(토크-속도 외피), 변속 과도응답(토크/관성 단계+P3 필) 1차 구현 완료. 후속 후보: 모터 효율맵 등고선 연동, 외접기어·베어링·교반 손실 추가, 변속 모델에 마찰재 슬립·유압 지연·엔진 토크 개입 반영. 우선순위는 사용자가 정한다"}],
       self_check:runSelfCheck(),
       gear_verification:verifyAll(),
-      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1","2026-12-19 V2.1: A7 메인 동력 선도 상시 표시 + 레버 3패널 기본 접힘 아코디언, 스러스트 단면 배치도·방향 화살표·표 방향·벡터 그룹 강조. 다음 V2.2","2026-12-19 V2.2: Codex 검토 계산 오류 수정 — (1) A7 헬릭스 방향과 축력 통합: 공통 MeshForce 엔진(Fa=sh·Ft·tanβ)으로 계산시트 추력·F1~F5·스러스트·단면도·Heatmap·CSV·검증이 같은 부호를 쓰고, 세트 hand 반전 시 해당 축력만 반전·절댓값 유지(기본 F1 +3306N 유지). 기어별 hand 자동 연동 표시. (2) 헬릭스 select JS 오류 수정: adv 이벤트를 [data-adv]로 분리, adv path 검사 추가. (3) A7 음의 손실 수정: Ploss=|Pin|·loss, Pout=Pin−Ploss, 4사분면 판정, 후진 행 추가. (4) 4속 최적화 피니언 최대 RPM 전 단수 운동방정식으로 수정(기본 최대 7046rpm 4단). (5) 최적화 후보 모듈-강도 연동: 후보 전용 제원으로 전 단수 선/피니언/링 굽힘·외접/내접 접촉 평가, 적용/복원에 모듈 포함. (6) 스러스트 Heatmap·베어링 상세·정격 입력, 축방향 평형 모드 A/B(NOT TESTED 명시), 헬릭스 8조합×64조건 자동 비교(적용/복원, 참고용 근사 표시), 요소별 허용 rpm·단수별 운전 rpm 과속 판정, 후진 토크 계수 0.60036 근거 표시·변경 가능. 중복 함수 (effData/optEta/optSetCandidates/runOptSearch/renderOptResults/applyOptResult/advValid/frictionData/buildCsv) 통합, 공통 엔진 GearKinematics/GearTorque/MeshForce/AxialForce/BearingReaction/PowerBalance/GearStrength/Optimization/Validation. 다음 V2.3","2026-12-19 V2.3: GearGeometry/AxialEquilibrium/BearingLife 엔진 추가. 헬리컬 외경 β 반영(Douter=df+2trim, 362.108mm 재현), 작용 중심거리·동축·표준 관계 경고(A7 FRONT/REAR 전위 확인 필요), 내접 접촉 d1=피니언(454.214MPa), 해석 하중 조건 6종 통일+SF 병기, JSON V4(target 복원·모드/단수/지지/운전빈도/후보), 하우징 반력 vs 부호합 지표 구분, Mode A/B/C 자유물체도·접촉 해석, 하중 경로도, 헬릭스 방향+각도 최적화(32768×8, Mode1/2/3, Pareto, A/B/C), 운전빈도 누적 수명. 다음 V2.4","2026-12-19 V2.4: 4단 P2/P3 컨셉 설계 최우선 — 첫 화면 4단, 설계 최적화 탭 맨 앞 컨셉 설계(차량 요구 역산, 변수 상태/출처, i1-i4 영역, 그래프 5종, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 3안 비교, 상위20/Pareto/탈락 사유, A/B/C, 적용/복원). P0: 탐색 스냅샷 전체 의존 입력(변경 취소·적용 차단), 간극 mm 실제 이끝원, B1 단수별 반력(805.263Nm 예시), 베어링 운전점 재계산(원심력 제곱비), 운전빈도 시간/빈도 택일, 동력 흐름 중립/타이업/K0/P3단독 구분·회생 방향. 7단 레퍼런스 보존·상태 불변 검증. JSON v5. 다음 V2.5","2026-12-19 V2.5: 4단 P2/P3 통합 설계·최적화 — 변수 상태 실제 연동(미정/참고 목표 오차 제외·축간거리 혼합 고정), P2/P3 상시연결 과속 기계 가능 판정 후 단수 선택(180km/h P2 3000rpm 전 단수 초과 FAIL), 후진 K0 OPEN 엔진0 P2/P3 역구동, 피크시간·연속·SOC 시간적분 간이 열모델, i1-i4 Heatmap, 외접 ZP/ZM/ZT/ZO/ZD 잇수 탐색(ZM 소거·총감속 유지), 축간거리 A/B/C Mode1~5 역산, 4축 배치·패키징 XY+Z 간섭·드래그 도면, Stage1~7 통합 최적화·구간별 후보 보존·A/B/C 비교, 7단 정규화 레퍼런스. 7단 보존·신규 최적화 금지. JSON v6. 다음 V2.6"],
+      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1","2026-12-19 V2.1: A7 메인 동력 선도 상시 표시 + 레버 3패널 기본 접힘 아코디언, 스러스트 단면 배치도·방향 화살표·표 방향·벡터 그룹 강조. 다음 V2.2","2026-12-19 V2.2: Codex 검토 계산 오류 수정 — (1) A7 헬릭스 방향과 축력 통합: 공통 MeshForce 엔진(Fa=sh·Ft·tanβ)으로 계산시트 추력·F1~F5·스러스트·단면도·Heatmap·CSV·검증이 같은 부호를 쓰고, 세트 hand 반전 시 해당 축력만 반전·절댓값 유지(기본 F1 +3306N 유지). 기어별 hand 자동 연동 표시. (2) 헬릭스 select JS 오류 수정: adv 이벤트를 [data-adv]로 분리, adv path 검사 추가. (3) A7 음의 손실 수정: Ploss=|Pin|·loss, Pout=Pin−Ploss, 4사분면 판정, 후진 행 추가. (4) 4속 최적화 피니언 최대 RPM 전 단수 운동방정식으로 수정(기본 최대 7046rpm 4단). (5) 최적화 후보 모듈-강도 연동: 후보 전용 제원으로 전 단수 선/피니언/링 굽힘·외접/내접 접촉 평가, 적용/복원에 모듈 포함. (6) 스러스트 Heatmap·베어링 상세·정격 입력, 축방향 평형 모드 A/B(NOT TESTED 명시), 헬릭스 8조합×64조건 자동 비교(적용/복원, 참고용 근사 표시), 요소별 허용 rpm·단수별 운전 rpm 과속 판정, 후진 토크 계수 0.60036 근거 표시·변경 가능. 중복 함수 (effData/optEta/optSetCandidates/runOptSearch/renderOptResults/applyOptResult/advValid/frictionData/buildCsv) 통합, 공통 엔진 GearKinematics/GearTorque/MeshForce/AxialForce/BearingReaction/PowerBalance/GearStrength/Optimization/Validation. 다음 V2.3","2026-12-19 V2.3: GearGeometry/AxialEquilibrium/BearingLife 엔진 추가. 헬리컬 외경 β 반영(Douter=df+2trim, 362.108mm 재현), 작용 중심거리·동축·표준 관계 경고(A7 FRONT/REAR 전위 확인 필요), 내접 접촉 d1=피니언(454.214MPa), 해석 하중 조건 6종 통일+SF 병기, JSON V4(target 복원·모드/단수/지지/운전빈도/후보), 하우징 반력 vs 부호합 지표 구분, Mode A/B/C 자유물체도·접촉 해석, 하중 경로도, 헬릭스 방향+각도 최적화(32768×8, Mode1/2/3, Pareto, A/B/C), 운전빈도 누적 수명. 다음 V2.4","2026-12-19 V2.4: 4단 P2/P3 컨셉 설계 최우선 — 첫 화면 4단, 설계 최적화 탭 맨 앞 컨셉 설계(차량 요구 역산, 변수 상태/출처, i1-i4 영역, 그래프 5종, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 3안 비교, 상위20/Pareto/탈락 사유, A/B/C, 적용/복원). P0: 탐색 스냅샷 전체 의존 입력(변경 취소·적용 차단), 간극 mm 실제 이끝원, B1 단수별 반력(805.263Nm 예시), 베어링 운전점 재계산(원심력 제곱비), 운전빈도 시간/빈도 택일, 동력 흐름 중립/타이업/K0/P3단독 구분·회생 방향. 7단 레퍼런스 보존·상태 불변 검증. JSON v5. 다음 V2.5","2026-12-19 V2.5: 4단 P2/P3 통합 설계·최적화 — 변수 상태 실제 연동(미정/참고 목표 오차 제외·축간거리 혼합 고정), P2/P3 상시연결 과속 기계 가능 판정 후 단수 선택(180km/h P2 3000rpm 전 단수 초과 FAIL), 후진 K0 OPEN 엔진0 P2/P3 역구동, 피크시간·연속·SOC 시간적분 간이 열모델, i1-i4 Heatmap, 외접 ZP/ZM/ZT/ZO/ZD 잇수 탐색(ZM 소거·총감속 유지), 축간거리 A/B/C Mode1~5 역산, 4축 배치·패키징 XY+Z 간섭·드래그 도면, Stage1~7 통합 최적화·구간별 후보 보존·A/B/C 비교, 7단 정규화 레퍼런스. 7단 보존·신규 최적화 금지. JSON v6. 다음 V2.6","2026-12-19 V2.6: 4단 구현 가능성·축배치 정확도 — 치합 중심거리 양방향 허용오차 탈락·치폭 중첩/유효치폭·동축 내외경 간섭·meshRows 전부 만족 시 feasible, 패키징 최적화 필수조건 통과 후보 중 최적 선정(폭382 위반 best 오류 수정·유효 없으면 최적안 없음+최근접 위반 별도), P3 합류 토크 Tjoin=T4AT_out+TP3·iP3·ηP3·Ttransfer=Tjoin·iTransfer·ηTransfer(tMain=합류 전 정의·중복 금지·구동/회생/후진/단독/동시 검증), 축좌표 역설계(메인·디프 고정 두 원 교점·P3 영역·하우징/간섭금지), 통합 최적화 복수 유효 후보·모듈/β 변형 연계·배치각 30/15/5/국부1°·취소, 정면/측면도 병렬·후보 비교 확장. 7단 레퍼런스 보존. JSON v7. 다음 V2.7"],
       no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 제원 JSON 내보내기/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V2.1(2026-12-19), 다음 업데이트는 V2.2. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것","탭 내용은 현재 모드 전용: 상세/부품/최적화/검증 탭에 다른 변속기(4속) 패널을 그대로 보여주지 말 것. A7은 A7 전용 패널, 4속은 기존 패널, 그 외 모드는 메인만 지원 안내만 표시하고 각 탭 상단에 현재 모드명을 표시한다","헬릭스-축력 단일 출처: A7 축력은 MeshForce(Fa=sh·Ft·tanβ, a7AxialSign)만 쓴다. fa=ft·tanβ처럼 hand를 빼먹은 식을 다시 만들지 말 것. 세트 hand 반전 시 그 세트 F만 반전·절댓값 유지가 회귀 기준(F1 +3306→−3306N)","동력 부호 규약: Pin=Tin·ωin, Ploss≥0, Pout=Pin−Ploss 전 모델 공통(PowerBalance). lossKw=loss·pinKw처럼 음의 손실을 만들지 말 것. 사분면은 토크·rpm 부호로 판정","최적화 피니언 RPM: 1단/4단 근사식 금지. GearKinematics.cst 전 단수에서 np_rel=−(Zs/Zp)(nS−nC) 최대값+발생 단수를 쓴다(기본 7046rpm 4단, 허용 6000 탈락)","최적화 강도: 후보 모듈을 candidateSpec에 넣어 평가하고 전역 gstr.mn을 후보 평가에 쓰지 말 것. 적용/복원은 잇수·모듈·피니언수·치폭 함께","adv 이벤트 분리: .adv-input/.adv-check/.adv-select는 반드시 [data-adv] 선택자로 붙인다. A7 입력(data-a7hand 등)에 advSet(undefined)가 닿으면 split 오류가 난다","헬릭스 8조합은 참고용 근사: 시트 계수 행렬 재사용이라 지지 경로·접촉 검증 전 최종 권장 확정 금지. 축방향 평형 모드 B는 제원 부족 시 NOT TESTED 유지, 자기검증 PASS 금지","외경은 GearGeometry만: outer=m(Zr+2)+2rim처럼 β를 빼먹지 말 것. Douter=df+2trim, df=mnZr/cosβ+2.5mn (44/43/130·2.5·20°·rim5=362.108mm, 340 허용 탈락이 회귀 기준)","내접 접촉 d1=피니언: 선기어 ds를 내접에 쓰면 σH 8.97% 과소(416.815 vs 454.214MPa). 외접 d1=선, u 정의와 (u±1)/u를 함께 유지","해석 토크 단일 출처 loadBasis(): 최적화·부품·베어링·마찰·CSV가 같은 기준을 쓰고 결과 상단에 표시. 기준이 다르면 SF가 다른 게 정상이며 최대 설계 vs 현재 운전을 병기","JSON V4 전 항목: a7Tab.target·모드/단수·지지 설정·운전빈도·헬릭스 설정·후보 A/B/C 누락 금지. Round-trip(5.21 저장→4.50→복원)이 회귀 기준, 구버전 V1~V3 병합 호환 유지","하우징 반력 명칭 구분: 부호합은 '스러스트 계수 기반 부호합 지표'일 뿐 실제 하우징 반력이 아니다. 실제값은 하우징 직접 지지면 반력 합이며 국부 하중을 함께 본다. 지지 연결 기본값은 예시 모델이라 검증 완료 표시 전에는 실차 경로로 확정 금지","단방향 접촉 인장 금지: AxialEquilibrium은 Fj=max(0,k·p+Fpre)만 허용하고 구속 부족·특이행렬이면 해를 만들지 않는다. 예시 모델 결과를 실차 해석으로 표시하지 말 것","헬릭스 각도 최적화는 참고용: 지지 미검증 시 하우징 목적 비활성, 각도 변경 시 기하·강도·물림률 재계산, Mode2는 mn 재계산. 최종 권장 확정 금지","4단 컨셉 설계가 최우선: 7단은 설계 완료 레퍼런스이며 4단 탐색/적용/복원이 7단 상태(a7/a7Tab)를 바꾸면 안 된다. 7단 토크 분배·스러스트 계수·지지 구조·후진 계수·단수별 하중을 4단에 복사 금지, 선택 항목만 출처와 함께 초기 탐색 범위로 복사","4단 현재값은 예시/회귀 기준: 38/102·42/114·목표 기어비·모듈·P2/P3·FDR·피니언 개수를 확정값으로 고정 금지. 변수마다 확정/탐색/참고/미정과 출처 표시, 미정은 0·임의 PASS 금지","탐색 스냅샷 전체 의존 입력: adv.load/geom 등 하나라도 바뀌면 탐색 취소+이전 결과 적용 차단 (hfStar 1.25→1.40 외경 362.108→362.858 무효화가 회귀 기준)","B1 단수별 반력: 전체 최대토크×k1 금지. 단수별 실제 토크×반력계수, 안전율 1회, P3 토크 합산 금지 (1단200/2단450·k1=102/38·SF1.5 → 805.263Nm)","베어링 운전점 재계산: 합성하중 토크비 확대 금지. Ft/Fa는 토크, 원심력은 m·Rc·ω² (rpm 2배→4배, 무토크 회전 유지, 정지 정하중 분리)","동력 흐름 상태 구분: 중립을 1단으로 대체 금지. K0 개방/P3 단독/중립/타이업/0rpm 구분, 해 미정 이유 표시. 회생은 상류 90kW·η90%→하류 100kW·손실 10kW 방향 유지","P2/P3 과속 기계 판정: 상시 연결 모터는 토크 0이어도 회전 제한 유지, 가능 단수 중에서만 구동력 선택, 전 단수 제한 시 도달 불가·FAIL (i1 3.7/i4 0.73/gp2.2/G3.4/180km/h/P2 3000rpm 재현)","후진 K0 OPEN: 1단 역구동에서 엔진 음의 rpm·토크 금지, 엔진 전달토크 0·P2/P3 역회전만","피크·SOC 시간적분: 피크 허용시간 종료 후 연속 정격 제한, SOC=SOCinit−∫Pbatt dt/Eusable, 간이 열모델 명시","변수 상태 연동: 확정만 고정, 참고/미정 목표 기어비는 오차 점수 제외, 축간거리 미정은 자동산출·일부 고정 혼합 허용, 미정 0·임의 PASS 금지","외접 공유기어 ZM 소거: iP3_total=(ZT·ZD)/(ZP·ZO), ZM 변경 시 iP3·트랜스퍼·FDR·축간거리 변화·총감속 유지가 회귀 기준. ZP/ZT 동일 치형, ZT/ZO 다른 모듈 허용","패키징 간섭 XY+Z 동시: 축방향 분리 부품은 XY 겹침만으로 간섭 판정 금지, 정상 치합쌍은 치합 조건 별도 검증"],
       how_to_continue:[
         "이 파일 하나가 전체 소스다. 수정 후에도 handoff-data 블록과 다운로드 버튼이 유지되는지 확인할 것",
@@ -18301,7 +18306,7 @@
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:6,app_version:"V2.5",
+    return {kind:"planetary-gear-spec",version:7,app_version:"V2.6",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -20297,6 +20302,7 @@
           alpha1:20,alpha2:20,beta1:20,beta2:18,b1:24,b2:32,
           x1:0,x2:0,rimMm:5,maxOuterMm:320,zMin:14,hunting:0,
           tMain:450,allowF:500,allowH:1500,
+          tP3Design:0,etaP3:98,etaTransfer:98,etaDiff:98,
           curZp:20,curZm:60,curZt:72,curZo:24,curZd:72},
         center:{mode:1,aFixed:120,bFixed:120,cFixed:140,
           aMin:80,aMax:170,bMin:90,bMax:190,cMin:100,cMax:210,
@@ -20308,6 +20314,10 @@
           zOutGear:40,zDiffGear:40,zPlanet:-70,zDrum:-140,
           zP2:-260,zP3Motor:190,zBearing:70,meshKeep:1,
           distA:0,distB:0,distC:0,
+          diffFixed:0,diffX:180,diffY:60,
+          p3RegionOn:0,p3XMin:-280,p3XMax:40,p3YMin:-40,p3YMax:280,
+          housingOn:0,hXMin:-340,hXMax:340,hYMin:-280,hYMax:280,
+          noGoOn:0,noGoX:0,noGoY:-240,noGoR:60,
           wW:1,wH:1,wL:1,wVol:1,wOuter:1,wClear:1,wDiff:1},
         searchOpt:{mode:"normal",nI1:9,nI4:7,nGp:5,nG:5}
       },
@@ -21960,6 +21970,10 @@
       v24.inp.ext.curZt=p.extCur[2]; v24.inp.ext.curZo=p.extCur[3];
       v24.inp.ext.curZd=p.extCur[4];
     }
+    if(p.extParams){
+      v24.inp.ext.mn1=p.extParams.mn1;
+      v24.inp.ext.beta1=p.extParams.beta1;
+    }
     if(p.angles){
       v24.inp.layout.th1=p.angles[0];
       v24.inp.layout.th2=p.angles[1];
@@ -22333,8 +22347,8 @@
       before===midPrint&&before===afterPrint,
       "A7 잇수·제원·토크·목표·단수 지문 동일");
     var snap=specSnapshot();
-    add("V2.5 JSON v6 (v1~v5 호환·컨셉 포함)",
-      snap.version===6&&snap.app_version==="V2.5"&&!!snap.v24&&
+    add("V2.6 JSON v7 (v1~v6 호환·컨셉 포함)",
+      snap.version===7&&snap.app_version==="V2.6"&&!!snap.v24&&
       !!snap.v24.inp&&!!snap.v24.inp.ext,
       "version "+snap.version+" · 컨셉·외접·축배치 입력 포함");
     add("V2.4 모바일 가로 넘침",false,
@@ -22422,8 +22436,20 @@
         (Math.abs(y.aErr)+Math.abs(y.ratioErr)*50); });
     return {z1Est:z1est,cands:out.slice(0,8)};
   }
-  function v25ExtEval(teeth){
-    var e=v24.inp.ext, inp=v24.inp;
+  /* V2.6 P3 합류 이후 실제 전달토크.
+     tMain 정의: 합류 전 4AT 출력토크 T4AT_out (메인축 ZM에
+     4단 경로로 들어오는 토크). P3 기여는 여기서 한 번만 더한다.
+       Tjoin     = T4AT_out + TP3·iP3·ηP3
+       Ttransfer = Tjoin·iTransfer·ηTransfer   (ZT/ZO 축 토크)
+       Tdiff     = Ttransfer·iDiff·ηDiff
+     치합 A(ZP↔ZM)는 TP3, B(ZM↔ZT)는 Tjoin, C(ZO↔ZD)는
+     Ttransfer가 실제 전달토크다. 회생(토크·회전 반대 부호)은
+     역방향 손실이라 η로 나눈다. opts: {tP3,t4at,mode,rotSign,
+     mn1,beta1} mode=drive/regen/reverse/p3only/p2only. */
+  function v25ExtEval(teeth,opts){
+    opts=opts||{};
+    var e=Object.assign({},v24.inp.ext,opts.extParams||{});
+    var inp=v24.inp;
     var zp=teeth.zp,zm=teeth.zm,zt=teeth.zt,zo=teeth.zo,zd=teeth.zd;
     var iP3=zm/zp, iTr=zt/zm, iDiff=zd/zo;
     var FDR=iTr*iDiff, iP3Total=(zt*zd)/(zp*zo);
@@ -22440,24 +22466,46 @@
       ZD:v25GearGeom(e.mn2,zd,e.beta2,e.alpha2,e.x2,e.b2,e.rimMm)};
     var maxDia=Math.max(gears.ZP.da,gears.ZM.da,gears.ZT.da,
       gears.ZO.da,gears.ZD.da);
-    /* 치합력: ZP 토크=P3 피크, 메인축 토크=tMain(예시), 이후 전달 */
-    var tZP=inp.p3.tDrive, tMain=e.tMain, tZO=tMain*iTr;
+    var mode=opts.mode||"drive";
+    var rotSign=opts.rotSign||(mode==="reverse"?-1:1);
+    var tP3=opts.tP3!==undefined?opts.tP3
+      :(e.tP3Design>0?e.tP3Design:inp.p3.tDrive);
+    var t4at=opts.t4at!==undefined?opts.t4at:e.tMain;
+    if(mode==="p3only") t4at=0;
+    if(mode==="p2only") tP3=0;
+    if(mode==="regen"||mode==="reverse"){
+      if(opts.tP3===undefined) tP3=-Math.abs(tP3);
+      if(opts.t4at===undefined&&mode==="reverse")
+        t4at=-Math.abs(t4at);
+      if(opts.t4at===undefined&&mode==="regen")
+        t4at=-Math.abs(t4at);
+    }
+    var etaP3=(e.etaP3||98)/100, etaTr=(e.etaTransfer||98)/100,
+        etaDf=(e.etaDiff||98)/100;
+    /* 구동(토크·회전 동부호)이면 η 곱, 회생이면 η로 나눔 */
+    function etaF(t,eta){ return t*rotSign<0?1/eta:eta; }
+    var tJoin=t4at+tP3*iP3*etaF(tP3,etaP3);
+    var tTransfer=tJoin*iTr*etaF(tJoin,etaTr);
+    var tDiff=tTransfer*iDiff*etaF(tTransfer,etaDf);
     function meshForce(tNm,dMm,betaDeg,alphaDeg){
       var ft=2*tNm*1000/Math.max(dMm,1e-9);
       var alphaT=Math.atan(Math.tan(alphaDeg*Math.PI/180)/
         Math.cos(betaDeg*Math.PI/180));
-      return {ft:ft,fr:Math.abs(ft)*Math.tan(alphaT),
-        fa:ft*Math.tan(betaDeg*Math.PI/180)};
+      var fr=Math.abs(ft)*Math.tan(alphaT);
+      var fa=ft*Math.tan(betaDeg*Math.PI/180);
+      return {torque:tNm,ft:ft,fr:fr,fa:fa,
+        resultant:Math.hypot(ft,fr)};
     }
-    var fA=meshForce(tZP,gears.ZP.d,e.beta1,e.alpha1);
-    var fB=meshForce(tMain,gears.ZM.d,e.beta1,e.alpha1);
-    var fC=meshForce(tZO,gears.ZO.d,e.beta2,e.alpha2);
-    /* 간이 강도 (Lewis/Hertz 추정, ISO 6336 정식 아님) */
+    var fA=meshForce(tP3,gears.ZP.d,e.beta1,e.alpha1);
+    var fB=meshForce(tJoin,gears.ZM.d,e.beta1,e.alpha1);
+    var fC=meshForce(tTransfer,gears.ZO.d,e.beta2,e.alpha2);
+    /* 간이 강도 (Lewis/Hertz 추정, ISO 6336 정식 아님).
+       응력은 전달토크 절댓값 기준 — 회생·후진에서도 양수. */
     function strength(ft,b,mn,zSmall,dSmall,u){
       var Y=0.28+12/(zSmall+40);
-      var sigF=ft/(b*mn*Y);
+      var sigF=Math.abs(ft)/(b*mn*Y);
       var sigH=189.8*2.5*Math.sqrt(Math.max(
-        ft/(b*dSmall)*(u+1)/u,0));
+        Math.abs(ft)/(b*dSmall)*(u+1)/u,0));
       return {sigF:sigF,sigH:sigH,sf:e.allowF/Math.max(sigF,1e-9),
         sh:e.allowH/Math.max(sigH,1e-9)};
     }
@@ -22467,6 +22515,20 @@
       Math.min(gears.ZM.d,gears.ZT.d),Math.max(zm,zt)/Math.min(zm,zt));
     var sC=strength(fC.ft,e.b2,e.mn2,Math.min(zo,zd),
       Math.min(gears.ZO.d,gears.ZD.d),Math.max(zo,zd)/Math.min(zo,zd));
+    /* 축별 베어링 하중 재료: 치합 합성력·축력. 같은 축 두 치합의
+       반경 방향 합성은 배치각, 축력 합성은 헬릭스 hand 확정 후라
+       범위(최소~최대)로 제시하고 지지반력으로 단정하지 않는다. */
+    var bearing={
+      p3:{radial:fA.resultant,axial:fA.fa},
+      main:{radialMin:Math.abs(fA.resultant-fB.resultant),
+        radialMax:fA.resultant+fB.resultant,
+        axialMesh:[-fA.fa,fB.fa]},
+      trans:{radialMin:Math.abs(fB.resultant-fC.resultant),
+        radialMax:fB.resultant+fC.resultant,
+        axialMesh:[-fB.fa,fC.fa]},
+      diff:{radial:fC.resultant,axial:-fC.fa}};
+    var maxReaction=Math.max(fA.resultant,fB.resultant,
+      fC.resultant);
     var nWheel=60*(inp.veh.vmax/3.6)/(2*Math.PI*inp.veh.tireR);
     var nMain=FDR*nWheel, nP3=iP3*nMain;
     var nTrans=nMain/iTr, nDiff=nTrans/iDiff;
@@ -22483,7 +22545,12 @@
       gcd:{A:v25Gcd(zp,zm),B:v25Gcd(zm,zt),C:v25Gcd(zo,zd)},
       hunting:v25Gcd(zp,zm)===1&&v25Gcd(zm,zt)===1&&
         v25Gcd(zo,zd)===1,
-      forces:{A:fA,B:fB,C:fC},
+      torques:{mode:mode,tP3:tP3,t4at:t4at,tJoin:tJoin,
+        tTransfer:tTransfer,tDiff:tDiff,etaP3:etaP3,
+        etaTransfer:etaTr,etaDiff:etaDf},
+      forces:{A:fA,B:fB,C:fC},bearing:bearing,
+      maxReaction:maxReaction,
+      extParams:{mn1:e.mn1,beta1:e.beta1},
       strength:{A:sA,B:sB,C:sC,
         sf:Math.min(sA.sf,sB.sf,sC.sf),
         sh:Math.min(sA.sh,sB.sh,sC.sh)},
@@ -22525,8 +22592,8 @@
         ok:ok,note:note};
     });
   }
-  function v25ExtSearch(targetGp,targetG,cap){
-    var e=v24.inp.ext, inp=v24.inp;
+  function v25ExtSearch(targetGp,targetG,cap,extParams){
+    var e=Object.assign({},v24.inp.ext,extParams||{}), inp=v24.inp;
     cap=cap||20;
     var step=inp.searchOpt.mode==="fast"?2:1;
     var diffPairs=[];
@@ -22585,7 +22652,7 @@
       inp.searchOpt.mode==="precise"?1500:700);
     for(var li=0;li<evalCap;li++){
       var c=light[li];
-      var ev=v25ExtEval(c);
+      var ev=v25ExtEval(c,{extParams:extParams});
       if(ev.maxDia>e.maxOuterMm){ rej("최대 외경"); continue; }
       if(Math.min(c.zp,c.zm,c.zt,c.zo,c.zd)<e.zMin){
         rej("최소 잇수"); continue; }
@@ -22606,7 +22673,8 @@
     var picked=[], seen={};
     results.forEach(function(ev){
       var bin=Math.round(ev.A/25)+"/"+Math.round(ev.B/25)+"/"+
-        Math.round(ev.C/25);
+        Math.round(ev.C/25)+"/"+Math.round(ev.iP3*2)+"/"+
+        Math.round(ev.FDR*2);
       if(!seen[bin]){ seen[bin]=1; picked.push(ev); }
     });
     results.forEach(function(ev){
@@ -22617,49 +22685,114 @@
       note:"경량 후보 "+light.length+"개 중 상위 "+evalCap+
         "개 정밀 평가 (미탐색 영역 있음)"};
   }
+  /* V2.6 축배치 판정.
+     - 요구 중심거리보다 가깝든 멀든 허용오차 초과면 탈락
+     - 정상 치합쌍도 축방향 치폭 중첩 검사 (유효 치폭)
+     - 동축 부품은 내경·외경·축방향 점유구간으로 간섭 검사
+       (한쪽 외경이 상대 내경 안에 간극을 두고 들어가면 중첩 허용)
+     - meshRows 전부 만족 + 간섭 없음 + 크기/영역 제한 만족일
+       때만 feasible. 위반량은 violation으로 수치화해 최근접
+       위반 후보 선정에 쓴다.
+     좌표 모드: 기본은 각도+중심거리, diffFixed(또는 축간거리
+     Mode 5)면 메인·디프 상대좌표 고정 + 두 원 교점으로
+     트랜스퍼 위치 산출. P3 설치 영역·하우징 외곽·간섭 금지
+     영역은 켜진 경우에만 필수조건으로 검사한다. */
   function v25LayoutEval(ev,angles){
     var L=v24.inp.layout;
-    var th1=(angles?angles.th1:L.th1)*Math.PI/180;
-    var th2=(angles?angles.th2:L.th2)*Math.PI/180;
-    var th3=(angles?angles.th3:L.th3)*Math.PI/180;
+    var th1in=angles?angles.th1:L.th1;
+    var th2in=angles?angles.th2:L.th2;
+    var th3in=angles?angles.th3:L.th3;
+    var th1=th1in*Math.PI/180, th2=th2in*Math.PI/180,
+        th3=th3in*Math.PI/180;
     var A=L.distA>0?L.distA:ev.A, B=L.distB>0?L.distB:ev.B;
     var C=L.distC>0?L.distC:ev.C;
     var main={x:0,y:0};
     var p3={x:A*Math.cos(th1),y:A*Math.sin(th1)};
-    var trans={x:B*Math.cos(th2),y:B*Math.sin(th2)};
-    var diff={x:trans.x+C*Math.cos(th3),y:trans.y+C*Math.sin(th3)};
+    var trans,diff,coordNote="";
+    var diffFixed=!!L.diffFixed||v24.inp.center.mode===5;
+    if(diffFixed){
+      diff={x:L.diffX,y:L.diffY};
+      /* 두 원 교점: |T-main|=B, |T-diff|=C */
+      var dx=diff.x, dy=diff.y, d=Math.hypot(dx,dy);
+      if(d<1e-9||d>B+C||d<Math.abs(B-C)){
+        /* 교점 없음: 메인에서 디프 방향 B 지점에 두고
+           중심거리 불일치로 탈락시킨다 (임의 해 생성 금지) */
+        var ux=d<1e-9?1:dx/d, uy=d<1e-9?0:dy/d;
+        trans={x:B*ux,y:B*uy};
+        coordNote="메인-디프 거리 "+fmt(d,1)+"mm에서 B "+fmt(B,1)+
+          "·C "+fmt(C,1)+" 교점 없음 — 배치 불가능";
+      }else{
+        var a=(B*B-C*C+d*d)/(2*d);
+        var h=Math.sqrt(Math.max(B*B-a*a,0));
+        var xm=a*dx/d, ym=a*dy/d;
+        var s1={x:xm-h*dy/d,y:ym+h*dx/d};
+        var s2={x:xm+h*dy/d,y:ym-h*dx/d};
+        /* 입력 배치각 th2에 가까운 쪽 교점 선택 */
+        function angDiff(pt){
+          var dd=Math.atan2(pt.y,pt.x)*180/Math.PI-th2in;
+          return Math.abs(((dd+540)%360)-180);
+        }
+        trans=angDiff(s1)<=angDiff(s2)?s1:s2;
+        coordNote="메인·디프 좌표 고정 · 두 원 교점으로 트랜스퍼 산출";
+      }
+    }else{
+      trans={x:B*Math.cos(th2),y:B*Math.sin(th2)};
+      diff={x:trans.x+C*Math.cos(th3),y:trans.y+C*Math.sin(th3)};
+    }
     var shafts={p3:p3,main:main,trans:trans,diff:diff};
     var e=v24.inp.ext;
-    function part(name,shaft,r,zc,zw,meshWith){
+    function part(name,shaft,r,rIn,zc,zw,meshWith){
       return {name:name,shaft:shaft,x:shafts[shaft].x,
-        y:shafts[shaft].y,r:r,z0:zc-zw/2,z1:zc+zw/2,
+        y:shafts[shaft].y,r:r,rIn:rIn||0,z0:zc-zw/2,z1:zc+zw/2,
         meshWith:meshWith||null};
     }
+    /* 내경은 예시값(보어/중공) — 실차 제원 확정 시 교체 */
     var parts=[
-      part("ZP","p3",ev.gears.ZP.da/2,L.zP3Gear,e.b1,"ZM"),
-      part("P3 모터","p3",L.p3Dia/2,L.zP3Motor,L.p3Len),
-      part("ZM","main",ev.gears.ZM.da/2,L.zMainGear,e.b1,"ZP/ZT"),
-      part("유성기어","main",L.planetDia/2,L.zPlanet,60),
-      part("클러치 드럼","main",L.drumDia/2,L.zDrum,70),
-      part("P2 모터","main",L.p2Dia/2,L.zP2,L.p2Len),
-      part("ZT","trans",ev.gears.ZT.da/2,L.zTransGear,e.b1,"ZM"),
-      part("ZO","trans",ev.gears.ZO.da/2,L.zOutGear,e.b2,"ZD"),
-      part("ZD","diff",ev.gears.ZD.da/2,L.zDiffGear,e.b2,"ZO"),
-      part("디프 케이스","diff",L.diffCaseDia/2,L.zDiffGear,50),
-      part("베어링 P3","p3",L.bearingDia/2,60,24),
-      part("베어링 메인","main",L.bearingDia/2,95,24),
-      part("베어링 트랜스퍼","trans",L.bearingDia/2,110,24),
-      part("베어링 디프","diff",L.bearingDia/2,140,24)];
+      part("ZP","p3",ev.gears.ZP.da/2,20,L.zP3Gear,e.b1,"ZM"),
+      part("P3 모터","p3",L.p3Dia/2,25,L.zP3Motor,L.p3Len),
+      part("ZM","main",ev.gears.ZM.da/2,22,L.zMainGear,e.b1,"ZP/ZT"),
+      part("유성기어","main",L.planetDia/2,30,L.zPlanet,60),
+      part("클러치 드럼","main",L.drumDia/2,40,L.zDrum,70),
+      part("P2 모터","main",L.p2Dia/2,25,L.zP2,L.p2Len),
+      part("ZT","trans",ev.gears.ZT.da/2,22,L.zTransGear,e.b1,"ZM"),
+      part("ZO","trans",ev.gears.ZO.da/2,22,L.zOutGear,e.b2,"ZD"),
+      part("ZD","diff",ev.gears.ZD.da/2,30,L.zDiffGear,e.b2,"ZO"),
+      /* 디프 케이스는 ZD 링기어를 감싸는 환형 — 내경은 ZD 이끝원
+         밖, 외경은 입력값과 ZD+림 중 큰 쪽 (입력 150mm처럼 ZD보다
+         작으면 실제 케이스 크기로 키운다) */
+      part("디프 케이스","diff",
+        Math.max(L.diffCaseDia/2,ev.gears.ZD.da/2+12),
+        ev.gears.ZD.da/2+L.clearMin+1,
+        L.zDiffGear+e.b2/2+15,30), /* 케이스 본체는 링기어 옆
+        플랜지 위치 — 치합 구간을 감싸지 않는다 */
+      part("베어링 P3","p3",L.bearingDia/2,25,60,24),
+      part("베어링 메인","main",L.bearingDia/2,25,95,24),
+      part("베어링 트랜스퍼","trans",L.bearingDia/2,25,110,24),
+      part("베어링 디프","diff",L.bearingDia/2,25,140,24)];
     var meshPairs={"ZP|ZM":ev.A,"ZM|ZT":ev.B,"ZO|ZD":ev.C};
-    var collisions=[], minClear=Infinity, meshRows=[];
+    var collisions=[], warnings=[], minClear=Infinity, meshRows=[];
+    var tol=Math.max(v24.inp.center.tolMm,0.5);
     for(var i=0;i<parts.length;i++)
     for(var j=i+1;j<parts.length;j++){
       var a=parts[i], b=parts[j];
-      if(a.shaft===b.shaft) continue; /* 동축 중첩 가능 */
-      var dist=Math.hypot(a.x-b.x,a.y-b.y);
       var zOver=Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0);
-      var key=[a.name,b.name].sort().join("|");
-      /* 정렬 키와 meshPairs 키 순서 맞춤 */
+      if(a.shaft===b.shaft){
+        /* 동축: 축방향 겹치고 반경 구간 [내경,외경]이 겹치면 간섭.
+           한쪽이 상대 내경 안에 간극을 두고 들어가면 중첩 허용. */
+        if(zOver<=0) continue;
+        var nested=(a.r+L.clearMin<=b.rIn)||(b.r+L.clearMin<=a.rIn);
+        if(nested){
+          var nestClear=Math.max(b.rIn-a.r,a.rIn-b.r);
+          if(nestClear<minClear) minClear=nestClear;
+          continue;
+        }
+        var radOver=Math.min(a.r,b.r)-Math.max(a.rIn,b.rIn);
+        if(radOver>-L.clearMin)
+          collisions.push({a:a.name,b:b.name,dist:0,
+            clear:-radOver,kind:"동축 간섭 (내경/외경·축방향 겹침)"});
+        continue;
+      }
+      var dist=Math.hypot(a.x-b.x,a.y-b.y);
       var meshKey=null;
       Object.keys(meshPairs).forEach(function(k){
         var ks=k.split("|");
@@ -22668,12 +22801,27 @@
       });
       if(meshKey){
         var req=meshPairs[meshKey];
-        meshRows.push({pair:meshKey,dist:dist,req:req,
-          err:dist-req,ok:Math.abs(dist-req)<=
-            Math.max(v24.inp.center.tolMm,0.5)});
-        if(dist<req-Math.max(v24.inp.center.tolMm,0.5))
+        var err=dist-req;
+        var effFace=Math.max(zOver,0);
+        var reqFace=Math.min(a.z1-a.z0,b.z1-b.z0);
+        var faceRatio=reqFace>0?effFace/reqFace:0;
+        var distOk=Math.abs(err)<=tol;
+        var faceOk=faceRatio>=0.5;
+        meshRows.push({pair:meshKey,dist:dist,req:req,err:err,
+          effFace:effFace,reqFace:reqFace,faceRatio:faceRatio,
+          distOk:distOk,faceOk:faceOk,ok:distOk&&faceOk});
+        if(!distOk)
           collisions.push({a:a.name,b:b.name,dist:dist,
-            clear:dist-(a.r+b.r),kind:"치합 중심거리 부족"});
+            clear:dist-(a.r+b.r),
+            kind:err<0?"치합 중심거리 부족":"치합 중심거리 초과"});
+        if(!faceOk)
+          collisions.push({a:a.name,b:b.name,dist:dist,
+            clear:effFace-reqFace,
+            kind:"치합 치폭 중첩 부족 (유효 "+fmt(effFace,0)+"/"+
+              fmt(reqFace,0)+"mm)"});
+        else if(faceRatio<0.8)
+          warnings.push(meshKey+" 유효 치폭 "+fmt(effFace,0)+"/"+
+            fmt(reqFace,0)+"mm ("+fmt(faceRatio*100,0)+"%) 부족 경고");
         continue;
       }
       if(zOver<=0) continue; /* 축방향 분리 → 비간섭 */
@@ -22682,6 +22830,15 @@
       if(clear<L.clearMin)
         collisions.push({a:a.name,b:b.name,dist:dist,
           clear:clear,kind:clear<0?"간섭":"간극 부족"});
+    }
+    /* 간섭 금지 영역 (XY 원) */
+    if(L.noGoOn){
+      parts.forEach(function(pt){
+        var dd=Math.hypot(pt.x-L.noGoX,pt.y-L.noGoY);
+        if(dd<pt.r+L.noGoR)
+          collisions.push({a:pt.name,b:"간섭 금지 영역",dist:dd,
+            clear:dd-(pt.r+L.noGoR),kind:"간섭 금지 영역 침범"});
+      });
     }
     var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
     var minZ=Infinity,maxZ=-Infinity;
@@ -22692,37 +22849,140 @@
     });
     var W=(maxX-minX)+2*L.wallMm, H=(maxY-minY)+2*L.wallMm;
     var Len=maxZ-minZ;
+    var limitExcess=Math.max(0,L.maxW?W-L.maxW:0)+
+      Math.max(0,L.maxH?H-L.maxH:0)+
+      Math.max(0,L.maxL?Len-L.maxL:0);
+    var limitOk=limitExcess<=0;
+    /* P3 설치 가능 영역 / 하우징 외곽 */
+    var regionOk=true, regionNote="";
+    if(L.p3RegionOn){
+      regionOk=p3.x>=L.p3XMin&&p3.x<=L.p3XMax&&
+        p3.y>=L.p3YMin&&p3.y<=L.p3YMax;
+      if(!regionOk) regionNote="P3축이 설치 가능 영역 밖 ("+
+        fmt(p3.x,0)+","+fmt(p3.y,0)+")";
+    }
+    var housingOk=true;
+    if(L.housingOn){
+      housingOk=minX-L.wallMm>=L.hXMin&&maxX+L.wallMm<=L.hXMax&&
+        minY-L.wallMm>=L.hYMin&&maxY+L.wallMm<=L.hYMax;
+      if(!housingOk) regionNote+=(regionNote?" · ":"")+
+        "하우징 외곽 초과";
+    }
+    var meshOk=meshRows.length===3&&
+      meshRows.every(function(m){return m.ok;});
+    var feasible=meshOk&&collisions.length===0&&limitOk&&
+      regionOk&&housingOk;
+    var violation=collisions.length*1000+limitExcess*10+
+      meshRows.reduce(function(acc,m){
+        return acc+Math.max(0,Math.abs(m.err)-tol)*20+
+          Math.max(0,0.5-m.faceRatio)*400; },0)+
+      (regionOk?0:500)+(housingOk?0:500);
     var dMainDiff=Math.hypot(diff.x,diff.y);
     var objective=L.wW*W/500+L.wH*H/500+L.wL*Len/500+
       L.wVol*(W*H*Len/1e9)/0.15+L.wOuter*ev.maxDia/400-
-      L.wClear*Math.min(minClear===Infinity?50:minClear,50)/50+
-      collisions.length*10;
-    var limitOk=(!L.maxW||W<=L.maxW)&&(!L.maxH||H<=L.maxH)&&
-      (!L.maxL||Len<=L.maxL);
+      L.wClear*Math.min(minClear===Infinity?50:minClear,50)/50;
+    function angOf(pt){ return Math.atan2(pt.y,pt.x)*180/Math.PI; }
     return {shafts:shafts,parts:parts,collisions:collisions,
-      meshRows:meshRows,minClear:minClear===Infinity?null:minClear,
+      warnings:warnings,meshRows:meshRows,meshOk:meshOk,
+      feasible:feasible,violation:violation,
+      minClear:minClear===Infinity?null:minClear,
       W:W,H:H,L:Len,vol:W*H*Len/1e9,bbox:{minX:minX,maxX:maxX,
         minY:minY,maxY:maxY,minZ:minZ,maxZ:maxZ},
-      dist:{A:A,B:B,C:C,D:dMainDiff,
+      dist:{A:Math.hypot(p3.x,p3.y),B:Math.hypot(trans.x,trans.y),
+        C:Math.hypot(diff.x-trans.x,diff.y-trans.y),D:dMainDiff,
         E:Math.hypot(diff.x-p3.x,diff.y-p3.y),
         F:Math.hypot(trans.x-p3.x,trans.y-p3.y)},
-      objective:objective,limitOk:limitOk,
-      angles:{th1:angles?angles.th1:L.th1,
-        th2:angles?angles.th2:L.th2,th3:angles?angles.th3:L.th3}};
+      reqDist:{A:ev.A,B:ev.B,C:ev.C},
+      objective:objective,limitOk:limitOk,limitExcess:limitExcess,
+      regionOk:regionOk,housingOk:housingOk,regionNote:regionNote,
+      coordNote:coordNote,diffFixed:diffFixed,
+      angles:{th1:angOf(p3),th2:angOf(trans),
+        th3:Math.atan2(diff.y-trans.y,diff.x-trans.x)*180/Math.PI}};
   }
+  function v26AngleStep(mode){
+    return mode==="fast"?30:(mode==="precise"?5:15);
+  }
+  /* V2.6 패키징 최적화: 필수조건(간섭·중심거리·치폭·폭/높이/
+     전장·영역)을 먼저 검사하고 통과 후보 중에서만 목적함수로
+     최적을 고른다. 유효 후보가 없으면 best=null(최적안 없음)이고
+     가장 가까운 위반 후보를 nearest로 별도 반환한다.
+     정밀 모드는 15° 격자 → 상위 후보 주변 5° → 국부 1° 좌표
+     하강의 단계 축소(전수 5° 격자가 아님을 명시). */
   function v25LayoutSearch(ev,stepOverride){
-    var step=stepOverride||(v24.inp.searchOpt.mode==="precise"?10
-      :(v24.inp.searchOpt.mode==="fast"?30:15));
-    var best=null, evaluated=0, feasible=0;
-    for(var t1=0;t1<360;t1+=step)
-    for(var t2=0;t2<360;t2+=step)
-    for(var t3=0;t3<360;t3+=step){
+    var mode=v24.inp.searchOpt.mode;
+    var step=stepOverride||v26AngleStep(mode);
+    var gridStep=step===5?15:step;
+    var feasList=[], nearest=null, evaluated=0;
+    function consider(lay){
       evaluated++;
-      var lay=v25LayoutEval(ev,{th1:t1,th2:t2,th3:t3});
-      if(!lay.collisions.length&&lay.limitOk) feasible++;
-      if(!best||lay.objective<best.objective) best=lay;
+      if(lay.feasible) feasList.push(lay);
+      else if(!nearest||lay.violation<nearest.violation||
+              (lay.violation===nearest.violation&&
+               lay.objective<nearest.objective)) nearest=lay;
     }
-    return {best:best,evaluated:evaluated,feasible:feasible,step:step};
+    var diffFixed=!!v24.inp.layout.diffFixed||
+      v24.inp.center.mode===5;
+    if(diffFixed){
+      /* 트랜스퍼는 교점으로 결정 — th1과 교점 가지(th2)만 탐색 */
+      for(var t1=0;t1<360;t1+=gridStep)
+        [0,180].forEach(function(branch){
+          consider(v25LayoutEval(ev,
+            {th1:t1,th2:branch,th3:0}));
+        });
+    }else{
+      for(var a1=0;a1<360;a1+=gridStep)
+      for(var a2=0;a2<360;a2+=gridStep)
+      for(var a3=0;a3<360;a3+=gridStep)
+        consider(v25LayoutEval(ev,{th1:a1,th2:a2,th3:a3}));
+    }
+    function refine(seed,delta,stp){
+      if(!seed) return;
+      var base=seed.angles;
+      for(var d1=-delta;d1<=delta;d1+=stp)
+      for(var d2=-delta;d2<=delta;d2+=stp)
+      for(var d3=-delta;d3<=delta;d3+=stp){
+        if(!d1&&!d2&&!d3) continue;
+        consider(v25LayoutEval(ev,{th1:base.th1+d1,
+          th2:base.th2+d2,th3:base.th3+d3}));
+      }
+    }
+    function sortedFeas(){
+      return feasList.slice().sort(function(x,y){
+        return x.objective-y.objective; });
+    }
+    if(step===5&&!diffFixed){
+      /* 정밀: 상위 3개 유효(없으면 최근접 위반) 주변 5° 격자 */
+      var seeds=sortedFeas().slice(0,3);
+      if(!seeds.length&&nearest) seeds=[nearest];
+      seeds.forEach(function(sd){ refine(sd,15,5); });
+    }
+    /* 국부 탐색 1° 좌표 하강 (최종 후보 주변) */
+    var cur=sortedFeas()[0]||nearest;
+    if(cur&&!diffFixed){
+      for(var pass=0;pass<2;pass++){
+        var improved=false;
+        ["th1","th2","th3"].forEach(function(key){
+          for(var d=-step;d<=step;d++){
+            if(!d) continue;
+            var ang={th1:cur.angles.th1,th2:cur.angles.th2,
+              th3:cur.angles.th3};
+            ang[key]+=d;
+            var lay=v25LayoutEval(ev,ang);
+            consider(lay);
+            var better=lay.feasible&&
+              (!cur.feasible||lay.objective<cur.objective-1e-12);
+            if(better){ cur=lay; improved=true; }
+          }
+        });
+        if(!improved) break;
+      }
+    }
+    var top=sortedFeas().slice(0,5);
+    return {best:top.length?top[0]:null,top:top,nearest:nearest,
+      evaluated:evaluated,feasible:feasList.length,step:step,
+      gridStep:gridStep,
+      note:step===5?"15° 격자→5° 주변→국부 1° 단계 축소 (전수 5° 아님)"
+        :gridStep+"° 격자 + 국부 1° 좌표 하강"};
   }
   function v25CurrentExt(){
     var e=v24.inp.ext;
@@ -22852,7 +23112,11 @@
       v25Field("ext.rimMm","림 두께","mm")+
       v25Field("ext.maxOuterMm","허용 최대 외경","mm")+
       v25Field("ext.zMin","최소 잇수","T")+
-      v25Field("ext.tMain","메인축 설계토크","Nm")+
+      v25Field("ext.tMain","4AT 출력토크 T4AT_out (합류 전)","Nm")+
+      v25Field("ext.tP3Design","P3 설계토크 (0=P3 피크 사용)","Nm")+
+      v25Field("ext.etaP3","P3 치합 효율 ηP3","%")+
+      v25Field("ext.etaTransfer","트랜스퍼 효율","%")+
+      v25Field("ext.etaDiff","디프 효율","%")+
       '<label>헌팅투스 필수<select data-v25="ext.hunting" '+
       'aria-label="헌팅투스 필수"><option value="0"'+
       (!e.hunting?" selected":"")+'>아니오 (선택 평가)</option>'+
@@ -22861,7 +23125,12 @@
       '<p class="hint">연결: ZP↔ZM↔ZT (ZT·ZO 동축) ZO↔ZD. '+
       'iP3=ZM/ZP · iTransfer=ZT/ZM · iDiff=ZD/ZO · '+
       'FDR=iTransfer×iDiff · P3 총감속=(ZT×ZD)/(ZP×ZO) — '+
-      '공유 기어 ZM이 소거돼요. '+ev.dirNote+'</p>'+
+      '공유 기어 ZM이 소거돼요. '+ev.dirNote+'<br>'+
+      '토크 정의: T4AT_out은 <b>합류 전</b> 4단 출력토크이며 '+
+      'Tjoin=T4AT_out+TP3·iP3·ηP3, '+
+      'Ttransfer=Tjoin·iTransfer·ηTransfer로 P3 기여를 한 번만 '+
+      '반영해요. 치합 A/B/C 실제 전달토크는 TP3/Tjoin/Ttransfer'+
+      '입니다.</p>'+
       '<div class="v24-actions"><button type="button" class="primary" '+
       'data-v25-act="extSearch">외접 잇수 탐색 (현재 gp/G 목표)</button>'+
       '<span role="status">'+v24Esc(S.extStatus)+'</span></div>';
@@ -22880,8 +23149,20 @@
         fmt(ev.pairs.B.epsTotal,2)+" / "+fmt(ev.pairs.C.epsTotal,2)],
        ["최소 SF/SH (간이)",fmt(ev.strength.sf,2)+" / "+
         fmt(ev.strength.sh,2)],
-       ["접선/축력 A",fmt(ev.forces.A.ft,0)+" / "+
-        fmt(ev.forces.A.fa,0)+"N"],
+       ["전달토크 TP3/T4AT_out/Tjoin",fmt(ev.torques.tP3,0)+" / "+
+        fmt(ev.torques.t4at,0)+" / "+fmt(ev.torques.tJoin,0)+"Nm"],
+       ["전달토크 Ttransfer/Tdiff",fmt(ev.torques.tTransfer,0)+
+        " / "+fmt(ev.torques.tDiff,0)+"Nm"],
+       ["접선/반경/축력 A (ZP↔ZM)",fmt(ev.forces.A.ft,0)+" / "+
+        fmt(ev.forces.A.fr,0)+" / "+fmt(ev.forces.A.fa,0)+"N"],
+       ["접선/반경/축력 B (ZM↔ZT)",fmt(ev.forces.B.ft,0)+" / "+
+        fmt(ev.forces.B.fr,0)+" / "+fmt(ev.forces.B.fa,0)+"N"],
+       ["접선/반경/축력 C (ZO↔ZD)",fmt(ev.forces.C.ft,0)+" / "+
+        fmt(ev.forces.C.fr,0)+" / "+fmt(ev.forces.C.fa,0)+"N"],
+       ["최대 치합 합성력·축별 베어링 재료",
+        fmt(ev.maxReaction,0)+"N · 메인 반경 "+
+        fmt(ev.bearing.main.radialMin,0)+"~"+
+        fmt(ev.bearing.main.radialMax,0)+"N (배치각·hand 확정 후 합성)"],
        ["메시 주파수 A/B/C (최고속도)",fmt(ev.meshFreq.A,0)+" / "+
         fmt(ev.meshFreq.B,0)+" / "+fmt(ev.meshFreq.C,0)+"Hz"]]);
     if(S.extResults.length){
@@ -22966,6 +23247,22 @@
     function R(r){return r/(maxX-minX)*W;}
     var svg='<svg class="v25-svg" id="v25LayoutSvg" viewBox="0 0 '+
       W+" "+H+'" role="img" aria-label="4축 배치 정면도 실제 치수">';
+    if(L.p3RegionOn)
+      svg+='<rect x="'+X(L.p3XMin)+'" y="'+Y(L.p3YMax)+
+        '" width="'+R(L.p3XMax-L.p3XMin)+'" height="'+
+        ((L.p3YMax-L.p3YMin)/(maxY-minY)*H)+
+        '" fill="#1e9e5a" fill-opacity="0.10" stroke="#1e9e5a" '+
+        'stroke-dasharray="5 4"/>';
+    if(L.housingOn)
+      svg+='<rect x="'+X(L.hXMin)+'" y="'+Y(L.hYMax)+
+        '" width="'+R(L.hXMax-L.hXMin)+'" height="'+
+        ((L.hYMax-L.hYMin)/(maxY-minY)*H)+
+        '" fill="none" stroke="#d92d20" stroke-dasharray="8 4"/>';
+    if(L.noGoOn)
+      svg+='<circle cx="'+X(L.noGoX)+'" cy="'+Y(L.noGoY)+'" r="'+
+        R(L.noGoR)+'" fill="#d92d20" fill-opacity="0.18" '+
+        'stroke="#d92d20"/>';
+    
     svg+='<rect x="'+X(bb.minX-L.wallMm)+'" y="'+
       Y(bb.maxY+L.wallMm)+'" width="'+
       R(bb.maxX-bb.minX+2*L.wallMm)+'" height="'+
@@ -23011,8 +23308,8 @@
     svg+='<text x="10" y="20">전체 폭 '+fmt(lay.W,0)+
       'mm · 높이 '+fmt(lay.H,0)+'mm · 최소 간극 '+
       (lay.minClear===null?"—":fmt(lay.minClear,1)+"mm")+
-      (lay.collisions.length?" · ⚠ 간섭 "+lay.collisions.length+"건"
-        :" · 간섭 없음")+'</text></svg>';
+      (lay.feasible?" · ✓ 필수조건 만족"
+        :" · ⚠ 위반 "+lay.collisions.length+"건")+'</text></svg>';
     /* 측면도: Z(가로) × 축 높이 Y */
     var zMin=bb.minZ-20,zMax=bb.maxZ+20;
     function ZX(z){return (z-zMin)/(zMax-zMin)*W;}
@@ -23029,7 +23326,7 @@
     side+='<text x="10" y="20">축방향 측면도 · 전장 '+
       fmt(lay.L,0)+'mm (Z '+fmt(bb.minZ,0)+'~'+fmt(bb.maxZ,0)+
       'mm)</text></svg>';
-    return svg+side;
+    return '<div class="v26-drawings">'+svg+side+'</div>';
   }
   function v25LayoutHtml(ev){
     var L=v24.inp.layout;
@@ -23051,6 +23348,44 @@
       v25Field("layout.drumDia","클러치 드럼 외경","mm")+
       v25Field("layout.bearingDia","베어링 외경","mm")+
       v25Field("layout.diffCaseDia","디프 케이스 외경","mm")+
+      v25Field("layout.zP3Gear","ZP 축방향 위치","mm")+
+      v25Field("layout.zMainGear","ZM 축방향 위치","mm")+
+      v25Field("layout.zTransGear","ZT 축방향 위치","mm")+
+      v25Field("layout.zOutGear","ZO 축방향 위치","mm")+
+      v25Field("layout.zDiffGear","ZD 축방향 위치","mm")+
+      '<label>메인·디프 좌표 고정<select data-v25="layout.diffFixed" '+
+      'aria-label="메인 디프 좌표 고정"><option value="0"'+
+      (!L.diffFixed?" selected":"")+'>아니오 (각도 배치)</option>'+
+      '<option value="1"'+(L.diffFixed?" selected":"")+
+      '>예 (두 원 교점 역설계)</option></select></label>'+
+      v25Field("layout.diffX","디프 X (메인 원점)","mm")+
+      v25Field("layout.diffY","디프 Y","mm")+
+      '<label>P3 설치 영역 제한<select data-v25="layout.p3RegionOn" '+
+      'aria-label="P3 설치 영역"><option value="0"'+
+      (!L.p3RegionOn?" selected":"")+'>미정 (비활성)</option>'+
+      '<option value="1"'+(L.p3RegionOn?" selected":"")+
+      '>활성</option></select></label>'+
+      v25Field("layout.p3XMin","P3 영역 X 최소","mm")+
+      v25Field("layout.p3XMax","P3 영역 X 최대","mm")+
+      v25Field("layout.p3YMin","P3 영역 Y 최소","mm")+
+      v25Field("layout.p3YMax","P3 영역 Y 최대","mm")+
+      '<label>하우징 외곽 제한<select data-v25="layout.housingOn" '+
+      'aria-label="하우징 외곽"><option value="0"'+
+      (!L.housingOn?" selected":"")+'>미정 (비활성)</option>'+
+      '<option value="1"'+(L.housingOn?" selected":"")+
+      '>활성</option></select></label>'+
+      v25Field("layout.hXMin","하우징 X 최소","mm")+
+      v25Field("layout.hXMax","하우징 X 최대","mm")+
+      v25Field("layout.hYMin","하우징 Y 최소","mm")+
+      v25Field("layout.hYMax","하우징 Y 최대","mm")+
+      '<label>간섭 금지 영역<select data-v25="layout.noGoOn" '+
+      'aria-label="간섭 금지 영역"><option value="0"'+
+      (!L.noGoOn?" selected":"")+'>미정 (비활성)</option>'+
+      '<option value="1"'+(L.noGoOn?" selected":"")+
+      '>활성</option></select></label>'+
+      v25Field("layout.noGoX","금지 영역 중심 X","mm")+
+      v25Field("layout.noGoY","금지 영역 중심 Y","mm")+
+      v25Field("layout.noGoR","금지 영역 반경","mm")+
       '<label>드래그 모드<select data-v25="layout.meshKeep" '+
       'aria-label="드래그 모드"><option value="1"'+
       (L.meshKeep?" selected":"")+'>치합 유지 (중심거리 고정 회전)</option>'+
@@ -23058,13 +23393,25 @@
       '>자유 배치 (불일치 표시)</option></select></label></div>'+
       '<p class="hint">메인축 원점, 각도는 +X 반시계 양수. 축 중심을 '+
       '드래그해 조절해요. 간섭은 XY+Z 동시 검사 — 축방향 분리 부품은 '+
-      '겹쳐도 간섭이 아니며, 정상 치합쌍은 중심거리로 별도 검증합니다. '+
-      '외접원 기반 패키징 간이검토이며 치형 간섭 검증과 구분해요.</p>'+
+      '겹쳐도 간섭이 아니며, 동축 부품은 내경·외경·축방향 점유로 '+
+      '검사해요. 치합쌍은 중심거리가 가깝든 멀든 허용오차를 넘으면 '+
+      '탈락하고, 축방향 치폭 중첩(유효 치폭)도 함께 봅니다. '+
+      '메인·디프 좌표를 고정하면 두 원 교점으로 트랜스퍼 위치를 '+
+      '역산해요. 외접원 기반 패키징 간이검토이며 치형 간섭 검증과 '+
+      '구분해요.</p>'+
       '<div class="v24-actions"><button type="button" class="primary" '+
       'data-v25-act="layoutSearch">배치각 자동 탐색</button>'+
       (v24.search.layoutBest
         ?'<span>탐색 '+v24.search.layoutBest.evaluated+
-         '개 · 무간섭 '+v24.search.layoutBest.feasible+'개</span>'
+         '개 · 유효 '+v24.search.layoutBest.feasible+'개 · '+
+         v24Esc(v24.search.layoutBest.note||"")+
+         (v24.search.layoutBest.best
+           ?" · 최적 폭 "+fmt(v24.search.layoutBest.best.W,0)+
+            "mm (필수조건 만족)"
+           :" · ⚠ 최적안 없음 — 가장 가까운 위반 후보 폭 "+
+            fmt(v24.search.layoutBest.nearest.W,0)+"mm, 위반 "+
+            v24.search.layoutBest.nearest.collisions.length+
+            "건 (적용 안 함)")+'</span>'
         :"")+'</div>';
     html+=v25LayoutSvg(ev,lay);
     html+=v24Table("패키징 판정",
@@ -23073,15 +23420,26 @@
         ["p3","main","trans","diff"].map(function(k){
           var s=lay.shafts[k];
           return "("+fmt(s.x,0)+","+fmt(s.y,0)+")"; }).join(" ")],
+       ["배치각 θ1/θ2/θ3 (실제)",
+        fmt(lay.angles.th1,1)+"° / "+fmt(lay.angles.th2,1)+
+        "° / "+fmt(lay.angles.th3,1)+"°"+
+        (lay.coordNote?" · "+lay.coordNote:"")],
+       ["필수조건 판정",lay.feasible
+          ?'<span class="sf-badge sf-ok">만족 (feasible)</span>'
+          :'<span class="sf-badge sf-bad">위반 — 탈락</span>'+
+           (lay.regionNote?" "+lay.regionNote:"")],
        ["거리 A/B/C · 참고 D/E/F",
         fmt(lay.dist.A,1)+"/"+fmt(lay.dist.B,1)+"/"+
         fmt(lay.dist.C,1)+" · "+fmt(lay.dist.D,1)+"/"+
         fmt(lay.dist.E,1)+"/"+fmt(lay.dist.F,1)+"mm"],
        ["폭/높이/전장/체적",fmt(lay.W,0)+"/"+fmt(lay.H,0)+"/"+
         fmt(lay.L,0)+"mm · "+fmt(lay.vol,3)+"m³"],
-       ["치합 중심거리",lay.meshRows.map(function(m){
-          return m.pair+" 오차 "+fmt(m.err,2)+"mm"+
-            (m.ok?" ✓":" ⚠"); }).join(" · ")],
+       ["치합 중심거리·유효 치폭",lay.meshRows.map(function(m){
+          return m.pair+" 실제 "+fmt(m.dist,1)+"/요구 "+
+            fmt(m.req,1)+"mm 오차 "+fmt(m.err,2)+" · 유효치폭 "+
+            fmt(m.effFace,0)+"/"+fmt(m.reqFace,0)+"mm"+
+            (m.ok?" ✓":" ⚠ 탈락"); }).join(" · ")+
+          (lay.warnings.length?" · "+lay.warnings.join(" · "):"")],
        ["간섭/간극",lay.collisions.length
           ?lay.collisions.map(function(c){
             return c.a+"↔"+c.b+" "+c.kind+" 간극 "+
@@ -23099,33 +23457,46 @@
        "Stage4 축간거리·배치","Stage5 성능 재검증",
        "Stage6 부품·내구","Stage7 Pareto"].map(function(s){
         return "<span>"+s+"</span>"; }).join("")+'</div>'+
-      '<p class="hint">동시 탐색 후보마다 외접 정수 잇수를 맞추고 '+
-      '배치각·간섭을 검사한 뒤 실제 감속비로 성능을 재계산해요. '+
-      '전수조사가 아닌 격자·구간 보존 탐색이며 누락 가능성이 있어요. '+
+      '<p class="hint">기어비·P3 감속비·FDR·유성 잇수·외접 5개 '+
+      '잇수·모듈/헬릭스각 변형·축간거리 A/B/C·배치각을 연계해 '+
+      '탐색해요. 미정인 경우 예시값에 가까운 후보를 우선하지 않고, '+
+      '첫 유효 배치에서 멈추지 않고 복수의 유효 후보를 비교합니다. '+
+      '배치각은 빠른 30°/일반 15°/정밀 5°(단계 축소)+국부 1°이며, '+
+      '전수조사가 아닌 단계별 가지치기 탐색이라 누락 가능성이 있어요. '+
       '후보가 없으면 현재 탐색 범위에서 후보 없음과 물리적 불가능을 '+
       '구분해 표시합니다.</p>'+
       '<div class="v24-actions"><button type="button" class="primary" '+
       'data-v25-act="integrated">통합 최적화 실행</button>'+
+      (S.intRunning?'<button type="button" '+
+        'data-v25-act="integratedCancel">탐색 취소</button>':"")+
       '<span role="status">'+v24Esc(S.intStatus)+'</span></div>';
     if(S.integrated.length){
-      html+=v24Table("통합 후보 (필수조건 만족)",
-        ["전략/순위","유성 잇수","외접 잇수","기어비·gp/FDR",
-         "A/B/C·폭/높이","0→100·출발여유","SF/SH·B1","제한"],
+      html+=v24Table("통합 후보 (필수조건 만족만 순위 포함)",
+        ["전략/순위","기어비·gp/FDR","잇수 유성/외접","축간거리 A/B/C",
+         "전체 크기·최소 간극","최대 반력·최소 안전율",
+         "차량 성능·예상 질량","제한 만족",""],
         S.integrated.map(function(r,i){
-          return [(r.strategy||"")+" "+(i+1)+"위",
-            r.a.zs+"/"+r.a.zr+" · "+r.b.zs+"/"+r.b.zr+"T",
-            r.ext.teeth.zp+"/"+r.ext.teeth.zm+"/"+r.ext.teeth.zt+"/"+
-            r.ext.teeth.zo+"/"+r.ext.teeth.zd,
+          return [(r.strategy||"")+" "+(i+1)+"위"+
+              (r.extVariant?" · "+r.extVariant:""),
             r.perf.ratios.map(function(x){return fmt(x,2);}).join("/")+
             " · "+fmt(r.ext.iP3,2)+"/"+fmt(r.ext.FDR,2),
-            fmt(r.ext.A,0)+"/"+fmt(r.ext.B,0)+"/"+fmt(r.ext.C,0)+
-            " · "+fmt(r.layout.W,0)+"/"+fmt(r.layout.H,0)+"mm",
-            fmt(r.perf.acc.t,2)+"s · "+
-            fmt(r.perf.launch.fWheel-r.perf.reqLaunch,0)+"N",
+            r.a.zs+"/"+r.a.zr+"·"+r.b.zs+"/"+r.b.zr+" / "+
+            r.ext.teeth.zp+"/"+r.ext.teeth.zm+"/"+r.ext.teeth.zt+"/"+
+            r.ext.teeth.zo+"/"+r.ext.teeth.zd+"T",
+            fmt(r.ext.A,0)+"/"+fmt(r.ext.B,0)+"/"+fmt(r.ext.C,0)+"mm",
+            fmt(r.layout.W,0)+"×"+fmt(r.layout.H,0)+"×"+
+            fmt(r.layout.L,0)+"mm · 간극 "+
+            (r.layout.minClear===null?"—":
+              fmt(r.layout.minClear,1)+"mm"),
+            fmt(r.ext.maxReaction,0)+"N · SF/SH "+
             fmt(Math.min(r.mech.sf,r.ext.strength.sf),2)+"/"+
-            fmt(Math.min(r.mech.sh,r.ext.strength.sh),2)+" · "+
-            hybInt(r.mech.b1Torque)+"Nm",
-            r.perf.limiters.join(" · ")||"없음",
+            fmt(Math.min(r.mech.sh,r.ext.strength.sh),2)+
+            " · B1 "+hybInt(r.mech.b1Torque)+"Nm",
+            "0→100 "+fmt(r.perf.acc.t,2)+"s · 출발여유 "+
+            fmt(r.perf.launch.fWheel-r.perf.reqLaunch,0)+"N · "+
+            fmt(r.mech.massKg+r.ext.massKg,1)+"kg",
+            r.layout.feasible&&r.perf.feasible?"만족"
+              :"위반: "+r.perf.limiters.join(" · "),
             '<button type="button" data-v25-intapply="'+i+
             '">적용</button>'];
         }));
@@ -23197,6 +23568,18 @@
          row("베어링 수명·효율",function(r){
             return "추가 제원 필요 · η 추정 "+
               fmt(r.mech.eta,1)+"%"; }),
+         row("최소 간극·최대 반력",function(r){
+            return (r.layout.minClear===null?"—":
+              fmt(r.layout.minClear,1)+"mm")+" · "+
+              fmt(r.ext.maxReaction,0)+"N"; }),
+         row("축 좌표 P3/트랜스퍼/디프",function(r){
+            return ["p3","trans","diff"].map(function(k){
+              var sh=r.layout.shafts[k];
+              return "("+fmt(sh.x,0)+","+fmt(sh.y,0)+")";
+            }).join(" "); }),
+         row("제한조건 만족",function(r){
+            return r.layout.feasible&&r.perf.feasible
+              ?"만족":"위반"; }),
          row("위반·제한",function(r){
             return r.perf.limiters.join(" · ")||"없음"; })]);
       html+='<p class="hint">A 기계 구동: 저SOC·지속 등판 우선, '+
@@ -23268,7 +23651,7 @@
     var ctx=v24Ctx(v24.inp);
     var ev=v25CurrentExt();
     var miss=v24Missing();
-    var html='<h3 class="sheet-h">통합 설계 (V2.5)</h3>'+v25StageHtml();
+    var html='<h3 class="sheet-h">통합 설계 (V2.6)</h3>'+v25StageHtml();
     html+=v25Details("v25-sec-heat","② 기어비 탐색 Heatmap",
       "i1–i4 가능 영역",v25HeatHtml(),false);
     html+=v25Details("v25-sec-scenario","후진·피크·SOC 시나리오",
@@ -23330,8 +23713,8 @@
     var S=v24.search;
     if(S.intRunning) return;
     var ctx=v24Ctx(v24.inp);
-    var cap=v24.inp.searchOpt.mode==="precise"?16
-      :(v24.inp.searchOpt.mode==="fast"?5:10);
+    var mode=v24.inp.searchOpt.mode;
+    var cap=mode==="precise"?16:(mode==="fast"?5:10);
     var base=S.results.slice(0,cap);
     if(!base.length){
       var cfg=v24CurrentCfg();
@@ -23344,14 +23727,35 @@
         score:0,exampleOnly:true}];
       S.intStatus="동시 탐색 후보가 없어 현재 예시 사양으로 실행 중…";
     }else S.intStatus="통합 탐색 중…";
-    S.intRunning=true; S.integrated=[];
+    /* 모듈·헬릭스각 변형 연계: 후보마다 변형을 돌아가며 적용해
+       한 번의 탐색에서 모듈/β 축도 함께 비교한다. 모듈이
+       확정·고정이면 현재값만 쓴다. */
+    var e0=v24.inp.ext;
+    var variants=v24.status.module==="확정·고정"
+      ?[{label:"mn/β 현재",params:{}}]
+      :[{label:"mn/β 현재",params:{}},
+        {label:"mn1 −10%",params:{mn1:Math.max(1.2,e0.mn1*0.9)}},
+        {label:"mn1 +10%",params:{mn1:e0.mn1*1.1}},
+        {label:"β1 −5°",params:{beta1:Math.max(8,e0.beta1-5)}},
+        {label:"β1 +5°",params:{beta1:Math.min(35,e0.beta1+5)}}];
+    if(mode==="fast") variants=variants.slice(0,2);
+    var extCap=mode==="precise"?10:(mode==="fast"?3:6);
+    var perBase=mode==="fast"?1:3; /* 복수 유효 후보 보존 */
+    S.intRunning=true; S.intCancel=false; S.integrated=[];
+    var snapAtStart=v24SnapshotKey();
     v24RenderResults();
     var i=0, out=[], stats={ext:0,layout:0,perf:0};
     function chunk(){
+      if(S.intCancel||v24SnapshotKey()!==snapAtStart){
+        S.intRunning=false;
+        S.intStatus=S.intCancel?"통합 탐색 취소됨"
+          :"통합 탐색 중단 (입력 변경 — 이전 결과 무효)";
+        S.integrated=out.slice(0,20);
+        v24RenderResults(); return;
+      }
       if(i>=base.length){
         S.intRunning=false;
         out.sort(function(a,b){return a.score-b.score;});
-        /* 전략 라벨: 상위 3안을 A/B/C 관점으로 재배정 */
         var stratKeys=[["mech","A 기계 구동 중심"],
           ["bal","B 균형"],["p3","C P3 활용 중심"]];
         var used={};
@@ -23367,25 +23771,31 @@
         S.integrated=out.slice(0,20);
         S.intStatus=S.integrated.length
           ?"완료 · 통합 후보 "+S.integrated.length+
-            "개 (외접 탈락 "+stats.ext+" · 배치 간섭 "+stats.layout+
-            " · 성능 탈락 "+stats.perf+")"
+            "개 (외접 탈락 "+stats.ext+" · 배치 필수조건 탈락 "+
+            stats.layout+" · 성능 탈락 "+stats.perf+
+            " · 배치각 "+v26AngleStep(mode)+"°+국부 1°)"
           :"현재 탐색 범위에서 통합 후보 없음 (물리적 불가능 단정 아님)"+
             " · 외접 탈락 "+stats.ext+" · 배치 "+stats.layout+
             " · 성능 "+stats.perf;
         v24RenderResults();
         return;
       }
-      var cand=base[i++];
-      var extRes=v25ExtSearch(cand.cfg.gp,cand.cfg.G,6);
+      var cand=base[i];
+      var variant=variants[i%variants.length];
+      i++;
+      /* FDR 상태가 미정/탐색이면 연속 목표점에 묶지 않고 범위에서
+         정수 잇수를 생성한 뒤 실제 감속비로 성능을 재검증한다.
+         확정·고정일 때만 목표 gp/G 근접을 요구한다. */
+      var fixed=v24.status.fdr==="확정·고정";
+      var extRes=v25ExtSearch(fixed?cand.cfg.gp:null,
+        fixed?cand.cfg.G:null,extCap,variant.params);
       if(!extRes.list.length){ stats.ext++; setTimeout(chunk,0); return; }
-      var placed=false;
-      for(var ei=0;ei<extRes.list.length&&!placed;ei++){
+      var placedHere=0;
+      for(var ei=0;ei<extRes.list.length&&placedHere<perBase;ei++){
         var ev=extRes.list[ei];
-        var laySearch=v25LayoutSearch(ev,30);
-        var lay=laySearch.best;
-        if(lay.collisions.length||!lay.limitOk){
-          stats.layout++; continue;
-        }
+        var laySearch=v25LayoutSearch(ev);
+        var lay=laySearch.best; /* 필수조건 만족 후보만 */
+        if(!lay){ stats.layout++; continue; }
         var cfg2={i1:cand.cfg.i1,i4:cand.cfg.i4,
           gp:ev.iP3,G:ev.FDR};
         var pf=v24Perf(ctx,cfg2,true);
@@ -23393,8 +23803,9 @@
         out.push({uid:out.length+"-"+cand.idx+"-"+ei,
           a:cand.a,b:cand.b,cfg:cfg2,perf:pf,mech:cand.mech,
           ext:ev,layout:lay,exampleOnly:!!cand.exampleOnly,
+          extVariant:variant.label,extParams:variant.params,
           score:v24Score(pf,"bal")+ev.score+lay.objective});
-        placed=true;
+        placedHere++;
       }
       S.intStatus="통합 탐색 "+i+"/"+base.length+" · 후보 "+
         out.length+"개";
@@ -23416,6 +23827,7 @@
         rwdP3:hyb.rwdP3,rwdFdr:hyb.rwdFdr},
       extCur:[v24.inp.ext.curZp,v24.inp.ext.curZm,v24.inp.ext.curZt,
         v24.inp.ext.curZo,v24.inp.ext.curZd],
+      extParams:{mn1:v24.inp.ext.mn1,beta1:v24.inp.ext.beta1},
       angles:[v24.inp.layout.th1,v24.inp.layout.th2,
         v24.inp.layout.th3]};
     cst.Zs1=r.a.zs; cst.Zr1=r.a.zr; cst.Zs2=r.b.zs; cst.Zr2=r.b.zr;
@@ -23425,6 +23837,10 @@
     v24.inp.layout.th3=r.layout.angles.th3;
     v24.inp.layout.distA=0; v24.inp.layout.distB=0;
     v24.inp.layout.distC=0;
+    if(r.extParams){
+      if(r.extParams.mn1) v24.inp.ext.mn1=r.extParams.mn1;
+      if(r.extParams.beta1) v24.inp.ext.beta1=r.extParams.beta1;
+    }
     v25ApplyExt(r.ext);
     buildCst(); resyncCst(); cstRefresh(); cstDraw();
     S.snapshot=v24SnapshotKey(); S.stale=false;
@@ -23460,6 +23876,12 @@
       }
       if(drag==="p3") setAngle("th1",0,0,"distA",ev.A);
       else if(drag==="trans") setAngle("th2",0,0,"distB",ev.B);
+      else if(drag==="diff"&&(L.diffFixed||
+          v24.inp.center.mode===5)){
+        L.diffFixed=1;
+        L.diffX=Math.round(x*10)/10;
+        L.diffY=Math.round(y*10)/10;
+      }
       else if(drag==="diff")
         setAngle("th3",lay.shafts.trans.x,lay.shafts.trans.y,
           "distC",ev.C);
@@ -23531,20 +23953,31 @@
         var ev2=v25CurrentExt();
         var res=v25LayoutSearch(ev2);
         v24.search.layoutBest=res;
-        v24.inp.layout.th1=res.best.angles.th1;
-        v24.inp.layout.th2=res.best.angles.th2;
-        v24.inp.layout.th3=res.best.angles.th3;
-        v24.inp.layout.distA=0; v24.inp.layout.distB=0;
-        v24.inp.layout.distC=0;
+        if(res.best){
+          /* 필수조건 만족 후보만 적용한다 */
+          v24.inp.layout.th1=res.best.angles.th1;
+          v24.inp.layout.th2=res.best.angles.th2;
+          v24.inp.layout.th3=res.best.angles.th3;
+          v24.inp.layout.distA=0; v24.inp.layout.distB=0;
+          v24.inp.layout.distC=0;
+        }
         v24MarkStale(); v24RenderResults();
         var ld=document.getElementById("v25-sec-layout");
         if(ld) ld.open=true;
+      }
+      else if(act==="integratedCancel"){
+        v24.search.intCancel=true;
       }
     });
   }
   function v25CsvLines(sec,row){
     var ev=v25CurrentExt();
-    sec("V2.5 외접기어·축간거리·축배치");
+    sec("V2.6 외접기어·축간거리·축배치");
+    row("전달토크 TP3/T4AT_out(합류전)/Tjoin/Ttransfer/Tdiff Nm",
+      [ev.torques.tP3,ev.torques.t4at,ev.torques.tJoin,
+       ev.torques.tTransfer,ev.torques.tDiff].map(function(x){
+        return x.toFixed(1); }).join("/"),
+      "최대 치합 합성력 N",ev.maxReaction.toFixed(0));
     row("잇수 ZP/ZM/ZT/ZO/ZD",
       [ev.teeth.zp,ev.teeth.zm,ev.teeth.zt,ev.teeth.zo,
        ev.teeth.zd].join("/"),
@@ -23562,10 +23995,11 @@
       "폭/높이/전장 mm",
       [lay.W,lay.H,lay.L].map(function(x){
         return x.toFixed(0); }).join("/"),
+      "필수조건",lay.feasible?"만족":"위반",
       "간섭",lay.collisions.length+"건",
       "최소간극 mm",lay.minClear===null?"":lay.minClear.toFixed(1));
     if(v24.search.integrated.length){
-      sec("V2.5 통합 후보");
+      sec("V2.6 통합 후보");
       row("순위","전략","Zs1","Zr1","Zs2","Zr2","ZP","ZM","ZT","ZO",
         "ZD","iP3","FDR","A","B","C","폭","높이","0-100s");
       v24.search.integrated.forEach(function(r,i){
@@ -23720,6 +24154,181 @@
     add("V2.5 모바일 가로 넘침",false,
       "빌드 감사 스크린샷으로 확인 (표는 내부 스크롤)","not");
     add("V2.5 브라우저 콘솔 오류",false,"빌드 감사에서 확인","not");
+  }
+  /* V2.6 회귀 검증: 지적된 오류 재현 조건을 독립 기준값으로 검사.
+     유효 후보가 있는데 최적 후보가 제한조건을 위반하면 FAIL. */
+  var v26VerifyCache={key:"",rows:null};
+  function verifyV26(add){
+    var key="";
+    try{ key=JSON.stringify([v24.inp,v24.status]); }catch(e){}
+    if(key&&key===v26VerifyCache.key&&v26VerifyCache.rows){
+      v26VerifyCache.rows.forEach(function(r){
+        add(r[0],r[1],r[2],r[3]); });
+      return;
+    }
+    var rows=[];
+    try{ verifyV26Inner(function(n,ok,d,w){
+      rows.push([n,ok,d,w]); }); }
+    catch(e){ rows.push(["V2.6 검증 실행 오류",false,
+      String(e&&e.message||e)]); }
+    if(key) v26VerifyCache={key:key,rows:rows};
+    rows.forEach(function(r){ add(r[0],r[1],r[2],r[3]); });
+  }
+  function verifyV26Inner(add){
+    var saveExt=JSON.parse(JSON.stringify(v24.inp.ext));
+    var saveLayout=JSON.parse(JSON.stringify(v24.inp.layout));
+    var saveCenterMode=v24.inp.center.mode;
+    var saveP3T=v24.inp.p3.tDrive;
+    try{
+      var def=v24Defaults().inp;
+      v24.inp.ext=JSON.parse(JSON.stringify(def.ext));
+      v24.inp.layout=JSON.parse(JSON.stringify(def.layout));
+      v24.inp.center.mode=1;
+      var ev=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72});
+      /* 1. 중심거리 양방향 허용오차 탈락 (기본 A 93.648mm) */
+      var layOk=v25LayoutEval(ev);
+      v24.inp.layout.distA=ev.A+10;
+      var layFar=v25LayoutEval(ev);
+      v24.inp.layout.distA=ev.A-10;
+      var layNear=v25LayoutEval(ev);
+      v24.inp.layout.distA=0;
+      add("V2.6 치합 중심거리 양방향 탈락 (A±10mm)",
+        Math.abs(ev.A-93.648)<0.01&&layOk.meshOk&&
+        !layFar.feasible&&!layFar.meshRows[0].ok&&
+        !layNear.feasible&&!layNear.meshRows[0].ok,
+        "기본 A "+fmt(ev.A,3)+"mm · +10mm 오차 "+
+        fmt(layFar.meshRows[0].err,1)+" 탈락 · −10mm 오차 "+
+        fmt(layNear.meshRows[0].err,1)+" 탈락");
+      /* 2. 치폭 중첩: ZP 축방향 0→100mm 치합 불가, +10mm 경고 */
+      v24.inp.layout.zP3Gear=v24.inp.layout.zMainGear+100;
+      var layZ=v25LayoutEval(ev);
+      v24.inp.layout.zP3Gear=v24.inp.layout.zMainGear+10;
+      var layZw=v25LayoutEval(ev);
+      v24.inp.layout.zP3Gear=def.layout.zP3Gear;
+      add("V2.6 치합 치폭 중첩 검사 (ZP z +100mm 불가)",
+        !layZ.feasible&&!layZ.meshRows[0].faceOk&&
+        layZ.meshRows[0].effFace===0&&
+        layZw.meshRows[0].faceOk&&layZw.warnings.length>0,
+        "유효 치폭 +100mm: "+fmt(layZ.meshRows[0].effFace,0)+
+        "mm 탈락 · +10mm: "+fmt(layZw.meshRows[0].effFace,0)+
+        "mm 경고");
+      /* 3. 동축 간섭/중첩 */
+      v24.inp.layout.zP3Motor=v24.inp.layout.zP3Gear;
+      var layCoax=v25LayoutEval(ev);
+      var coaxHit=layCoax.collisions.some(function(c){
+        return c.kind.indexOf("동축")===0; });
+      v24.inp.layout.p3Dia=32;
+      var layNest=v25LayoutEval(ev);
+      var nestHit=layNest.collisions.some(function(c){
+        return c.kind.indexOf("동축")===0&&
+          (c.a==="P3 모터"||c.b==="P3 모터"); });
+      v24.inp.layout.zP3Motor=def.layout.zP3Motor;
+      v24.inp.layout.p3Dia=def.layout.p3Dia;
+      add("V2.6 동축 내경·외경·축방향 간섭 검사",
+        coaxHit&&!nestHit,
+        "ZP·P3 모터 축방향 겹침 동축 간섭 검출 · 모터 외경이 "+
+        "ZP 내경 안이면 중첩 허용");
+      /* 4. 패키징 최적화: 폭 382mm 제한, 유효 후보 중 최적 */
+      v24.inp.layout.maxW=382;
+      var search=v25LayoutSearch(ev,15);
+      var bestOk=search.feasible===0
+        ?search.best===null
+        :(!!search.best&&search.best.feasible&&
+          search.best.W<=382&&search.best.meshOk&&
+          search.top.every(function(l){return l.feasible;}));
+      add("V2.6 패키징 최적화 필수조건 우선 (폭 382mm)",
+        search.feasible>0&&bestOk,
+        "평가 "+search.evaluated+"개 · 유효 "+search.feasible+
+        "개 · 최적 폭 "+(search.best?fmt(search.best.W,1)+"mm ≤382"
+          :"없음")+" · 유효 후보 있는데 위반 best면 FAIL");
+      v24.inp.layout.maxW=10;
+      var searchNone=v25LayoutSearch(ev,30);
+      v24.inp.layout.maxW=0;
+      add("V2.6 유효 후보 없으면 최적안 없음+최근접 위반 별도",
+        searchNone.best===null&&!!searchNone.nearest&&
+        !searchNone.nearest.feasible&&
+        searchNone.nearest.violation>0,
+        "폭 10mm 제한: best 없음 · 최근접 위반 폭 "+
+        fmt(searchNone.nearest.W,0)+"mm 위반량 "+
+        fmt(searchNone.nearest.violation,0));
+      /* 5. P3 합류 토크 */
+      var expJoin=450+180*3*0.98;
+      var expTrans=expJoin*1.2*0.98;
+      v24.inp.p3.tDrive=360;
+      var evP3Up=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72});
+      v24.inp.p3.tDrive=saveP3T;
+      var evP3Only=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72},
+        {mode:"p3only"});
+      var evP2Only=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72},
+        {mode:"p2only"});
+      var evRegen=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72},
+        {mode:"regen"});
+      var evRev=v25ExtEval({zp:20,zm:60,zt:72,zo:24,zd:72},
+        {mode:"reverse"});
+      add("V2.6 P3 합류 토크 Tjoin/Ttransfer (중복 없음)",
+        Math.abs(ev.torques.tJoin-expJoin)<1e-9&&
+        Math.abs(ev.torques.tTransfer-expTrans)<1e-9&&
+        evP3Up.forces.B.ft>ev.forces.B.ft&&
+        evP3Up.forces.C.ft>ev.forces.C.ft&&
+        evP3Up.strength.B.sf<ev.strength.B.sf,
+        "T4AT_out(합류 전) 450 + TP3 180×3×0.98 → Tjoin "+
+        fmt(ev.torques.tJoin,1)+" · Ttransfer "+
+        fmt(ev.torques.tTransfer,1)+"Nm · P3 토크 2배 시 B/C "+
+        "접선력 "+fmt(ev.forces.B.ft,0)+"→"+
+        fmt(evP3Up.forces.B.ft,0)+" / "+fmt(ev.forces.C.ft,0)+
+        "→"+fmt(evP3Up.forces.C.ft,0)+"N");
+      add("V2.6 구동 조건별 전달토크 (단독/회생/후진)",
+        evP3Only.torques.t4at===0&&evP3Only.forces.B.ft>0&&
+        evP2Only.torques.tP3===0&&evP2Only.forces.A.ft===0&&
+        Math.abs(evP2Only.torques.tJoin-450)<1e-9&&
+        evRegen.torques.tJoin<0&&evRegen.strength.sf>0&&
+        evRev.torques.tP3<0&&evRev.torques.tJoin<0,
+        "P3 단독 Tjoin "+fmt(evP3Only.torques.tJoin,0)+
+        " · P2 단독 Tjoin "+fmt(evP2Only.torques.tJoin,0)+
+        " (A 치합력 0) · 회생 Tjoin "+
+        fmt(evRegen.torques.tJoin,0)+" · 후진 Tjoin "+
+        fmt(evRev.torques.tJoin,0)+"Nm");
+      /* 6. 축좌표 역설계: 메인·디프 고정 두 원 교점 */
+      v24.inp.layout.diffFixed=1;
+      v24.inp.layout.diffX=180; v24.inp.layout.diffY=60;
+      var layFix=v25LayoutEval(ev);
+      v24.inp.layout.p3RegionOn=1;
+      v24.inp.layout.p3XMin=500; v24.inp.layout.p3XMax=600;
+      var layRegion=v25LayoutEval(ev);
+      v24.inp.layout.p3RegionOn=0;
+      v24.inp.layout.noGoOn=1;
+      v24.inp.layout.noGoX=0; v24.inp.layout.noGoY=0;
+      v24.inp.layout.noGoR=200;
+      var layNoGo=v25LayoutEval(ev);
+      v24.inp.layout.noGoOn=0;
+      v24.inp.layout.diffFixed=0;
+      add("V2.6 축좌표 역설계 (두 원 교점·영역 제한)",
+        layFix.shafts.diff.x===180&&layFix.shafts.diff.y===60&&
+        Math.abs(layFix.dist.B-ev.B)<0.01&&
+        Math.abs(layFix.dist.C-ev.C)<0.01&&layFix.meshOk&&
+        !layRegion.feasible&&!layRegion.regionOk&&
+        layNoGo.collisions.some(function(c){
+          return c.kind.indexOf("간섭 금지")===0; }),
+        "디프 (180,60) 고정 → 트랜스퍼 ("+
+        fmt(layFix.shafts.trans.x,0)+","+
+        fmt(layFix.shafts.trans.y,0)+") · B/C 실제 "+
+        fmt(layFix.dist.B,1)+"/"+fmt(layFix.dist.C,1)+
+        "mm · P3 영역 밖·금지 영역 침범 탈락");
+      /* 7. 배치각 정밀도 단계 */
+      add("V2.6 배치각 탐색 단계 (30/15/5/국부 1°)",
+        v26AngleStep("fast")===30&&v26AngleStep("normal")===15&&
+        v26AngleStep("precise")===5&&search.top.length>1,
+        "빠른 30° · 일반 15° · 정밀 5°(단계 축소) · 국부 1° · "+
+        "복수 유효 후보 "+search.top.length+"개 비교");
+      add("V2.6 베어링 지지반력·수명",false,
+        "4단 지지구조·정격 미정 — 치합 합성력까지만 산정, "+
+        "추가 제원 필요","not");
+    }finally{
+      v24.inp.ext=saveExt;
+      v24.inp.layout=saveLayout;
+      v24.inp.center.mode=saveCenterMode;
+      v24.inp.p3.tDrive=saveP3T;
+    }
   }
   v25Bind();
 
