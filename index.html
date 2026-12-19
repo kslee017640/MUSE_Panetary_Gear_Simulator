@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V1.9</title>
+<title>유성기어 시뮬레이터 V2.0</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1226,13 +1226,36 @@
   .a7-vec h4{margin:0 0 4px;font-size:13px;text-align:center}
   .a7-vec svg{width:100%;height:auto;display:block}
   @media (max-width:900px){.a7-vectors{grid-template-columns:1fr 1fr}}
+
+  /* V2.0: 탭 내용을 현재 모드에 맞게 전환 (4속 / A7TR1H / 그 외) */
+  .mode-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:0 0 12px;padding:9px 13px;border:1px solid var(--line);
+    border-radius:12px;background:var(--panel);font-size:13px;
+    font-weight:700;color:var(--muted)}
+  .mode-banner b{color:var(--ink);font-size:14px}
+  .mode-banner .mode-dot{width:9px;height:9px;border-radius:50%;
+    background:var(--planet);flex:none}
+  .mode-scope[hidden]{display:none}
+  .mode-notice{margin-top:18px;text-align:left}
+  .mode-notice h2{margin:0 0 8px;font-size:17px}
+  .mode-notice p{margin:0 0 12px;color:var(--muted);font-weight:600;
+    line-height:1.65}
+  .a7-flow-row{display:grid;grid-template-columns:86px 1fr 92px;gap:8px;
+    align-items:center;margin:5px 0;font-size:12.5px;font-weight:700}
+  .a7-flow-track{height:14px;border-radius:7px;background:var(--chip);
+    position:relative;overflow:hidden}
+  .a7-flow-bar{position:absolute;top:0;bottom:0;border-radius:7px}
+  .a7-flow-val{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:640px){
+    .a7-flow-row{grid-template-columns:70px 1fr 80px;font-size:11.5px}
+  }
 </style>
 </head>
 <body>
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V1.9",
+  "version": "V2.0",
   "version_date": "2026-12-19",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
   "generated_at_local": "기본값 스냅샷",
@@ -2898,7 +2921,8 @@
     "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점",
     "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가",
     "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통",
-    "2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증 시트 대조, 핸드오프·CSV·제원 JSON 연동. 다음 V1.10"
+    "2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증 시트 대조, 핸드오프·CSV·제원 JSON 연동. 다음 V1.10",
+    "2026-12-19 V2.0: 탭 내용을 현재 모드에 맞게 전환 — 상세/부품/최적화/검증 탭이 4속 전용인 채 A7 모드에서도 보이던 문제 수정. A7: 동력 흐름·효율(메시 상대동력 μ 간이 모델)·계산시트·오더 / 마찰요소 용량(UD/C·35/C·4&OD/C·7L/B·26/B, 예시 제원)·유성기어 강도(FRT/MID/RR 제원, Lewis·ZEZH 추정)·베어링/스러스트·과속 / 목표 기어비 표(자동 탐색 준비 중 명시) / A7 시트 대조 검증. 4속은 기존 탭 그대로, 싱글·더블·심슨·라비뇨·레펠레티에는 메인만 지원 안내만 표시(4속 내용 숨김). 각 탭 상단 현재 모드 배너, 탭 부제목도 모드별 전환. 계산시트·오더·베어링 패널은 메인에서 각 탭으로 이동. 다음 V2.1"
   ],
   "no_repeat_rules": [
     "라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다",
@@ -2927,7 +2951,7 @@
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V1.9 · 2026-12-19</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V2.0 · 2026-12-19</span></h1>
     <p>유성기어 일곱 가지 구성을 직접 돌려 보세요. 각 모드 버튼의 <b>?</b>를 누르면 설명이 뜹니다.</p>
   </header>
 
@@ -4372,7 +4396,38 @@
     <span class="detail-gear-label" id="detailGearLabel">단수</span>
     <div class="presets detail-gears" id="detailGears" role="group" aria-label="단수 선택 (상세 탭)"></div>
   </div>
-  <p class="detail-note" id="detailNote" hidden>운전 조건·반력·응력 등 상세 패널은 4속 이중 세트 기준이에요. 전 단수 자동 검증은 전 모드 기준입니다.</p>
+  <p class="detail-note" id="detailNote" hidden>아래 패널은 4속 이중 세트 전용이에요.</p>
+  <div class="mode-scope" data-scope="a7" hidden>
+  <h3 class="group-head">A7TR1H 동력 흐름 · 효율 <small>노드 동력 · 메시 손실 간이 모델</small></h3>
+  <section class="card pad sheet a7-panel" id="a7PowerPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>동력 흐름 · 전달 효율 <span style="color:var(--muted);font-weight:600">A7TR1H D1~D7 · 후진</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="동력 흐름 · 전달 효율 패널" aria-expanded="false" aria-controls="a7PowerBody" aria-label="동력 흐름 · 전달 효율 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7PowerSummary">계산 중…</p>
+    <div class="detail-body" id="a7PowerBody" hidden>
+      <div class="a7-inputs">
+        <label>메시 손실계수 μ (% · 간이 모델)<input class="spec-input" type="number" step="any" value="1" id="a7MuPct" inputmode="decimal" aria-label="A7 메시 손실계수 퍼센트" /></label>
+        <label>기준 조건<input class="spec-input" type="text" value="입력 rpm·단수별 토크는 부품 설계 베어링 패널 값" readonly aria-label="A7 동력 기준 조건" /></label>
+      </div>
+      <div id="a7PowerTables"></div>
+      <p class="hint">노드 동력은 입력 토크·동력 1 정규화(부호는 계산시트 규약)이고, 손실은 각 메시의 캐리어 기준 상대동력에 μ를 곱해 합산한 간이 모델이에요. P<sub>out</sub>=P<sub>in</sub>−P<sub>loss</sub> 평형을 유지하며, 베어링·교반·드래그 손실과 P1/P2 모터·인버터 손실은 포함하지 않았어요. 내부 순환동력이 입력보다 큰 단수는 그대로 표시합니다.</p>
+    </div>
+    </div>
+  </section>
+  <h3 class="group-head">A7TR1H 요소 속도 · 토크 <small>계산시트</small></h3>
+  <div id="a7SheetSlot"></div>
+  <h3 class="group-head">A7TR1H 오더 분석 <small>메시 오더 · 사이드밴드</small></h3>
+  <div id="a7OrderSlot"></div>
+  </div>
+  <div class="mode-scope" data-scope="other" hidden>
+    <section class="card pad mode-notice">
+      <h2>이 모드는 메인 시뮬레이션만 지원해요</h2>
+      <p>상세 분석 탭은 <b>4속 이중 세트</b>와 <b>A7TR1H 7단</b> 전용이에요.
+      지금 모드에서는 다른 변속기의 내용을 표시하지 않습니다.
+      위 모드 버튼에서 4속 이중 세트나 A7TR1H 7단을 고르면 이 탭이 그 변속기 기준으로 바뀝니다.</p>
+      <button type="button" class="v18-btn primary" data-goto-main>메인 시뮬레이션으로</button>
+    </section>
+  </div>
 
   <h3 class="group-head">조립성 검토 <small>피니언 배치 · 위상 · 간섭</small></h3>
   <section class="card pad sheet" id="asmPanel" aria-label="조립성 검토">
@@ -5425,6 +5480,79 @@
 
 
   <div id="tabParts" role="tabpanel" aria-labelledby="tabBtnParts" hidden>
+  <div class="mode-scope" data-scope="a7" hidden>
+  <h3 class="group-head">A7TR1H 마찰요소 용량 <small>UD/C · 35/C · 4&amp;OD/C · 7L/B · 26/B</small></h3>
+  <section class="card pad sheet a7-panel" id="a7FricPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>마찰요소 요구 용량 <span style="color:var(--muted);font-weight:600">A7TR1H 체결 요소별</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="마찰요소 요구 용량 패널" aria-expanded="false" aria-controls="a7FricBody" aria-label="마찰요소 요구 용량 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7FricSummary">계산 중…</p>
+    <div class="detail-body" id="a7FricBody" hidden>
+      <table class="calc spec-table hyb-table" aria-label="A7 마찰요소 예시 제원 입력">
+        <thead><tr><th scope="col">항목 (예시값 · 실차 제원 아님)</th><th scope="col">값</th><th scope="col">단위</th></tr></thead>
+        <tbody>
+          <tr><td>설계 안전율</td><td><input class="spec-input" type="number" step="any" value="1.5" data-a7fric="safety" inputmode="decimal" aria-label="A7 마찰 설계 안전율" /></td><td class="hyb-unit">-</td></tr>
+          <tr><td>마찰판 내경</td><td><input class="spec-input" type="number" step="any" value="55" data-a7fric="riMm" inputmode="decimal" aria-label="A7 마찰판 내경 mm" /></td><td class="hyb-unit">mm</td></tr>
+          <tr><td>마찰판 외경</td><td><input class="spec-input" type="number" step="any" value="75" data-a7fric="roMm" inputmode="decimal" aria-label="A7 마찰판 외경 mm" /></td><td class="hyb-unit">mm</td></tr>
+          <tr><td>마찰면 개수</td><td><input class="spec-input" type="number" step="any" value="6" data-a7fric="faces" inputmode="decimal" aria-label="A7 마찰면 개수" /></td><td class="hyb-unit">면</td></tr>
+          <tr><td>동마찰계수 μ</td><td><input class="spec-input" type="number" step="any" value="0.12" data-a7fric="muDyn" inputmode="decimal" aria-label="A7 동마찰계수" /></td><td class="hyb-unit">-</td></tr>
+          <tr><td>피스톤 면적</td><td><input class="spec-input" type="number" step="any" value="80" data-a7fric="pistonCm2" inputmode="decimal" aria-label="A7 피스톤 면적 cm2" /></td><td class="hyb-unit">cm²</td></tr>
+          <tr><td>최대 유압</td><td><input class="spec-input" type="number" step="any" value="2" data-a7fric="pMaxMpa" inputmode="decimal" aria-label="A7 최대 유압 MPa" /></td><td class="hyb-unit">MPa</td></tr>
+        </tbody>
+      </table>
+      <div id="a7FricTables"></div>
+      <p class="hint">요구 토크 = 반력토크비(입력 토크 1 기준) × 단수별 입력 토크(가속 조건, 베어링 패널에서 조절)예요. 용량 T=μ·F<sub>apply</sub>·R<sub>m</sub>·N, F<sub>apply</sub>=P·A, R<sub>m</sub>은 균일 마모 가정 (R<sub>o</sub>+R<sub>i</sub>)/2입니다. 제원 기본값은 4속 패널과 같은 예시값이라 용량 부족으로 나오는 게 정상이며, 실차 제원을 넣어야 판정이 의미 있어요.</p>
+    </div>
+    </div>
+  </section>
+  <h3 class="group-head">A7TR1H 유성기어 강도 <small>FRT · MID · RR 제원 기준 간이 모델</small></h3>
+  <section class="card pad sheet a7-panel" id="a7GstrPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>유성기어 강도 <span style="color:var(--muted);font-weight:600">FRT/MID/RR 치합별</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="유성기어 강도 패널" aria-expanded="false" aria-controls="a7GstrBody" aria-label="유성기어 강도 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7GstrSummary">계산 중…</p>
+    <div class="detail-body" id="a7GstrBody" hidden>
+      <table class="calc spec-table hyb-table" aria-label="A7 강도 가정 입력">
+        <thead><tr><th scope="col">항목 (가정값)</th><th scope="col">값</th><th scope="col">단위</th></tr></thead>
+        <tbody>
+          <tr><td>치폭 b (전 세트 공통 가정)</td><td><input class="spec-input" type="number" step="any" value="20" data-a7gstr="b" inputmode="decimal" aria-label="A7 치폭 mm" /></td><td class="hyb-unit">mm</td></tr>
+          <tr><td>허용 굽힘응력 (추정)</td><td><input class="spec-input" type="number" step="any" value="500" data-a7gstr="allowF" inputmode="decimal" aria-label="A7 허용 굽힘응력 MPa" /></td><td class="hyb-unit">MPa</td></tr>
+          <tr><td>허용 면압 (추정)</td><td><input class="spec-input" type="number" step="any" value="1500" data-a7gstr="allowH" inputmode="decimal" aria-label="A7 허용 면압 MPa" /></td><td class="hyb-unit">MPa</td></tr>
+        </tbody>
+      </table>
+      <div id="a7GstrTables"></div>
+      <p class="hint">모듈·압력각·헬릭스각·방향은 메인 잇수·제원 표(FRT/MID/RR)를 그대로 쓰고, 접선력은 가속 조건 피니언 작용력(피니언 1개당 최대 단수)을 씁니다. 굽힘은 Lewis 치형계수 추정, 접촉은 Z<sub>E</sub>·Z<sub>H</sub> 간이식(K<sub>A</sub>1.25·K<sub>V</sub>1.1·K<sub>Hβ</sub>1.15 가정)이라 정식 ISO 6336 인증 계산이 아니에요.</p>
+    </div>
+    </div>
+  </section>
+  <h3 class="group-head">A7TR1H 피니언 베어링 · 스러스트력 <small>니들 N1~N11 · 스러스트 T1~T12</small></h3>
+  <div id="a7BearSlot"></div>
+  <h3 class="group-head">A7TR1H 과속 검토 <small>자유 요소 · 피니언 상대속도</small></h3>
+  <section class="card pad sheet a7-panel" id="a7OverPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>자유 요소 · 피니언 과속 <span style="color:var(--muted);font-weight:600">A7TR1H 전 단수</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="자유 요소 · 피니언 과속 패널" aria-expanded="false" aria-controls="a7OverBody" aria-label="자유 요소 · 피니언 과속 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7OverSummary">계산 중…</p>
+    <div class="detail-body" id="a7OverBody" hidden>
+      <div class="a7-inputs">
+        <label>최대 입력 회전수 (rpm)<input class="spec-input" type="number" step="any" value="6000" id="a7MaxRpm" inputmode="decimal" aria-label="A7 최대 입력 회전수 rpm" /></label>
+        <label>과속 기준<input class="spec-input" type="text" value="자유 요소 입력 2.0배 초과 시 경고" readonly aria-label="A7 과속 기준" /></label>
+      </div>
+      <div id="a7OverTables"></div>
+      <p class="hint">속도는 입력 1.000 정규화와 최대 입력 회전수 환산을 함께 표시해요. 피니언은 캐리어 기준 상대 자전(= 니들베어링 상대회전수)이에요.</p>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div class="mode-scope" data-scope="other" hidden>
+    <section class="card pad mode-notice">
+      <h2>이 모드는 메인 시뮬레이션만 지원해요</h2>
+      <p>부품 설계 탭은 <b>4속 이중 세트</b>와 <b>A7TR1H 7단</b> 전용이에요.
+      지금 모드에서는 다른 변속기의 내용을 표시하지 않습니다.
+      위 모드 버튼에서 4속 이중 세트나 A7TR1H 7단을 고르면 이 탭이 그 변속기 기준으로 바뀝니다.</p>
+      <button type="button" class="v18-btn primary" data-goto-main>메인 시뮬레이션으로</button>
+    </section>
+  </div>
 <h3 class="group-head">유성기어 강도 <small>SET1 · SET2 외접/내접 치합</small></h3>
   <section class="card pad sheet" id="gstrPanel" aria-label="유성기어 강도">
     <div class="detail-panel" data-collapsed="true">
@@ -5468,8 +5596,72 @@
   </section>
   </div>
   <div id="tabOpt" role="tabpanel" aria-labelledby="tabBtnOpt" hidden>
+  <div class="mode-scope" data-scope="a7" hidden>
+  <h3 class="group-head">A7TR1H 잇수 최적화 <small>목표 기어비 대비 현재안</small></h3>
+  <section class="card pad sheet a7-panel" id="a7OptPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>잇수 탐색 <span style="color:var(--muted);font-weight:600">준비 중 · 목표 기어비 표</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="잇수 탐색 패널" aria-expanded="false" aria-controls="a7OptBody" aria-label="잇수 탐색 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7OptSummary">계산 중…</p>
+    <div class="detail-body" id="a7OptBody" hidden>
+      <div class="opt-stale">A7TR1H 잇수 자동 탐색은 준비 중이에요. 아래 목표 기어비와 현재 잇수안의 오차를 먼저 확인하세요. 잇수는 메인 시뮬레이션에서 바꾸면 전 탭이 즉시 다시 계산됩니다.</div>
+      <div id="a7OptTables"></div>
+      <p class="hint">목표값 기본값은 시트 기어비(D1 4.587 ~ D7 0.566, 스팬 8.1005)예요. 탐색을 붙일 때는 FRT/MID/RR 잇수 11개와 조립 위상·피니언 간섭·자유 요소 과속·마찰요소 반력을 제약으로 걸어야 해서, 4속 탐색식을 그대로 재사용하지 않습니다.</p>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div class="mode-scope" data-scope="other" hidden>
+    <section class="card pad mode-notice">
+      <h2>이 모드는 메인 시뮬레이션만 지원해요</h2>
+      <p>설계 최적화 탭은 <b>4속 이중 세트</b>와 <b>A7TR1H 7단</b> 전용이에요.
+      지금 모드에서는 다른 변속기의 내용을 표시하지 않습니다.
+      위 모드 버튼에서 4속 이중 세트나 A7TR1H 7단을 고르면 이 탭이 그 변속기 기준으로 바뀝니다.</p>
+      <button type="button" class="v18-btn primary" data-goto-main>메인 시뮬레이션으로</button>
+    </section>
+  </div>
   </div>
   <div id="tabData" role="tabpanel" aria-labelledby="tabBtnData" hidden>
+  <div class="mode-scope" data-scope="a7" hidden>
+  <h3 class="group-head">A7TR1H 검증 <small>시트 대조 · 평형 잔차</small></h3>
+  <section class="card pad sheet a7-panel" id="a7VerifyPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>A7TR1H 자동 검증 <span style="color:var(--muted);font-weight:600">기어비·토크·오더·작용력 시트 대조</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="A7TR1H 자동 검증 패널" aria-expanded="false" aria-controls="a7VerifyBody" aria-label="A7TR1H 자동 검증 패널 펼치기">+</button></div>
+    <p class="detail-summary" id="a7VerifySummary">계산 중…</p>
+    <div class="detail-body" id="a7VerifyBody" hidden>
+      <div id="a7VerifyTables"></div>
+      <p class="hint">시트 대조 항목은 기본 잇수·제원·토크로 임시 복원해 검사하므로, 잇수를 바꿔도 기준값 검증은 그대로예요. 현재 잇수 잔차는 지금 입력 기준으로 따로 표시합니다. 내보내기(핸드오프·JSON·CSV·리셋)는 아래 공통 버튼을 쓰세요.</p>
+    </div>
+    </div>
+  </section>
+  <h3 class="group-head">A7TR1H 계산식 · 적용 가정 <small>모델 한계</small></h3>
+  <section class="card pad sheet a7-panel" id="a7FormulaPanel">
+    <div class="detail-panel" data-collapsed="true">
+    <div class="sec-head"><h2>계산식 · 적용 가정 · 한계 <span style="color:var(--muted);font-weight:600">A7TR1H</span></h2>
+      <button type="button" class="collapse-btn" data-collapse data-label="A7 계산식 패널" aria-expanded="false" aria-controls="a7FormulaBody" aria-label="A7 계산식 패널 펼치기">+</button></div>
+    <p class="detail-summary">Willis 4식 · 토크 λ 평형 · 작용력 벡터합 · 효율 간이식</p>
+    <div class="detail-body" id="a7FormulaBody" hidden>
+    <div class="formula-box">
+      <p><b>구조</b> FRONT 싱글(S1 고정·R1 입력·C1=0.6212) + MID 더블(S2=C1·C2=S3) + REAR 라비뇨(R34 출력). 체결 UD/C·35/C·4&amp;OD/C·7L/B·26/B 중 2개로 D1~D7, 후진은 D1 역구동이에요.</p>
+      <p><b>속도·토크</b> Willis 4식 + 체결 2조건 선형해, 토크는 λ(가상일) + 노드 평형 6식. 부호는 계산 시트 규약을 따릅니다.</p>
+      <p><b>작용력</b> 작동 피치원 지름(전위 반영 보정)과 캐리어 삼각형(Mid a49.0 b41.6 c29.8 · Rear a59.9 b47.4 c37.7) 벡터합. 기준은 가속 조건 단수별 토크·입력 1000rpm이며 비례 재계산해요.</p>
+      <p><b>효율·강도·마찰</b> 메시 상대동력×μ 손실, Lewis/Z<sub>E</sub>Z<sub>H</sub> 강도, μFR<sub>m</sub>N 마찰 용량은 모두 간이·추정 모델이에요. 마찰·강도 제원 기본값은 실차 값이 아닌 예시·가정값입니다.</p>
+      <p><b>미포함</b> P1/P2 모터 운전점·인버터·배터리, 변속 과도·열해석, 잇수 자동 탐색은 아직 없어요.</p>
+    </div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div class="mode-scope" data-scope="other" hidden>
+    <section class="card pad mode-notice">
+      <h2>이 모드는 메인 시뮬레이션만 지원해요</h2>
+      <p>검증·데이터 탭은 <b>4속 이중 세트</b>와 <b>A7TR1H 7단</b> 전용이에요.
+      지금 모드에서는 다른 변속기의 내용을 표시하지 않습니다.
+      위 모드 버튼에서 4속 이중 세트나 A7TR1H 7단을 고르면 이 탭이 그 변속기 기준으로 바뀝니다.</p>
+      <button type="button" class="v18-btn primary" data-goto-main>메인 시뮬레이션으로</button>
+    </section>
+  </div>
 <h3 class="group-head">계산식 · 적용 가정 <small>모델 한계</small></h3>
   <section class="card pad sheet" id="formulaPanel" aria-label="계산식 적용 가정">
     <div class="detail-panel" data-collapsed="true">
@@ -5497,18 +5689,19 @@
     <div class="detail-body" id="warnBody" hidden><div id="warnList"></div></div>
     </div>
   </section>
-  <h3 class="group-head">변경 이력 <small>버전 규칙 0.1씩 인상</small></h3>
-  <section class="card pad sheet" id="changelogPanel" aria-label="변경 이력">
+  <h3 class="group-head" data-scope="common">변경 이력 <small>버전 규칙 0.1씩 인상</small></h3>
+  <section class="card pad sheet" id="changelogPanel" data-scope="common" aria-label="변경 이력">
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V1.9 · 2026-12-19 — A7TR1H 7단 HEV 모드 추가 (계산시트·오더·베어링/스러스트)</p>
+    <p class="detail-summary">V2.0 · 2026-12-19 — 탭 내용을 현재 모드에 맞게 전환 (4속/A7TR1H/그 외)</p>
     <div class="detail-body" id="changelogBody" hidden>
     <ul class="warn-list">
+      <li><b>V2.0 (2026-12-19)</b> 탭 내용을 현재 모드에 맞게 전환: 상세 분석/부품 설계/설계 최적화/검증·데이터가 4속 전용인 채 A7TR1H 모드에서도 보이던 문제 수정. A7 모드에서는 동력 흐름·효율·계산시트·오더(상세), 마찰요소 용량·유성기어 강도·베어링/스러스트·과속(부품), 목표 기어비 표(최적화, 자동 탐색 준비 중), A7 시트 대조 검증(검증·데이터)으로 바뀌고, 4속 모드는 기존 탭 그대로, 그 외 모드는 메인만 지원 안내만 표시. 각 탭 상단에 현재 모드명 표시, 모드 전환 시 즉시 반영.</li>
       <li><b>V1.9 (2026-12-19)</b> A7TR1H 7단 HEV 모드 추가: FRONT 싱글(S1 고정·R1 입력)+MID 더블+REAR 라비뇨, D1~D7·후진(D1 역구동), 2D/ISO 3D, 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름), 레버 선도(고정 스케일), 작동표, 잇수·제원 조절, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건 시트 기준, 토크·회전수 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동.</li>
       <li><b>V1.8 (2026-12-19)</b> 회생 동력 평형 부호 수정(P<sub>out</sub>=P<sub>in</sub>−P<sub>loss</sub>), 하이브리드 경계별 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto, 입력 검증 통합, 마찰요소 독립 설계, 유성기어 강도, 피니언 베어링, 슬립 열해석, 5탭 UI, 검증 강화(PASS/FAIL/WARNING/NOT TESTED), 설정 JSON v3.</li>
       <li><b>V1.7 (2026-12-19)</b> 피니언 배치 직접 계산, 복합 위상 합동조건, 간섭 판정 통합, 모터 4사분면, 손실 개별 on/off, 잇수 최적화, 마찰 용량, 과속, 슬립 에너지, CSV·JSON v2.</li>
-      <li>버전 규칙: 업데이트마다 0.1씩 인상 (다음 V1.10).</li>
+      <li>버전 규칙: 업데이트마다 0.1씩 인상 (다음 V2.1).</li>
     </ul>
     </div>
     </div>
@@ -9269,6 +9462,7 @@
     a7SheetRender();
     a7OrderRender();
     a7BearRender();
+    a7TabRender();
   }
   function a7SetGear(g){
     A7_ELS.forEach(function(e){a7[e]=false;});
@@ -10023,6 +10217,445 @@
       "스러스트 최대 "+maxThrust.name+" D"+maxThrust.g+" "+
       a7Num(maxThrust.v)+"N";
   }
+
+  /* ================= V2.0 A7 전용 탭 패널 =================
+     상세(동력·효율) / 부품(마찰 용량·강도·과속) / 최적화(목표표) /
+     검증(A7 시트 대조). 계산시트·오더·베어링 패널은 탭 스크립트가
+     메인에서 각 탭으로 이동시킨다. */
+  var a7Tab={muPct:1,maxRpm:6000,
+    fric:{safety:1.5,riMm:55,roMm:75,faces:6,muDyn:0.12,
+          pistonCm2:80,pMaxMpa:2},
+    gstr:{b:20,allowF:500,allowH:1500},
+    target:{"1":4.587,"2":2.596,"3":1.610,"4":1.159,"5":0.832,
+            "6":0.653,"7":0.566}};
+  function a7RelPower(r){
+    var w=r.sol.w,T=r.tq.T;
+    return {
+      front:Math.abs(T.S1*(w.S1-w.C1)),
+      mid:Math.abs(T.S2*(w.S2-w.C2)),
+      rearS:Math.abs(T.S3*(w.S3-w.C34)),
+      rearD:Math.abs(T.S4*(w.S4-w.C34)),
+      rearR:Math.abs(T.R34*(w.R34-w.C34))};
+  }
+  function a7PowerRender(){
+    var box=$("a7PowerTables"); if(!box) return;
+    var data=a7GearData(),cur=a7CurGear(),mu=a7Tab.muPct/100;
+    var rows=data.map(function(r){
+      var rel=a7RelPower(r);
+      /* 메시 수: FRONT 2 · MID 3(선-안/안-바깥/바깥-링) ·
+         REAR 싱글선-롱/롱-링/숏-롱/더블선-숏 */
+      var meshRel=2*rel.front+3*rel.mid+
+        rel.rearS+rel.rearR+rel.rearD+rel.rearD;
+      var loss=mu*meshRel;
+      var pinKw=a7.tin[r.gear]*a7.torqueScale*
+        a7.inRpm*2*Math.PI/60/1000;
+      var w=r.sol.w,T=r.tq.T;
+      var nodes=[Math.abs(T.C1*w.C1),Math.abs(T.C2*w.C2),
+        Math.abs(T.S4*w.S4),Math.abs(T.C34*w.C34)];
+      return {gear:r.gear,ratio:r.sol.ratio,rel:rel,meshRel:meshRel,
+        loss:loss,eta:1-loss,pinKw:pinKw,lossKw:loss*pinKw,
+        poutKw:(1-loss)*pinKw,circ:Math.max.apply(null,nodes),
+        outRpm:w.R34*a7.inRpm};
+    });
+    var html=a7Table("단수별 효율 · 손실 (μ "+fmt(a7Tab.muPct,2)+
+      "% · 입력 "+a7Num(a7.inRpm)+"rpm · 단수별 토크 기준)",
+      ["단수","기어비","출력 rpm","입력 kW","손실 kW","출력 kW","η","순환동력"],
+      rows.map(function(r){return {gear:r.gear,cells:[a7GearBtn(r.gear),
+        fmt(r.ratio,3),a7Num(r.outRpm),fmt(r.pinKw,1),fmt(r.lossKw,2),
+        fmt(r.poutKw,1),"<b>"+fmt(r.eta*100,2)+"%</b>",
+        fmt(r.circ,3)+(r.circ>1?" ⚠":"")]};}),cur);
+    html+=a7Table("메시 상대동력 (입력 동력 1 기준 · 손실 산정 근거)",
+      ["단수","FRONT","MID","REAR 싱글선","REAR 더블선","REAR 링","메시 합"],
+      rows.map(function(r){return {gear:r.gear,cells:[a7GearBtn(r.gear),
+        fmt(r.rel.front,3),fmt(r.rel.mid,3),fmt(r.rel.rearS,3),
+        fmt(r.rel.rearD,3),fmt(r.rel.rearR,3),
+        "<b>"+fmt(r.meshRel,3)+"</b>"]};}),cur);
+    /* 현재 단수 노드 동력 흐름 막대 */
+    var cr=data.filter(function(r){return r.gear===cur;})[0]||data[0];
+    var w=cr.sol.w,T=cr.tq.T;
+    var flow=[["입력 R1",1,"#e8590c"],["C1=S2",Math.abs(T.C1*w.C1),"#2456a6"],
+      ["C2=S3",Math.abs(T.C2*w.C2),"#2456a6"],
+      ["S4 더블선",Math.abs(T.S4*w.S4),"#2456a6"],
+      ["C34",Math.abs(T.C34*w.C34),"#2456a6"],
+      ["출력 R34",1,"#2f9e44"]];
+    var fmax=Math.max.apply(null,flow.map(function(f){return f[1];}));
+    html+='<h3 class="sheet-h">현재 단수 동력 흐름 (D'+cr.gear+
+      ' · 입력 동력 1 기준)</h3>'+flow.map(function(f){
+        var pct=fmax>0?Math.min(100,f[1]/fmax*100):0;
+        return '<div class="a7-flow-row"><span>'+f[0]+'</span>'+
+          '<span class="a7-flow-track"><span class="a7-flow-bar" '+
+          'style="left:0;width:'+pct+'%;background:'+f[2]+'"></span></span>'+
+          '<span class="a7-flow-val">'+fmt(f[1],3)+
+          (f[1]>1?" ⚠ 순환":"")+'</span></div>';
+      }).join("");
+    box.innerHTML=html;
+    var worst=rows.slice().sort(function(a,b){return a.eta-b.eta;})[0];
+    $("a7PowerSummary").textContent="효율 최저 D"+worst.gear+" "+
+      fmt(worst.eta*100,2)+"% · D1 "+fmt(rows[0].eta*100,2)+
+      "% · D7 "+fmt(rows[6].eta*100,2)+"% (μ "+fmt(a7Tab.muPct,2)+"%)";
+  }
+  function a7FricRender(){
+    var box=$("a7FricTables"); if(!box) return;
+    var data=a7GearData(),f=a7Tab.fric;
+    var Rm=(f.roMm+f.riMm)/4/1000; /* 내·외경 → 반경 평균 (m) */
+    var fApply=f.pMaxMpa*f.pistonCm2*100;
+    var cap=f.muDyn*Math.max(fApply,0)*Rm*f.faces;
+    var rows=A7_ELS.map(function(e){
+      var best=null;
+      data.forEach(function(r){
+        if(A7_GEARS[r.gear].indexOf(e)<0) return;
+        var req=Math.abs(r.tq.F[e])*a7.tin[r.gear]*a7.torqueScale;
+        if(!best||req>best.req)
+          best={gear:r.gear,ratio:Math.abs(r.tq.F[e]),req:req};
+      });
+      var design=best.req*f.safety;
+      var denom=f.muDyn*Rm*f.faces;
+      return {e:e,best:best,design:design,
+        fMin:denom>0?design/denom:Infinity,
+        pMin:f.pistonCm2>0?(design/denom)/(f.pistonCm2*100):Infinity,
+        needFaces:(f.muDyn*Math.max(fApply,0)*Rm)>0
+          ?Math.ceil(design/(f.muDyn*Math.max(fApply,0)*Rm)):Infinity,
+        usage:cap>0?design/cap*100:Infinity,ok:cap>=design};
+    });
+    var html=a7Table("요소별 요구 · 설계 토크와 예시 용량 대조",
+      ["요소","최대 단수","반력비","요구 Nm","설계 Nm","예시 용량","사용률","판정"],
+      rows.map(function(r){return {cells:[
+        "<b>"+A7_EL_LABEL[r.e]+"</b>","D"+r.best.gear,fmt(r.best.ratio,3),
+        a7Num(r.best.req),"<b>"+a7Num(r.design)+"</b>",a7Num(cap),
+        fmt(r.usage,0)+"%",
+        r.ok?'<span class="sf-badge sf-ok">허용</span>'
+            :'<span class="sf-badge sf-bad">용량 부족</span>']};}),null);
+    html+=a7Table("설계 토크 기준 필요 체결력 · 유압 · 마찰면",
+      ["요소","필요 체결력","필요 유압","요구 마찰면","현재 마찰면"],
+      rows.map(function(r){return {cells:[A7_EL_LABEL[r.e],
+        fmt(r.fMin/1000,1)+" kN",fmt(r.pMin,2)+" MPa",
+        (isFinite(r.needFaces)?r.needFaces:"—")+"면",f.faces+"면"]};}),null);
+    html+='<p class="hint">후진은 D1 조합 역구동이라 UD/C·7L/B 요구는 D1 반력비 × 후진 입력 토크 '+
+      a7Num(a7.tin.R*a7.torqueScale)+'Nm로 따로 보세요.</p>';
+    box.innerHTML=html;
+    var over=rows.filter(function(r){return !r.ok;});
+    $("a7FricSummary").textContent=(over.length
+      ?"⚠ 예시 제원 용량 부족 "+over.map(function(r){
+          return A7_EL_LABEL[r.e]+" "+fmt(r.usage,0)+"%";}).join(" · ")
+      :"전 요소 허용")+" · 설계 최대 "+
+      a7Num(Math.max.apply(null,rows.map(function(r){return r.design;})))+"Nm";
+  }
+  function a7GstrRender(){
+    var box=$("a7GstrTables"); if(!box) return;
+    var fd=a7ForceData(),g=a7Tab.gstr;
+    var K=1.25*1.1*1.15;
+    var ZE=Math.sqrt(1/(Math.PI*2*(1-0.3*0.3)/206000));
+    function specOf(set){
+      var sp=a7.spec[set];
+      return {mn:sp.mn,alpha:sp.alpha,beta:sp.beta,hand:sp.hand,
+        b:g.b,ka:1.25,kv:1.1,khb:1.15,kgamma:1.1,
+        allowF:g.allowF,allowH:g.allowH,eMpa:206000,nu:0.3};
+    }
+    var meshes=[
+      ["FRONT","front","S1↔피니언 외접",a7.Zs1,a7.Zp1,false,
+        function(r){return r.front.ft;}],
+      ["FRONT","front","피니언↔R1 내접",a7.Zp1,a7.Zr1,true,
+        function(r){return r.front.ft;}],
+      ["MID","mid","S2↔안쪽 외접",a7.Zs2,a7.Zin,false,
+        function(r){return r.mid.ft;}],
+      ["MID","mid","안쪽↔바깥 외접",a7.Zin,a7.Zout,false,
+        function(r){return r.mid.ft;}],
+      ["MID","mid","바깥↔R2 내접",a7.Zout,a7.Zr2,true,
+        function(r){return r.mid.ft;}],
+      ["REAR","rear","S4↔숏 외접",a7.Zs4,a7.Zshort,false,
+        function(r){return r.rear.ftD;}],
+      ["REAR","rear","숏↔롱 외접",a7.Zshort,a7.Zlong,false,
+        function(r){return r.rear.ftD;}],
+      ["REAR","rear","롱↔S3 외접",a7.Zlong,a7.Zs3,false,
+        function(r){return r.rear.ftS;}],
+      ["REAR","rear","롱↔R34 내접",a7.Zlong,a7.Zr34,true,
+        function(r){return r.rear.ftR;}]];
+    var rows=meshes.map(function(m){
+      var sp=specOf(m[1]),beta=sp.beta*Math.PI/180;
+      var core=gearStrengthCore(m[3],m[4],Math.min(m[3],m[4]),sp,1,1);
+      var dSmall=sp.mn*Math.min(m[3],m[4])/Math.cos(beta);
+      var best=null;
+      fd.forEach(function(r){
+        var ft=Math.abs(m[6](r));
+        if(!best||ft>best.ft) best={gear:r.gear,ft:ft};
+      });
+      var y=m[5]?0.55:Math.max(0.2,0.484-2.87/Math.max(Math.min(m[3],m[4]),8));
+      var sigmaF=K*best.ft/(g.b*sp.mn*y);
+      var u=Math.max(m[3],m[4])/Math.min(m[3],m[4]);
+      var curv=m[5]?Math.max((u-1)/u,0.01):(u+1)/u;
+      var ZH=2.5/Math.cos(beta);
+      var sigmaH=ZE*ZH*Math.sqrt(K*best.ft/(g.b*dSmall)*curv);
+      return {set:m[0],kind:m[2],z:m[3]+"/"+m[4]+"T",best:best,
+        sigmaF:sigmaF,sigmaH:sigmaH,
+        sf:sigmaF>0?g.allowF/sigmaF:Infinity,
+        sh:sigmaH>0?g.allowH/sigmaH:Infinity,sp:sp};
+    });
+    var html=a7Table("세트 제원 (메인 표 연동)",
+      ["세트","모듈 mn","압력각","헬릭스각","방향","잇수"],
+      [["FRONT","front",a7.Zs1+"·"+a7.Zp1+"·"+a7.Zr1],
+       ["MID","mid",a7.Zs2+"·"+a7.Zin+"/"+a7.Zout+"·"+a7.Zr2],
+       ["REAR","rear",a7.Zs3+"/"+a7.Zs4+"·"+a7.Zlong+"/"+a7.Zshort+
+        "·"+a7.Zr34]].map(function(x){
+        var sp=a7.spec[x[1]];
+        return {cells:["<b>"+x[0]+"</b>",fmt(sp.mn,4),fmt(sp.alpha,1)+"°",
+          fmt(sp.beta,4)+"°",sp.hand,x[2]+"T"]};}),null);
+    html+=a7Table("치합별 최대 하중 · 응력 · 안전율 (가속 조건)",
+      ["치합","최대 단수","Ft/개","σF · SF","σH · SH"],
+      rows.map(function(r){
+        var bad=Math.min(r.sf,r.sh)<1;
+        return {cells:["<b>"+r.set+"</b> "+r.kind+"<br>"+r.z,
+          r.best.gear==="R"?"후진":"D"+r.best.gear,
+          a7Num(r.best.ft)+"N",
+          fmt(r.sigmaF,0)+"MPa · <b>"+fmt(r.sf,2)+"</b>",
+          fmt(r.sigmaH,0)+"MPa · <b>"+fmt(r.sh,2)+"</b>"+
+          (bad?' <span class="sf-badge sf-bad">부족</span>':"")]};}),null);
+    box.innerHTML=html;
+    var weak=rows.slice().sort(function(a,b){
+      return Math.min(a.sf,a.sh)-Math.min(b.sf,b.sh);})[0];
+    $("a7GstrSummary").textContent="가장 취약 "+weak.set+" "+weak.kind+
+      " · SF "+fmt(weak.sf,2)+" / SH "+fmt(weak.sh,2)+
+      " (추정 모델)";
+  }
+  function a7OverRender(){
+    var box=$("a7OverTables"); if(!box) return;
+    var data=a7GearData(),cur=a7CurGear(),nMax=a7Tab.maxRpm;
+    var els=[["S4 더블선","S4",function(r){return !a7Has(A7_GEARS[r.gear],"ud");}],
+      ["C2=S3","C2",function(r){
+        return !a7Has(A7_GEARS[r.gear],"b26")&&
+               !a7Has(A7_GEARS[r.gear],"c35");}],
+      ["R2","R2",function(r){
+        return !a7Has(A7_GEARS[r.gear],"b7")&&
+               !a7Has(A7_GEARS[r.gear],"c35");}],
+      ["C34","C34",function(r){return !a7Has(A7_GEARS[r.gear],"od");}],
+      ["출력 R34","R34",function(){return false;}]];
+    var html=a7Table("요소 속도 (입력 1.000 · 최대 입력 "+
+      a7Num(nMax)+"rpm 환산은 최대 열)",
+      ["요소","D1","D2","D3","D4","D5","D6","D7","최대"],
+      els.map(function(e){
+        var best=null;
+        var cells=data.map(function(r){
+          var v=r.sol.w[e[1]];
+          if(!best||Math.abs(v)>Math.abs(best.v)) best={gear:r.gear,v:v};
+          var over=e[2](r)&&Math.abs(v)>2;
+          return over?'<span class="over-bad">'+signed(v,3)+"</span>"
+                     :signed(v,3);
+        });
+        return {cells:["<b>"+e[0]+"</b>"].concat(cells).concat([
+          "D"+best.gear+" "+signed(best.v,3)+" · "+
+          a7Num(Math.abs(best.v)*nMax)+"rpm"])};
+      }),null);
+    var spins=[["FRONT 피니언","pF"],["MID 안쪽","pIn"],
+      ["MID 바깥","pOut"],["REAR 숏 (N6)","pShort"],
+      ["REAR 롱 (N5)","pLong"]];
+    html+=a7Table("피니언 상대 자전 (입력 1.000 · 니들베어링 상대속도)",
+      ["피니언","D1","D2","D3","D4","D5","D6","D7","최대"],
+      spins.map(function(sp){
+        var best=null;
+        var cells=data.map(function(r){
+          var v=r.spin[sp[1]];
+          if(!best||Math.abs(v)>Math.abs(best.v)) best={gear:r.gear,v:v};
+          return signed(v,3);
+        });
+        return {cells:["<b>"+sp[0]+"</b>"].concat(cells).concat([
+          "D"+best.gear+" "+signed(best.v,3)+" · "+
+          a7Num(Math.abs(best.v)*nMax)+"rpm"])};
+      }),null);
+    box.innerHTML=html;
+    var worst={v:0};
+    data.forEach(function(r){
+      els.forEach(function(e){
+        if(e[2](r)&&Math.abs(r.sol.w[e[1]])>Math.abs(worst.v))
+          worst={v:r.sol.w[e[1]],gear:r.gear,name:e[0]};
+      });
+    });
+    $("a7OverSummary").textContent=worst.name
+      ?"⚠ 자유 요소 과속 "+worst.name+" D"+worst.gear+" "+
+        signed(worst.v,3)+"×입력 · 최대 입력 시 "+
+        a7Num(Math.abs(worst.v)*nMax)+"rpm"
+      :"자유 요소 과속 없음 (2.0배 기준)";
+  }
+  function a7OptRender(){
+    var box=$("a7OptTables"); if(!box) return;
+    var data=a7GearData();
+    var html='<table class="calc a7-calc"><thead><tr>'+
+      ["단수","목표 기어비","현재 기어비","오차","스텝 (현재)"].map(
+        function(x){return '<th scope="col">'+x+"</th>";}).join("")+
+      "</tr></thead><tbody>"+
+      data.map(function(r,i){
+        var t=a7Tab.target[r.gear],cur=r.sol.ratio;
+        var err=(cur/t-1)*100;
+        var step=i<6?fmt(cur/data[i+1].sol.ratio,3):"—";
+        return "<tr><td>"+a7GearBtn(r.gear)+"</td>"+
+          '<td><input class="spec-input" type="number" step="any" value="'+
+          t+'" data-a7target="'+r.gear+'" inputmode="decimal" '+
+          'aria-label="D'+r.gear+' 목표 기어비" /></td>'+
+          "<td><b>"+fmt(cur,3)+"</b></td><td>"+
+          (err>=0?"+":"")+fmt(err,2)+"%</td><td>"+step+"</td></tr>";
+      }).join("")+"</tbody></table>";
+    var span=data[0].sol.ratio/data[6].sol.ratio;
+    var tSpan=a7Tab.target["1"]/a7Tab.target["7"];
+    html+='<p class="hint">현재 스팬 <b>'+fmt(span,4)+'</b> · 목표 스팬 '+
+      fmt(tSpan,4)+' · 현재 잇수 FRONT '+a7.Zs1+"/"+a7.Zp1+"/"+a7.Zr1+
+      " · MID "+a7.Zs2+"/"+a7.Zin+"/"+a7.Zout+"/"+a7.Zr2+
+      " · REAR "+a7.Zs3+"/"+a7.Zs4+"/"+a7.Zlong+"/"+a7.Zshort+"/"+
+      a7.Zr34+"T</p>";
+    box.innerHTML=html;
+    Array.prototype.forEach.call(
+      box.querySelectorAll("[data-a7target]"),function(inp){
+        inp.addEventListener("input",function(){
+          var v=parseFloat(inp.value);
+          if(isFinite(v)&&v>0) a7Tab.target[inp.dataset.a7target]=v;
+        });
+        inp.addEventListener("change",function(){ a7OptRender(); });
+      });
+    var maxErr=Math.max.apply(null,data.map(function(r){
+      return Math.abs(r.sol.ratio/a7Tab.target[r.gear]-1)*100; }));
+    $("a7OptSummary").textContent="자동 탐색 준비 중 · 목표 대비 최대 오차 "+
+      fmt(maxErr,2)+"% · 현재 스팬 "+fmt(span,4);
+  }
+  function a7VerifyRender(){
+    var box=$("a7VerifyTables"); if(!box) return;
+    var items=[];
+    function add(name,ok,detail,warn){
+      items.push({name:name,detail:detail,
+        status:warn?"WARNING":(ok?"PASS":"FAIL")});
+    }
+    /* 현재 잇수 잔차 */
+    var data=a7GearData(),maxResid=0,maxWillis=0;
+    data.forEach(function(r){
+      maxResid=Math.max(maxResid,r.tq.resid);
+      var w=r.sol.w;
+      maxWillis=Math.max(maxWillis,
+        Math.abs(a7.Zs1*w.S1+a7.Zr1*w.R1-(a7.Zs1+a7.Zr1)*w.C1),
+        Math.abs(a7.Zs2*w.S2-a7.Zr2*w.R2-(a7.Zs2-a7.Zr2)*w.C2),
+        Math.abs(a7.Zs3*w.S3+a7.Zr34*w.R34-(a7.Zs3+a7.Zr34)*w.C34),
+        Math.abs(a7.Zs4*w.S4-a7.Zr34*w.R34-(a7.Zs4-a7.Zr34)*w.C34));
+    });
+    add("현재 잇수 Willis 잔차 (전 단수)",maxWillis<1e-9,
+      "최대 잔차 "+maxWillis.toExponential(1));
+    add("현재 잇수 토크 노드 평형 잔차",maxResid<1e-9,
+      "최대 잔차 "+maxResid.toExponential(1)+
+      " · 출력 토크 = 기어비");
+    var ratios=data.map(function(r){return r.sol.ratio;});
+    add("현재 기어비·스팬",ratios.every(isFinite),
+      ratios.map(function(r){return fmt(r,3);}).join(" / ")+
+      " · 스팬 "+fmt(ratios[0]/ratios[6],4));
+    /* 기본값 시트 대조 (임시 복원) */
+    var saveTeeth={},saveSpec=JSON.parse(JSON.stringify(a7.spec)),
+        saveTin=JSON.parse(JSON.stringify(a7.tin)),
+        saveRpm=a7.inRpm,saveScale=a7.torqueScale,
+        saveCnt={a7F:pinionCount.a7F,a7M:pinionCount.a7M,
+                 a7R:pinionCount.a7R};
+    Object.keys(A7_DEF).forEach(function(k){
+      saveTeeth[k]=a7[k]; a7[k]=A7_DEF[k]; });
+    a7.spec=JSON.parse(JSON.stringify(A7_SPEC_DEF));
+    a7.tin=JSON.parse(JSON.stringify(A7_TIN_DEF));
+    a7.inRpm=1000; a7.torqueScale=1;
+    pinionCount.a7F=6; pinionCount.a7M=4; pinionCount.a7R=4;
+    try{
+      var gd=a7GearData();
+      var expRatio=[4.587,2.596,1.610,1.159,0.832,0.653,0.566];
+      var rErr=0;
+      gd.forEach(function(r,i){
+        rErr=Math.max(rErr,Math.abs(r.sol.ratio-expRatio[i])); });
+      add("시트 기어비·스팬 대조 (기본 잇수)",
+        rErr<0.001&&Math.abs(gd[0].sol.ratio/gd[6].sol.ratio-8.1005)<0.001,
+        "최대 오차 "+rErr.toFixed(4)+" · 스팬 "+
+        fmt(gd[0].sol.ratio/gd[6].sol.ratio,4));
+      var expF={ud:[2.844,1.610,0.998,0.419,0,0,0],
+                c35:[0,0,-1.475,0,1.068,0,0],
+                od:[0,0,0,0.740,1.275,1.000,0.867],
+                b7:[-2.977,0,0,0,0,0,0.515],
+                b26:[0,-0.986,0,0,0,0.347,0]};
+      var fErr=0;
+      gd.forEach(function(r,i){
+        A7_ELS.forEach(function(e){
+          fErr=Math.max(fErr,Math.abs(r.tq.F[e]-expF[e][i])); }); });
+      add("시트 마찰요소 토크 대조",fErr<0.002,
+        "UD/C 최대 "+fmt(gd[0].tq.F.ud,3)+" · 7L/B D1 "+
+        fmt(gd[0].tq.F.b7,3)+" · 최대 오차 "+fErr.toFixed(4));
+      var slipErr=Math.max(Math.abs(Math.abs(gd[6].slip.ud)-2.496),
+        Math.abs(Math.abs(gd[0].slip.c35)-0.440),
+        Math.abs(gd[0].slip.od-1.010),
+        Math.abs(gd[3].slip.b26-1.258));
+      add("시트 상대 슬립속도 대조",slipErr<0.002,
+        "UD/C D7 "+fmt(Math.abs(gd[6].slip.ud),3)+
+        " · OD/C D1 "+fmt(gd[0].slip.od,3));
+      var ordErr=Math.max(Math.abs(gd[0].mesh.front+31.061),
+        Math.abs(gd[0].mesh.mid-36.082),
+        Math.abs(gd[6].mesh.rear-72.001),Math.abs(gd[2].mesh.rear));
+      add("시트 오더 메인 대조 (FRT/MID/RR)",ordErr<0.002,
+        "FRT "+fmt(gd[0].mesh.front,3)+" · MID D1 "+
+        fmt(gd[0].mesh.mid,3)+" · RR D7 "+fmt(gd[6].mesh.rear,3));
+      var fd=a7ForceData(),d1=fd[0],rev=fd[7];
+      var forceErr=Math.max(Math.abs(d1.front.ft-1330.3),
+        Math.abs(d1.front.sum-2660.5),Math.abs(d1.mid.sumI-9671.0),
+        Math.abs(d1.mid.sumO-10867.7),Math.abs(d1.rear.sumS-9100.7),
+        Math.abs(d1.rear.sumL-12239.1),Math.abs(rev.rear.sumS-16463.3));
+      add("시트 피니언 작용력 대조 (가속 조건)",forceErr<2,
+        "D1 Front Ft "+fmt(d1.front.ft,1)+"N · MID ΣFo "+
+        fmt(d1.mid.sumO,1)+"N · Rear ΣFL "+fmt(d1.rear.sumL,1)+
+        "N · 최대 오차 "+fmt(forceErr,2)+"N");
+      function thrustVal(row,g,ci){
+        var c=A7_THRUST_COEF[g][ci],F=row.F;
+        return c[0]*F.F1+c[1]*F.F2+c[2]*F.F3+c[3]*F.F4+c[4]*F.F5;
+      }
+      var thErr=Math.max(Math.abs(thrustVal(d1,"1",0)-9457),
+        Math.abs(thrustVal(d1,"1",4)-17460.5),
+        Math.abs(thrustVal(d1,"1",6)-16586));
+      add("시트 F1~F5·스러스트력 D1 대조",thErr<2,
+        "W "+a7Num(thrustVal(d1,"1",0))+"N · T4 "+
+        a7Num(thrustVal(d1,"1",4))+"N · T6 "+
+        a7Num(thrustVal(d1,"1",6))+"N");
+    }finally{
+      Object.keys(A7_DEF).forEach(function(k){ a7[k]=saveTeeth[k]; });
+      a7.spec=saveSpec; a7.tin=saveTin;
+      a7.inRpm=saveRpm; a7.torqueScale=saveScale;
+      pinionCount.a7F=saveCnt.a7F; pinionCount.a7M=saveCnt.a7M;
+      pinionCount.a7R=saveCnt.a7R;
+    }
+    var over=[];
+    data.forEach(function(r){
+      [["S4",r.sol.w.S4,!a7Has(A7_GEARS[r.gear],"ud")],
+       ["C2/S3",r.sol.w.C2,!a7Has(A7_GEARS[r.gear],"b26")&&
+         !a7Has(A7_GEARS[r.gear],"c35")],
+       ["C34",r.sol.w.C34,!a7Has(A7_GEARS[r.gear],"od")]].forEach(
+        function(e){
+          if(e[2]&&Math.abs(e[1])>2)
+            over.push("D"+r.gear+" "+e[0]+" "+signed(e[1],3));
+        });
+    });
+    add("자유 요소 과속 (2.0배 기준)",over.length===0,
+      over.length?over.join(" · "):"없음",over.length>0);
+    items.push({name:"잇수 자동 탐색 · P1/P2 모터 운전점",
+      status:"NOT TESTED",detail:"미구현 — 준비 중으로 표시"});
+    box.innerHTML='<table class="verify-table"><thead><tr>'+
+      '<th scope="col">항목</th><th scope="col">결과</th>'+
+      '<th scope="col">상세</th></tr></thead><tbody>'+
+      items.map(function(x){
+        var badge=x.status==="PASS"
+          ?'<span class="sf-badge sf-ok">PASS</span>'
+          :(x.status==="WARNING"
+            ?'<span class="sf-badge sf-warn">WARNING</span>'
+            :(x.status==="NOT TESTED"
+              ?'<span class="sf-badge">NOT TESTED</span>'
+              :'<span class="sf-badge sf-bad">FAIL</span>'));
+        return "<tr><td><b>"+x.name+"</b></td><td>"+badge+
+          "</td><td>"+x.detail+"</td></tr>";
+      }).join("")+"</tbody></table>";
+    var nPass=items.filter(function(x){return x.status==="PASS";}).length;
+    var nFail=items.filter(function(x){return x.status==="FAIL";}).length;
+    var nWarn=items.filter(function(x){
+      return x.status==="WARNING";}).length;
+    $("a7VerifySummary").textContent="A7 검증 PASS "+nPass+
+      " / FAIL "+nFail+" / WARNING "+nWarn+" / NOT TESTED 1";
+  }
+  function a7TabRender(){
+    if(!$("a7PowerTables")) return;
+    a7PowerRender(); a7FricRender(); a7GstrRender();
+    a7OverRender(); a7OptRender(); a7VerifyRender();
+  }
+
   /* --- A7 이벤트 --- */
   $("a7Presets").addEventListener("click",function(e){
     var b=e.target.closest("button[data-gear]"); if(!b) return;
@@ -10040,7 +10673,8 @@
       resyncA7(); a7Refresh(); a7Draw();
     });
   });
-  $("modeA7").addEventListener("click",function(e){
+  /* 계산시트·베어링 패널은 상세/부품 탭으로 이동하므로 문서 위임 */
+  document.addEventListener("click",function(e){
     var b=e.target.closest("button[data-a7-gear]"); if(!b) return;
     a7SetGear(b.dataset.a7Gear);
   });
@@ -10096,12 +10730,36 @@
     });
   $("a7InRpm").addEventListener("input",function(e){
     var v=parseFloat(e.target.value);
-    if(isFinite(v)) { a7.inRpm=v; a7BearRender(); }
+    if(isFinite(v)) { a7.inRpm=v; a7BearRender(); a7TabRender(); }
   });
   $("a7TorqueScale").addEventListener("input",function(e){
     var v=parseFloat(e.target.value);
-    if(isFinite(v)) { a7.torqueScale=v/100; a7BearRender(); }
+    if(isFinite(v)) { a7.torqueScale=v/100; a7BearRender(); a7TabRender(); }
   });
+  if($("a7MuPct")) $("a7MuPct").addEventListener("input",function(e){
+    var v=parseFloat(e.target.value);
+    if(isFinite(v)&&v>=0){ a7Tab.muPct=v; a7PowerRender(); }
+  });
+  if($("a7MaxRpm")) $("a7MaxRpm").addEventListener("input",function(e){
+    var v=parseFloat(e.target.value);
+    if(isFinite(v)&&v>0){ a7Tab.maxRpm=v; a7OverRender(); }
+  });
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-a7fric]"),function(inp){
+      inp.addEventListener("input",function(){
+        var v=parseFloat(inp.value);
+        if(isFinite(v)&&v>0){
+          a7Tab.fric[inp.dataset.a7fric]=v; a7FricRender(); }
+      });
+    });
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-a7gstr]"),function(inp){
+      inp.addEventListener("input",function(){
+        var v=parseFloat(inp.value);
+        if(isFinite(v)&&v>0){
+          a7Tab.gstr[inp.dataset.a7gstr]=v; a7GstrRender(); }
+      });
+    });
   function a7SyncInputs(){
     Array.prototype.forEach.call(
       document.querySelectorAll("[data-a7t]"),function(inp){
@@ -13396,7 +14054,7 @@
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="유성기어-계산결과-V1.9.csv";
+      a.href=url; a.download="유성기어-계산결과-V2.0.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -14470,7 +15128,7 @@
       "ΔT "+fmt(th.dT,2)+"°C · 반복 최고 "+fmt(th.peak,1)+"°C");
     var snap=specSnapshot();
     add("설정 JSON v3 (v1/v2 불러오기 호환)",
-      snap.version===3&&snap.app_version==="V1.9",
+      snap.version===3&&snap.app_version==="V2.0",
       "version "+snap.version+" · 구버전 파일은 병합 적용");
     add("CSV 섹션 생성",typeof buildCsv==="function",
       "동력 흐름·강도·베어링·열·최적화 섹션 포함 · 실제 파일 저장 대화상자는 NOT TESTED");
@@ -14505,7 +15163,7 @@
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V1.9 계산 결과,2026-12-19");
+    lines.push("유성기어 시뮬레이터 V2.0 계산 결과,2026-12-19");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -15357,7 +16015,7 @@
     });
     return {
       handoff_version:1,
-      version:"V1.9",
+      version:"V2.0",
       version_date:"2026-12-19",
       generated_at:now.toISOString(),
       generated_at_local:now.toLocaleString("ko-KR"),
@@ -15714,8 +16372,8 @@
          detail:"효율·손실(상대동력×μ), P2·P3 성능맵(토크-속도 외피), 변속 과도응답(토크/관성 단계+P3 필) 1차 구현 완료. 후속 후보: 모터 효율맵 등고선 연동, 외접기어·베어링·교반 손실 추가, 변속 모델에 마찰재 슬립·유압 지연·엔진 토크 개입 반영. 우선순위는 사용자가 정한다"}],
       self_check:runSelfCheck(),
       gear_verification:verifyAll(),
-      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증 시트 대조, 핸드오프·CSV·제원 JSON 연동. 다음 V1.10"],
-      no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 제원 JSON 내보내기/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V1.9(2026-12-19), 다음 업데이트는 V1.10. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것"],
+      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1"],
+      no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 제원 JSON 내보내기/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V2.0(2026-12-19), 다음 업데이트는 V2.1. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것","탭 내용은 현재 모드 전용: 상세/부품/최적화/검증 탭에 다른 변속기(4속) 패널을 그대로 보여주지 말 것. A7은 A7 전용 패널, 4속은 기존 패널, 그 외 모드는 메인만 지원 안내만 표시하고 각 탭 상단에 현재 모드명을 표시한다"],
       how_to_continue:[
         "이 파일 하나가 전체 소스다. 수정 후에도 handoff-data 블록과 다운로드 버튼이 유지되는지 확인할 것",
         "기어비를 바꿀 때는 잇수·연결·작동표를 먼저 검산하고, 표의 비율과 솔버 결과가 일치하는지 확인할 것",
@@ -15923,7 +16581,7 @@
   /* 제원 JSON 내보내기/불러오기: 운전 조건·반력 설정·치제원·마이크로·
      피니언 개수를 파일로 주고받는다 (브라우저 자동 저장 대신). */
   function specSnapshot(){
-    return {kind:"planetary-gear-spec",version:3,app_version:"V1.9",
+    return {kind:"planetary-gear-spec",version:3,app_version:"V2.0",
       exported_at:new Date().toISOString(),
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
       pinionCount:pinionCount,
@@ -17202,7 +17860,35 @@
   /* 검증·데이터: 검증 패널 + 내보내기 버튼 줄 */
   moveWithHead($("verifyPanel"),data);
   var exportBar=document.querySelector(".export-bar");
-  if(exportBar) data.appendChild(exportBar);
+  if(exportBar){ exportBar.dataset.scope="common"; data.appendChild(exportBar); }
+
+  /* V2.0: A7 패널을 메인에서 각 탭으로 이동
+     계산시트·오더 → 상세 분석, 베어링·스러스트 → 부품 설계 */
+  var a7Sheet=$("a7SheetPanel"), a7Order=$("a7OrderPanel"),
+      a7Bear=$("a7BearPanel");
+  if(a7Sheet&&$("a7SheetSlot")) $("a7SheetSlot").appendChild(a7Sheet);
+  if(a7Order&&$("a7OrderSlot")) $("a7OrderSlot").appendChild(a7Order);
+  if(a7Bear&&$("a7BearSlot")) $("a7BearSlot").appendChild(a7Bear);
+
+  /* V2.0: 기존 4속 패널들을 모드 범위(cst)로 감싼다.
+     A7 범위·기타 모드 안내·공통(변경 이력·내보내기)은 제외한다. */
+  [detail,parts,opt,data].forEach(function(panel){
+    if(!panel) return;
+    var wrap=document.createElement("div");
+    wrap.className="mode-scope";
+    wrap.dataset.scope="cst";
+    var kids=Array.prototype.slice.call(panel.childNodes);
+    var firstScoped=null;
+    kids.forEach(function(node){
+      if(node.nodeType===1&&node.dataset&&node.dataset.scope){
+        if(!firstScoped) firstScoped=node;
+        return;
+      }
+      wrap.appendChild(node);
+    });
+    if(firstScoped) panel.insertBefore(wrap,firstScoped);
+    else panel.appendChild(wrap);
+  });
 
   /* 단수 바를 탭 패널 밖으로 빼서 메인 외 모든 탭에서 쓰게 한다 */
   var gearBar=document.querySelector(".detail-gear-bar");
@@ -17298,6 +17984,67 @@
     });
   }
 
+  /* V2.0: 탭 상단 현재 모드 표시 + 모드별 내용 전환 */
+  var MODE_NAMES={single:"싱글 유성기어",double:"더블 유성기어",
+    simpson:"심슨 이중 세트",rav:"라비뇨 세트",lep:"레펠레티에 6단",
+    cst:"4속 이중 세트",a7:"A7TR1H 7단"};
+  var TAB_LABELS={tabMain:"메인 시뮬레이션",tabDetail:"상세 분석",
+    tabParts:"부품 설계",tabOpt:"설계 최적화",tabData:"검증·데이터"};
+  var TAB_SUBS={
+    cst:{tabDetail:"동력 · 효율 · 모터",tabParts:"마찰 · 강도 · 베어링",
+         tabOpt:"잇수 · Pareto",tabData:"검증 · 내보내기"},
+    a7:{tabDetail:"동력 · 효율 · 오더",tabParts:"마찰 · 강도 · 스러스트",
+        tabOpt:"목표 기어비",tabData:"A7 검증 · 내보내기"},
+    other:{tabDetail:"메인만 지원",tabParts:"메인만 지원",
+           tabOpt:"메인만 지원",tabData:"메인만 지원"}};
+  var banners={};
+  TABS.forEach(function(t){
+    var panel=$(t.panel); if(!panel) return;
+    var banner=document.createElement("div");
+    banner.className="mode-banner";
+    banner.setAttribute("role","status");
+    panel.insertBefore(banner,panel.firstChild);
+    banners[t.panel]=banner;
+  });
+  function currentMode(){
+    var mb=document.querySelector('.mode-main[aria-pressed="true"]');
+    return mb?mb.dataset.mode:"cst";
+  }
+  function syncModeScope(){
+    var mode=currentMode();
+    var kind=(mode==="cst"||mode==="a7")?mode:"other";
+    TABS.forEach(function(t){
+      var banner=banners[t.panel];
+      if(banner){
+        var scopeText=t.panel==="tabMain"
+          ?"메인 시뮬레이션"
+          :(kind==="cst"?"4속 이중 세트 전용 내용"
+            :(kind==="a7"?"A7TR1H 전용 내용"
+              :"이 모드는 메인 시뮬레이션만 지원"));
+        banner.innerHTML='<span class="mode-dot" aria-hidden="true"></span>'+
+          "현재 모드 <b>"+(MODE_NAMES[mode]||mode)+"</b> · "+
+          TAB_LABELS[t.panel]+" — "+scopeText;
+      }
+      var btn=$(t.btn);
+      if(btn&&TAB_SUBS[kind][t.panel]){
+        var sub=btn.querySelector("span");
+        if(sub) sub.textContent=TAB_SUBS[kind][t.panel];
+      }
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".mode-scope[data-scope]"),function(el){
+        var scope=el.dataset.scope;
+        el.hidden=!(scope==="common"||scope===kind);
+      });
+    var note=$("detailNote");
+    if(note) note.hidden=mode!=="cst";
+    TABS.slice(1).forEach(function(t){
+      var panel=$(t.panel); if(!panel) return;
+      var tools=panel.querySelector(".tab-tools");
+      if(tools) tools.hidden=(kind==="other");
+    });
+  }
+
   var scrollPos={}, current="tabMain";
   function showTab(panelId){
     scrollPos[current]=window.scrollY;
@@ -17309,6 +18056,7 @@
         t.panel===panelId?"true":"false");
     });
     if(gearBar) gearBar.hidden=panelId==="tabMain";
+    syncModeScope();
     if(panelId!=="tabMain") syncGears();
     var y=scrollPos[panelId];
     if(y!==undefined) window.scrollTo(0,y);
@@ -17321,12 +18069,17 @@
     if(btn) btn.addEventListener("click",function(){ showTab(t.panel); });
   });
   function queueSync(){
+    syncModeScope();
     if(current==="tabMain") return;
     requestAnimationFrame(syncGears);
   }
-  document.addEventListener("click",queueSync);
+  document.addEventListener("click",function(e){
+    if(e.target.closest("[data-goto-main]")){ showTab("tabMain"); return; }
+    queueSync();
+  });
   document.addEventListener("input",queueSync);
   document.addEventListener("change",queueSync);
+  syncModeScope();
   syncGears();
 })();
 </script>
