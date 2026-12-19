@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V2.8</title>
+<title>유성기어 시뮬레이터 V2.9</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -107,6 +107,12 @@
     .presets.gears5.gear-overlay .preset span{font-size:10.5px}
   }
   .stage svg{display:block;width:100%;height:auto}
+  .anim-scale-row{display:flex;align-items:center;gap:6px;padding:10px 4px 0;flex-wrap:wrap}
+  .anim-scale-row .legend-chip{white-space:normal;line-height:1.45}
+  .anim-scale-row .legend-chip.warn{background:#fde8e0;color:#9a3412}
+  @media (prefers-color-scheme:dark){
+    .anim-scale-row .legend-chip.warn{background:#45261a;color:#ffb59b}
+  }
   .playback{display:flex;align-items:center;gap:12px;padding:12px 4px 4px;flex-wrap:wrap}
   .play-btn{
     display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
@@ -1378,7 +1384,7 @@
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V2.8",
+  "version": "V2.9",
   "version_date": "2026-12-19",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
   "generated_at_local": "기본값 스냅샷",
@@ -3078,7 +3084,7 @@
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V2.8 · 2026-12-19</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V2.9 · 2026-12-19</span></h1>
     <p>첫 화면은 신규 <b>4단 P2/P3 HEV 컨셉 설계</b>예요. 차량 요구 성능에서 기어비 가능 영역과 제작 가능한 잇수 후보를 찾습니다. A7TR1H 7단은 설계 완료된 레퍼런스로 보존돼요.</p>
   </header>
 
@@ -3166,6 +3172,7 @@
         </svg>
         <div class="stage3d" id="stage3d-single" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-single" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="playBtn" type="button" aria-pressed="true">
@@ -3284,6 +3291,7 @@
         </svg>
         <div class="stage3d" id="stage3d-double" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-double" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="dPlayBtn" type="button" aria-pressed="true">
@@ -3411,6 +3419,7 @@
         </svg>
         <div class="stage3d wide" id="stage3d-simpson" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-simpson" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="sPlayBtn" type="button" aria-pressed="true">
@@ -3564,6 +3573,7 @@
         </svg>
         <div class="stage3d" id="stage3d-rav" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-rav" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="rPlayBtn" type="button" aria-pressed="true">
@@ -3733,6 +3743,7 @@
         </svg>
         <div class="stage3d wide" id="stage3d-lep" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-lep" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="lPlayBtn" type="button" aria-pressed="true">
@@ -3915,6 +3926,7 @@
         </svg>
         <div class="stage3d wide" id="stage3d-cst" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-cst" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="cPlayBtn" type="button" aria-pressed="true">
@@ -4306,6 +4318,7 @@
         </svg>
         <div class="stage3d wide" id="stage3d-a7" hidden></div>
       </div>
+      <div class="anim-scale-row"><span class="legend-chip" id="animChip-a7" data-help-done="1" role="status">실제 제원 비율로 표시 중…</span><button type="button" class="help-btn" data-help="animScale" aria-label="애니메이션 실제 제원 비율 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button></div>
 
       <div class="playback">
         <button class="play-btn" id="a7PlayBtn" type="button" aria-pressed="true">
@@ -5747,7 +5760,7 @@
     <p class="detail-summary" id="a7GeomSummary">계산 중…</p>
     <div class="detail-body" id="a7GeomBody" hidden>
       <div id="a7GeomTables"></div>
-      <p class="hint">d=m<sub>n</sub>Z/cosβ, α<sub>t</sub>=atan(tanα<sub>n</sub>/cosβ), 외접 a<sub>SP</sub>=(d<sub>s</sub>+d<sub>p</sub>)/2, 내접 a<sub>RP</sub>=(d<sub>r</sub>−d<sub>p</sub>)/2. 작용 피치원은 시트 작용 지름 보정계수를 유지하고 기준 피치원과 구분해 표시해요. 표준 무전위 관계(Z<sub>r</sub>=Z<sub>s</sub>+2Z<sub>p</sub>)와 다르면 설계 오류로 단정하지 않고 전위·작용 중심거리 확인 필요로 표시하며 운동학 계산은 그대로 유지합니다. 2D/3D 그림은 가독성용 정규화 축척이라 실제 치수와 다릅니다.</p>
+      <p class="hint">d=m<sub>n</sub>Z/cosβ, α<sub>t</sub>=atan(tanα<sub>n</sub>/cosβ), 외접 a<sub>SP</sub>=(d<sub>s</sub>+d<sub>p</sub>)/2, 내접 a<sub>RP</sub>=(d<sub>r</sub>−d<sub>p</sub>)/2. 작용 피치원은 시트 작용 지름 보정계수를 유지하고 기준 피치원과 구분해 표시해요. 표준 무전위 관계(Z<sub>r</sub>=Z<sub>s</sub>+2Z<sub>p</sub>)와 다르면 설계 오류로 단정하지 않고 전위·작용 중심거리 확인 필요로 표시하며 운동학 계산은 그대로 유지합니다. 2D/3D 애니메이션은 입력 제원의 실제 비율(d=m<sub>n</sub>·Z/cosβ, 작용 피치원 우선, 치폭은 3D 깊이)로 그리고, 전체 크기는 화면에 맞게 한 번만 축소해요.</p>
     </div>
     </div>
   </section>
@@ -5986,9 +5999,10 @@
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V2.8 · 2026-12-19 — 오류 수정·안정화만(고정축 정밀 1° 전수·이전 탐색 결과 무효화/적용 재검증·강도 미달/계산 불가 판정 분리·허용오차 0 부동소수점 가드) · 신규 기능 없음 · 7단 레퍼런스 보존</p>
+    <p class="detail-summary">V2.9 · 2026-12-19 — 애니메이션(2D/ISO 3D) 기본 표시를 입력 제원 실제 비율로 변경(세트별 d=mn·Z/cosβ·작용 피치원 우선·치폭 3D 깊이·절충 배치 칩) · 계산 엔진·7단 기준값 불변</p>
     <div class="detail-body" id="changelogBody" hidden>
     <ul class="warn-list">
+      <li><b>V2.9 (2026-12-19)</b> 애니메이션 실제 제원 비율: 2D/ISO 3D 기본 표시를 잇수 비례 모식에서 입력 제원 비율로 변경. 세트별 지름 d=mn·Z/cosβ(7단 선기어는 시트 작용 피치원 지름 우선, 4속은 작용 중심거리 입력 우선), 치폭 b는 3D 깊이, 림 두께도 제원 비율 반영. 모듈·헬릭스각·치폭·작용 중심거리 입력 변경 시 애니메이션 즉시 재구성. 전 모드 공통 축척이라 7단 R1 ⌀115.6/R2 ⌀129.1/R34 ⌀157.7mm처럼 같은 잇수라도 모듈이 다르면 다르게 보임. FRONT 50/17/82·REAR 50/23/94처럼 표준 관계(Zr=Zs+2Zp)와 어긋나고 실제 중심거리 제원이 없으면 피니언 중심을 두 치합 중간에 둔 절충 배치임을 한 줄 칩+? 팝업으로 명시(중심거리 입력 시 해제). 전체 크기는 화면에 맞게 한 번만 축소하므로 절대 크기가 아닌 비율을 읽는 그림. 계산 엔진·기어비·7단 기준값 변경 없음. JSON v8 유지. 다음 V3.0</li>
       <li><b>V2.8 (2026-12-19)</b> 오류 수정·안정화만, 신규 기능·패널 없음: (1) 고정축 정밀 탐색 누락 수정 — 메인·디프 좌표 고정 정밀 모드는 θ1 1° 간격 전체 각도(0~359°)와 두 원 교점 양쪽을 전수 검증해 86°에서만 유효한 배치도 찾음(기존 15° 격자→5° 주변→국부 단계 축소는 비고정축에만 유지). (2) 이전 탐색 결과 적용 오류 수정 — 컨셉·외접·통합·잇수 최적화 결과를 탐색 시점 스냅샷과 대조해 설계 조건 변경 시 무효화+적용 버튼 비활성, 적용 직전 현재 입력 조건으로 성능·기계 하드조건·축간거리·배치를 재검증해 실패 시 차단. 설정 불러오기 시 이전 탐색 결과 전부 무효화. (3) 강도 만족 판정 오류 수정 — 외접 SF/SH가 요구 안전율(최소 SF/SH 설정) 미만이면 종합 만족 판정 금지, 허용응력·하중 등 입력 부족은 강도 미달과 구분해 계산 불가로 표시. (4) 축간거리 허용오차 0mm에서 부동소수점 연산 오차(1e-14mm 수준)로 정상 후보가 탈락하지 않도록 비교에만 1e-9mm 가드 적용(허용오차 하한 아님, 0.01mm 오차는 여전히 탈락). 기존 7단 설계·계산 로직 유지, 4단 기어비·잇수·축간거리 예시값은 고정 조건으로 사용하지 않음. JSON v8 유지(v1~v7 호환).</li>
       <li><b>V2.7 (2026-12-19)</b> 4단 P2/P3 컨셉 설계 탐색·적용 정확도: (1) 고정축(메인·디프 좌표 고정) 조건에서도 정밀 5° 주변 탐색과 1° 국부 탐색(교점 가지 반전 포함)을 적용해 격자 사이 유효 후보 누락 방지. (2) 축간거리 허용오차 임의 하한 0.5mm 제거 — 사용자 설정값을 축간거리 표·치합 판정·위반량에 일관 적용. (3) 통합 후보 적용 시 유성/외접 잇수·모듈·헬릭스각·축간거리 A/B/C·배치 각도/좌표를 정확히 반영하고, 이전 상태(거리 오버라이드·유성 외경 입력 포함)를 완전히 복원. (4) 유성기어 외경을 후보별 실제 계산 외경과 연동해 패키징·간섭 재검증(입력 0=자동, 양수=명시 입력). (5) 동일 잇수 후보마다 모듈 배율×헬릭스각 오프셋 조합을 비교 탐색(유성+외접 동시 변형, 확정·고정 시 현재 조합만). 기어비·잇수·축간거리·모터 제원 예시값은 설계 제약으로 고정하지 않음. 7단 A7TR1H는 설계 완료 레퍼런스로 보존·신규 개발 없음. JSON v8(v1~v7 호환).</li>
       <li><b>V2.6 (2026-12-19)</b> 4단 P2/P3 실제 구현 가능성·축배치 최적화 정확도: (1) 치합 판정 수정 — 요구 중심거리보다 가깝든 멀든 허용오차 초과 탈락, 정상 치합쌍 축방향 치폭 중첩·유효 치폭 검사, 동축 부품 내경·외경·축방향 점유 간섭 검사, meshRows 전부 만족해야 feasible. (2) 패키징 최적화는 간섭·중심거리·폭/높이/전장 필수조건 통과 후보 중에서만 최적 선정(폭 382mm 제한 위반 후보가 best이던 오류 수정), 유효 후보 없으면 최적안 없음+가장 가까운 위반 후보 별도 표시. (3) P3 합류 이후 실제 전달토크: tMain을 합류 전 4AT 출력토크로 정의, Tjoin=T4AT_out+TP3·iP3·ηP3, Ttransfer=Tjoin·iTransfer·ηTransfer로 치합별 Ft/Fr/Fa·굽힘·접촉·베어링 하중 재계산(구동/회생/후진/P3 단독/P2 단독/동시). (4) 축좌표 역설계: 메인·디프 상대좌표 고정 시 두 원 교점으로 트랜스퍼 위치 산출, P3 설치 영역·하우징 외곽·간섭 금지 영역, 축별 X/Y·실제 중심거리·배치각·최소 간극 표시. (5) 통합 최적화: 미정 시 예시 근접 우선 금지 유지, 기어비/P3/FDR/유성·외접 잇수/모듈·헬릭스각/A·B·C/배치각 연계, 첫 유효 배치 중단 없이 복수 유효 후보 비교, 배치각 빠른 30°/일반 15°/정밀 5°(단계 축소)/국부 1°, 비동기·취소. 축배치 정면도·측면도 나란히 표시, 후보 비교에 전체 크기·최소 간극·최대 반력·최소 안전율·차량 성능·예상 질량·제한 만족 추가. 7단 A7TR1H는 설계 완료 레퍼런스로 보존·신규 개발 없음, 4단 예시값은 확정값 아님. JSON v7(v1~v6 호환).</li>
@@ -6923,8 +6937,9 @@
     }
     return d+"Z";
   }
-  function ringGearPath(Z,Rp,m){
-    var tip=Rp-0.85*m, root=Rp+1.0*m, outer=root+24, pitch=2*Math.PI/Z;
+  function ringGearPath(Z,Rp,m,rimPx){
+    var tip=Rp-0.85*m, root=Rp+1.0*m,
+        outer=root+(rimPx===undefined?24:rimPx), pitch=2*Math.PI/Z;
     var rh=0.27*pitch, th=0.15*pitch, d="";
     d+="M"+outer+",0 A"+outer+","+outer+" 0 1,0 "+(-outer)+",0 A"+outer+","+outer+" 0 1,0 "+outer+",0 Z ";
     for(var i=0;i<Z;i++){
@@ -6934,6 +6949,70 @@
     }
     return d+"Z";
   }
+
+  /* ================= V2.9 애니메이션 실제 제원 비율 =================
+     표시 전용이다. 계산 엔진·기어비·기준값은 바꾸지 않는다.
+     기어 지름은 세트별 d=mn·Z/cosβ(mm), 작용 피치원 제원(시트 작용
+     지름 보정·사용자 작용 중심거리)이 있으면 그 값을 우선한다.
+     전체 크기는 무대에 맞게 한 번만 축소(scale px/mm)하므로 세트
+     사이·기어 사이 비율과 치폭(3D 깊이 b·scale)은 실제 제원 비율이다.
+     표준 관계(Zr=Zs+2Zp)가 어긋나고 실제 중심거리 제원이 없으면
+     피니언 중심을 두 치합 중심거리의 중간에 두는 절충 배치로 그리고
+     칩으로 명시한다. */
+  var ANIM_EDU={mn:2.5,beta:20,b:20,rim:6};
+  function animMt(sp){ return sp.mn/Math.cos((sp.beta||0)*Math.PI/180); }
+  function animD(sp,Z,cal){ return animMt(sp)*Z*(cal||1); }
+  function animChip(mode,text,warn){
+    var c=$("animChip-"+mode); if(!c) return;
+    c.textContent=text;
+    c.classList.toggle("warn",!!warn);
+  }
+  function animSpecText(sp){
+    return "mn "+fmt(sp.mn,sp.mn<2?3:2)+" · β "+fmt(sp.beta||0,1)+
+      "° · b "+fmt(sp.b||20,0)+"mm";
+  }
+  /* 단순 세트(선-피니언-링) 표시 기하. opts: calS/calP/calR 작용
+     피치원 보정, centerMm 사용자 작용 중심거리, forceCompromise */
+  function animSimpleGeom(sp,Zs,Zp,Zr,scale,opts){
+    opts=opts||{};
+    var dS=animD(sp,Zs,opts.calS), dP=animD(sp,Zp,opts.calP),
+        dR=animD(sp,Zr,opts.calR);
+    var mismatch=Math.abs(dS+2*dP-dR)>0.05;
+    var rcMm, compromise=false;
+    if(opts.centerMm>0&&!opts.forceCompromise){
+      rcMm=opts.centerMm;
+    }else{
+      rcMm=((dS+dP)/2+(dR-dP)/2)/2;
+      compromise=mismatch||!!opts.forceCompromise;
+    }
+    return {m:animMt(sp)*scale,Rs:dS/2*scale,Rp:dP/2*scale,
+      Rr:dR/2*scale,Rc:rcMm*scale,rcMm:rcMm,
+      dS:dS,dP:dP,dR:dR,scale:scale,
+      faceW:(sp.b||20)*scale,rimPx:(sp.rim||6)*scale,
+      compromise:compromise,spec:sp};
+  }
+  function animCstSpec(i){
+    var sp=(typeof adv!=="undefined"&&adv&&adv.gstr)
+      ?adv.gstr["set"+i]:{mn:2.5,beta:20,b:30};
+    return {mn:sp.mn,beta:sp.beta,b:sp.b,
+      rim:(typeof adv!=="undefined"&&adv&&adv.geom)
+        ?adv.geom.rimMm:5};
+  }
+  function animA7Spec(set){
+    var sp=a7.spec[set];
+    return {mn:sp.mn,beta:sp.beta,
+      b:(typeof a7Tab!=="undefined"&&a7Tab&&a7Tab.gstr)
+        ?a7Tab.gstr.b:20,
+      rim:(typeof v23!=="undefined"&&v23&&v23.geomA7)
+        ?v23.geomA7.rim:5};
+  }
+  /* A7 시트 작용 피치원 지름 보정계수 (a7ForceData와 같은 기준값,
+     표시 지름에만 쓴다) */
+  var ANIM_A7_CAL={
+    front:70.4478/(1.302*50/Math.cos(22.5*Math.PI/180)),
+    mid:54.4/(1.470*34/Math.cos(20.9307*Math.PI/180)),
+    rearS:82.05479/(1.5763*50/Math.cos(20*Math.PI/180)),
+    rearD:57.5571/(1.5763*34/Math.cos(20*Math.PI/180))};
 
   var geom=null; /* {m,Rs,Rp,Rc,phi0[]} */
   var nodes={};  /* 회전 그룹들 */
@@ -7320,18 +7399,24 @@
 
   function buildGears(){
     var Zs=state.Zs, Zr=state.Zr, Zp=(Zr-Zs)/2;
-    var m=2*R_RING/Zr, Rs=m*Zs/2, Rp=m*Zp/2, Rc=Rs+Rp;
-    geom={m:m,Rs:Rs,Rp:Rp,Rc:Rc,Zp:Zp,phi0:planetPhi0(Zs,Zr,Zp,pinionCount.single)};
+    var sp=ANIM_EDU, scale=2*R_RING/animD(sp,Zr);
+    var ag=animSimpleGeom(sp,Zs,Zp,Zr,scale);
+    var m=ag.m, Rs=ag.Rs, Rp=ag.Rp, Rc=ag.Rc;
+    geom={m:m,Rs:Rs,Rp:Rp,Rc:Rc,Zp:Zp,scale:scale,faceW:ag.faceW,
+      rimPx:ag.rimPx,dS:ag.dS,dP:ag.dP,dR:ag.dR,
+      phi0:planetPhi0(Zs,Zr,Zp,pinionCount.single)};
+    animChip("single","실제 제원 비율 · "+animSpecText(sp)+
+      " · 선 ⌀"+fmt(ag.dS,0)+" / 링 ⌀"+fmt(ag.dR,0)+"mm");
 
     /* 링기어 */
     var lr=$("layer-ring"); lr.innerHTML="";
     var gRing=el("g",{},lr);
-    el("path",{d:ringGearPath(Zr,R_RING,m),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
-    var rimR=R_RING+1.0*m+12;
+    el("path",{d:ringGearPath(Zr,R_RING,m,ag.rimPx),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
+    var rimR=R_RING+1.0*m+ag.rimPx/2;
     for(var i=0;i<6;i++){
       var a=i*Math.PI/3+0.26;
       el("circle",{cx:(rimR*Math.cos(a)).toFixed(1),cy:(-rimR*Math.sin(a)).toFixed(1),
-        r:i===0?7:4.5,"class":i===0?"marker":"hole"},gRing);
+        r:Math.max(2.5,Math.min(i===0?7:4.5,ag.rimPx*0.3)).toFixed(1),"class":i===0?"marker":"hole"},gRing);
     }
     nodes.ring=gRing;
 
@@ -7716,25 +7801,31 @@
 
   function buildDbl(){
     var Zs=dbl.Zs, Zr=dbl.Zr, Zp=(Zr-Zs)/4;
-    var m=2*R_RING/Zr, Rs=m*Zs/2, Rp=m*Zp/2;
+    var sp=ANIM_EDU, scale=2*R_RING/animD(sp,Zr);
+    var m=animMt(sp)*scale, Rs=animD(sp,Zs)/2*scale,
+        Rp=animD(sp,Zp)/2*scale;
     var RcIn=Rs+Rp, RcOut=R_RING-Rp;
+    var faceW=sp.b*scale, rimPx=sp.rim*scale;
+    animChip("double","실제 제원 비율 · "+animSpecText(sp)+
+      " · 선 ⌀"+fmt(animD(sp,Zs),0)+" / 링 ⌀"+fmt(animD(sp,Zr),0)+"mm");
     var phD=compoundPhi0([{a:Zr-Zs,b:0}],pinionCount.double,function(ph){
       return pinionClearance(pinionCenters([
         {Rc:(Zs+Zp)/2,Zp:Zp,phi0:ph,label:"안쪽"},
         {Rc:(Zr-Zp)/2,Zp:Zp,phi0:ph,label:"바깥"}])); });
-    dblGeom={m:m,Rs:Rs,Rp:Rp,RcIn:RcIn,RcOut:RcOut,Zp:Zp,
+    dblGeom={m:m,Rs:Rs,Rp:Rp,RcIn:RcIn,RcOut:RcOut,Zp:Zp,scale:scale,
+             faceW:faceW,rimPx:rimPx,
              phi0:phD.phi0,phaseFeasible:phD.feasible,
              phaseReason:phD.reason};
     var i,j,a;
 
     var lr=$("d-layer-ring"); lr.innerHTML="";
     var gRing=el("g",{},lr);
-    el("path",{d:ringGearPath(Zr,R_RING,m),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
-    var rimR=R_RING+1.0*m+12;
+    el("path",{d:ringGearPath(Zr,R_RING,m,rimPx),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
+    var rimR=R_RING+1.0*m+rimPx/2;
     for(i=0;i<6;i++){
       a=i*Math.PI/3+0.26;
       el("circle",{cx:(rimR*Math.cos(a)).toFixed(1),cy:(-rimR*Math.sin(a)).toFixed(1),
-        r:i===0?7:4.5,"class":i===0?"marker":"hole"},gRing);
+        r:Math.max(2.5,Math.min(i===0?7:4.5,rimPx*0.3)).toFixed(1),"class":i===0?"marker":"hole"},gRing);
     }
     dblNodes.ring=gRing;
 
@@ -8100,19 +8191,19 @@
     "R":"직결 클러치가 공통 선기어를 돌리고 로우·후진 밴드가 뒤 캐리어를 붙잡아요. 뒤 세트에서 피니언이 방향을 뒤집어 출력이 입력과 반대로 돌고, 앞 링기어는 자유롭게 거꾸로 공전해요."
   };
 
-  function buildSimpSet(Zr,layers,count){
+  function buildSimpSet(Zr,layers,count,ag){
     var Zs=simp.Zs, Zp=(Zr-Zs)/2;
-    var m=2*S_R/Zr, Rs=m*Zs/2, Rp=m*Zp/2, Rc=Rs+Rp;
+    var m=ag.m, Rs=ag.Rs, Rp=ag.Rp, Rc=ag.Rc, ringR=ag.Rr;
     var phi0=planetPhi0(Zs,Zr,Zp,count);
     var i,j,a;
     layers.ring.innerHTML="";
     var gRing=el("g",{},layers.ring);
-    el("path",{d:ringGearPath(Zr,S_R,m),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
-    var rimR=S_R+1.0*m+12;
+    el("path",{d:ringGearPath(Zr,ringR,m,ag.rimPx),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
+    var rimR=ringR+1.0*m+ag.rimPx/2;
     for(i=0;i<6;i++){
       a=i*Math.PI/3+0.26;
       el("circle",{cx:(rimR*Math.cos(a)).toFixed(1),cy:(-rimR*Math.sin(a)).toFixed(1),
-        r:i===0?6:4,"class":i===0?"marker":"hole"},gRing);
+        r:Math.max(2.5,Math.min(i===0?6:4,ag.rimPx*0.3)).toFixed(1),"class":i===0?"marker":"hole"},gRing);
     }
     layers.carrier.innerHTML="";
     var gCar=el("g",{},layers.carrier);
@@ -8153,16 +8244,24 @@
     el("circle",{cx:(Rs*0.78).toFixed(1),cy:0,r:Math.max(4.5,Math.min(7.5,Rs*0.1)).toFixed(1),"class":"marker"},gSun);
     el("circle",{cx:0,cy:0,r:Math.max(15,Math.min(27,Rs*0.3)).toFixed(1),"class":"pin"},gSun);
     el("circle",{cx:0,cy:0,r:5.5,fill:"var(--ink)"},gSun);
-    return {geom:{m:m,Rs:Rs,Rp:Rp,Rc:Rc,Zp:Zp,phi0:phi0},
+    return {geom:{m:m,Rs:Rs,Rp:Rp,Rc:Rc,Rr:ringR,Zp:Zp,phi0:phi0,
+      scale:ag.scale,faceW:ag.faceW,rimPx:ag.rimPx,
+      dS:ag.dS,dP:ag.dP,dR:ag.dR},
             nodes:{ring:gRing,carrier:gCar,planets:planets,sun:gSun}};
   }
 
   function buildSimp(){
+    var sp=ANIM_EDU;
+    var scale=2*S_R/Math.max(animD(sp,simp.Zrf),animD(sp,simp.Zrr));
+    var agF=animSimpleGeom(sp,simp.Zs,(simp.Zrf-simp.Zs)/2,simp.Zrf,scale);
+    var agR=animSimpleGeom(sp,simp.Zs,(simp.Zrr-simp.Zs)/2,simp.Zrr,scale);
     var front=buildSimpSet(simp.Zrf,{ring:$("sFrontRing"),carrier:$("sFrontCarrier"),
-      planets:$("sFrontPlanets"),sun:$("sFrontSun")},pinionCount.simpsonF);
+      planets:$("sFrontPlanets"),sun:$("sFrontSun")},pinionCount.simpsonF,agF);
     var rear=buildSimpSet(simp.Zrr,{ring:$("sRearRing"),carrier:$("sRearCarrier"),
-      planets:$("sRearPlanets"),sun:$("sRearSun")},pinionCount.simpsonR);
-    simpGeom={front:front.geom,rear:rear.geom};
+      planets:$("sRearPlanets"),sun:$("sRearSun")},pinionCount.simpsonR,agR);
+    simpGeom={front:front.geom,rear:rear.geom,scale:scale};
+    animChip("simpson","실제 제원 비율 · "+animSpecText(sp)+
+      " · 앞 링 ⌀"+fmt(agF.dR,0)+" / 뒤 링 ⌀"+fmt(agR.dR,0)+"mm");
     simpNodes={front:front.nodes,rear:rear.nodes};
     mark3DDirty("simpson");
   }
@@ -9074,6 +9173,10 @@
     "피니언이 공전하며 바깥으로 튕겨 나가려는 힘이에요. 질량×공전반경×각속도²에 비례해요.",
     "토크가 0이어도 회전하면 남아 베어링 하중이 돼요.",
     "rpm이 2배면 원심력은 4배예요. 접선력·축력과 구분해서 봐요."],
+   ["animScale","애니메이션 실제 제원 비율",["실제 제원 비율","절충 배치"],
+    "그림 속 기어 크기를 입력된 제원 비율 그대로 그린다는 뜻이에요. 지름은 세트별 d=mn·Z/cosβ로 구하고, 작용 피치원 제원이 있으면 그 값을 먼저 써요. 치폭 b는 3D 깊이로 반영돼요.",
+    "예전에는 링기어 크기를 고정해 그려서 모듈이 다른 세트(예: 7단 R1·R2가 둘 다 82T)도 같은 크기로 보였어요. 지금은 R1 약 115.6mm, R2 약 129.1mm로 다르게 보여요.",
+    "전체 크기는 화면에 맞게 한 번만 줄인 것이라 절대 크기가 아니라 비율을 읽으세요. '절충 배치' 칩이 뜨면 표준 관계(Zr=Zs+2Zp)가 어긋나는데 실제 중심거리 제원이 없어 피니언 중심을 두 치합의 중간에 둔 그림이에요. 계산값은 바뀌지 않아요."],
    ["neutral","중립 · 타이업",["중립","타이업"],
     "중립은 동력이 끊긴 상태, 타이업은 서로 다른 속도를 강제로 묶어 잠기는 상태예요.",
     "중립을 1단으로 대체해 계산하면 안 돼요. 해가 정해지지 않으면 이유를 표시해요.",
@@ -9261,8 +9364,16 @@
 
   function buildRav(){
     var t=RAV_SETS[rav.set];
-    var m=2*R_RING/t.Zr, Rs=m*t.Zs/2, Rl=m*t.Zl/2, Rpl=m*t.Zpl/2, Rps=m*t.Zps/2;
-    var RcL=Rs+Rpl, RcS=Rl+Rps, d=Rpl+Rps;
+    var sp=ANIM_EDU, scale=2*R_RING/animD(sp,t.Zr);
+    var m=animMt(sp)*scale, Rs=animD(sp,t.Zs)/2*scale,
+        Rl=animD(sp,t.Zl)/2*scale, Rpl=animD(sp,t.Zpl)/2*scale,
+        Rps=animD(sp,t.Zps)/2*scale;
+    var RcL=((animD(sp,t.Zs)+animD(sp,t.Zpl))/2+
+             (animD(sp,t.Zr)-animD(sp,t.Zpl))/2)/2*scale,
+        RcS=Rl+Rps, d=Rpl+Rps;
+    var faceW=sp.b*scale, rimPx=sp.rim*scale;
+    animChip("rav","실제 제원 비율 · "+animSpecText(sp)+
+      " · 링 ⌀"+fmt(animD(sp,t.Zr),0)+"mm");
     var Delta=Math.acos((RcL*RcL+RcS*RcS-d*d)/(2*RcL*RcS));
     var phR=compoundPhi0([{a:t.Zs+t.Zr,b:t.Zpl/2},{a:t.Zs+t.Zl,b:0}],
                          pinionCount.rav,function(ph){
@@ -9270,6 +9381,7 @@
         {Rc:RcL,Zp:t.Zpl,phi0:ph,label:"긴"},
         {Rc:RcS,Zp:t.Zps,phi0:ph,offset:Delta,label:"짧은"}])); });
     ravGeom={m:m,Rs:Rs,Rl:Rl,Rpl:Rpl,Rps:Rps,RcL:RcL,RcS:RcS,Delta:Delta,
+             scale:scale,faceW:faceW,rimPx:rimPx,
              phi0:phR.phi0,phaseFeasible:phR.feasible,
              phaseReason:phR.reason};
     var i,j,a;
@@ -9305,12 +9417,12 @@
     /* 링기어 */
     var lr2=$("rRing"); lr2.innerHTML="";
     var gRing=el("g",{},lr2);
-    el("path",{d:ringGearPath(t.Zr,R_RING,m),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
-    var rimR=R_RING+1.0*m+12;
+    el("path",{d:ringGearPath(t.Zr,R_RING,m,rimPx),"class":"g-ring gear-face","fill-rule":"evenodd"},gRing);
+    var rimR=R_RING+1.0*m+rimPx/2;
     for(i=0;i<6;i++){
       a=i*Math.PI/3+0.26;
       el("circle",{cx:(rimR*Math.cos(a)).toFixed(1),cy:(-rimR*Math.sin(a)).toFixed(1),
-        r:i===0?7:4.5,"class":i===0?"marker":"hole"},gRing);
+        r:Math.max(2.5,Math.min(i===0?7:4.5,rimPx*0.3)).toFixed(1),"class":i===0?"marker":"hole"},gRing);
     }
     /* 긴 피니언 */
     var llp=$("rLongPlanets"); llp.innerHTML="";
@@ -9697,14 +9809,15 @@
     if(opts.centerDot) el("circle",{cx:0,cy:0,r:5.5,fill:"var(--ink)"},g);
     return g;
   }
-  function lepRingNode(parent,Z,R,m){
+  function lepRingNode(parent,Z,R,m,rimPx){
     var g=el("g",{},parent);
-    el("path",{d:ringGearPath(Z,R,m),"class":"g-ring gear-face","fill-rule":"evenodd"},g);
-    var rimR=R+1.0*m+12;
+    var rim=rimPx===undefined?24:rimPx;
+    el("path",{d:ringGearPath(Z,R,m,rim),"class":"g-ring gear-face","fill-rule":"evenodd"},g);
+    var rimR=R+1.0*m+rim/2;
     for(var i=0;i<6;i++){
       var a=i*Math.PI/3+0.26;
       el("circle",{cx:(rimR*Math.cos(a)).toFixed(1),cy:(-rimR*Math.sin(a)).toFixed(1),
-        r:i===0?6.5:4.5,"class":i===0?"marker":"hole"},g);
+        r:Math.max(2.5,Math.min(i===0?6.5:4.5,rim*0.3)).toFixed(1),"class":i===0?"marker":"hole"},g);
     }
     return g;
   }
@@ -9731,10 +9844,21 @@
   function buildLep(){
     var t=LEP_SETS[lep.set];
     var Zp1=(t.Zr1-t.Zs1)/2;
-    var m=2*L_RR/t.Zring;
-    var Rs1=m*t.Zs1/2, Rr1=m*t.Zr1/2, Rp1=m*Zp1/2, Rc1=Rs1+Rp1;
-    var Rs=m*t.Zsmall/2, Rl=m*t.Zlarge/2, Rpl=m*t.Zlong/2, Rps=m*t.Zshort/2;
-    var RcL=Rl+Rpl, RcS=Rs+Rps, d=Rpl+Rps;
+    var sp=ANIM_EDU;
+    var scale=2*L_RR/Math.max(animD(sp,t.Zring),animD(sp,t.Zr1));
+    var m=animMt(sp)*scale;
+    var Rs1=animD(sp,t.Zs1)/2*scale, Rr1=animD(sp,t.Zr1)/2*scale,
+        Rp1=animD(sp,Zp1)/2*scale, Rc1=Rs1+Rp1;
+    var Rs=animD(sp,t.Zsmall)/2*scale, Rl=animD(sp,t.Zlarge)/2*scale,
+        Rpl=animD(sp,t.Zlong)/2*scale, Rps=animD(sp,t.Zshort)/2*scale;
+    var Rring=animD(sp,t.Zring)/2*scale;
+    var RcL=((animD(sp,t.Zlarge)+animD(sp,t.Zlong))/2+
+             (animD(sp,t.Zring)-animD(sp,t.Zlong))/2)/2*scale,
+        RcS=Rs+Rps, d=Rpl+Rps;
+    var faceW=sp.b*scale, rimPx=sp.rim*scale;
+    animChip("lep","실제 제원 비율 · "+animSpecText(sp)+
+      " · 앞 링 ⌀"+fmt(animD(sp,t.Zr1),0)+
+      " / 뒤 링 ⌀"+fmt(animD(sp,t.Zring),0)+"mm");
     var Delta=Math.acos((RcL*RcL+RcS*RcS-d*d)/(2*RcL*RcS));
     var phL=compoundPhi0([{a:t.Zlarge+t.Zring,b:t.Zlong/2},
                           {a:t.Zlarge+t.Zsmall,b:0}],pinionCount.lepR,
@@ -9742,8 +9866,9 @@
         return pinionClearance(pinionCenters([
           {Rc:RcL,Zp:t.Zlong,phi0:ph,label:"긴"},
           {Rc:RcS,Zp:t.Zshort,phi0:ph,offset:Delta,label:"짧은"}])); });
-    lepGeom={m:m,Zp1:Zp1,Rs1:Rs1,Rr1:Rr1,Rp1:Rp1,Rc1:Rc1,
+    lepGeom={m:m,Zp1:Zp1,Rs1:Rs1,Rr1:Rr1,Rp1:Rp1,Rc1:Rc1,Rring:Rring,
              Rs:Rs,Rl:Rl,Rpl:Rpl,Rps:Rps,RcL:RcL,RcS:RcS,Delta:Delta,
+             scale:scale,faceW:faceW,rimPx:rimPx,
              phi01:planetPhi0(t.Zs1,t.Zr1,Zp1,pinionCount.lepF),
              phi0:phL.phi0,phaseFeasible:phL.feasible,
              phaseReason:phL.reason};
@@ -9752,7 +9877,7 @@
     el("rect",{x:L_CXF,y:L_CY-11,width:L_CXR-L_CXF,height:22,rx:11,"class":"shaft"},ls);
     /* 앞 싱글 세트 */
     var lfr=$("lFrontRing"); lfr.innerHTML="";
-    var frontRing=lepRingNode(lfr,t.Zr1,Rr1,m);
+    var frontRing=lepRingNode(lfr,t.Zr1,Rr1,m,rimPx);
     var lfc=$("lFrontCarrier"); lfc.innerHTML="";
     var frontCarrier=lepCarrierNode(lfc,Rc1,lepGeom.phi01,30,null);
     var lfp=$("lFrontPlanets"); lfp.innerHTML="";
@@ -9773,7 +9898,7 @@
     for(j=0;j<lepGeom.phi0.length;j++)
       shorts.push(lepGearNode(lrsp,t.Zshort,Rps,m,"g-planet2",{opacity:.88}));
     var lrr=$("lRearRing"); lrr.innerHTML="";
-    var rearRing=lepRingNode(lrr,t.Zring,L_RR,m);
+    var rearRing=lepRingNode(lrr,t.Zring,Rring,m,rimPx);
     var lrlp=$("lRearLongs"); lrlp.innerHTML="";
     var longs=[];
     for(j=0;j<lepGeom.phi0.length;j++)
@@ -10372,28 +10497,57 @@
   /* --- A7 2D 배치: 세 세트 축방향 (FRONT 190 · MID 600 · REAR 1010) --- */
   var A7_CX={front:190,mid:600,rear:1010},A7_CY=280;
   var a7Nodes=null;
-  function a7Module(){
-    return 340/Math.max(a7.Zr1,a7.Zr2,a7.Zr34);
-  }
   function buildA7(){
-    var m=a7Module();
-    var F={Rs:m*a7.Zs1/2,Rp:m*a7.Zp1/2,Rr:m*a7.Zr1/2,
-           Rc:m*(a7.Zs1+a7.Zr1)/4,
+    /* V2.9: 세트별 실제 제원 비율. 지름 d=mn·Z/cosβ, 선기어는
+       시트 작용 피치원 보정 우선. FRONT 50/17/82·REAR 50/23/94는
+       표준 관계와 어긋나므로 실제 중심거리 입력이 없으면 절충 배치. */
+    var spF=animA7Spec("front"),spM=animA7Spec("mid"),
+        spR=animA7Spec("rear");
+    var dS1=animD(spF,a7.Zs1,ANIM_A7_CAL.front),
+        dP1=animD(spF,a7.Zp1),dR1=animD(spF,a7.Zr1);
+    var dS2=animD(spM,a7.Zs2,ANIM_A7_CAL.mid),
+        dPin=animD(spM,a7.Zin),dPout=animD(spM,a7.Zout),
+        dR2=animD(spM,a7.Zr2);
+    var dS3=animD(spR,a7.Zs3,ANIM_A7_CAL.rearS),
+        dLong=animD(spR,a7.Zlong),dR34=animD(spR,a7.Zr34),
+        dS4=animD(spR,a7.Zs4,ANIM_A7_CAL.rearD),
+        dShort=animD(spR,a7.Zshort);
+    function outerMm(sp,dR){ return dR/2+animMt(sp)+sp.rim; }
+    var scale=Math.min(328/Math.max(dR1,dR2,dR34),
+      182/outerMm(spF,dR1),182/outerMm(spR,dR34),
+      398/(outerMm(spF,dR1)+outerMm(spM,dR2)),
+      398/(outerMm(spM,dR2)+outerMm(spR,dR34)),
+      252/Math.max(outerMm(spF,dR1),outerMm(spM,dR2),
+                   outerMm(spR,dR34)));
+    var centerF=(typeof v23!=="undefined"&&v23&&v23.geomA7)
+      ?v23.geomA7.centerFront:0;
+    var centerR=(typeof v23!=="undefined"&&v23&&v23.geomA7)
+      ?v23.geomA7.centerRear:0;
+    var agF=animSimpleGeom(spF,a7.Zs1,a7.Zp1,a7.Zr1,scale,
+      {calS:ANIM_A7_CAL.front,centerMm:centerF});
+    var F={Rs:agF.Rs,Rp:agF.Rp,Rr:agF.Rr,Rc:agF.Rc,m:agF.m,
+           faceW:agF.faceW,rimPx:agF.rimPx,
+           dS:dS1,dP:dP1,dR:dR1,compromise:agF.compromise,
            phi0:planetPhi0(a7.Zs1,a7.Zr1,a7.Zp1,pinionCount.a7F)};
-    var RcIn=m*(a7.Zs2+a7.Zin)/2,RcOut=m*(a7.Zr2-a7.Zout)/2;
-    var deltaM=pairDelta(RcIn,RcOut,m*a7.Zin/2,m*a7.Zout/2);
+    var RcIn=(dS2+dPin)/2*scale,RcOut=(dR2-dPout)/2*scale;
+    var deltaM=pairDelta(RcIn,RcOut,dPin/2*scale,dPout/2*scale);
     var phM=compoundPhi0([{a:a7.Zr2-a7.Zs2,b:0}],pinionCount.a7M,
       function(ph){
         return pinionClearance(pinionCenters([
           {Rc:(a7.Zs2+a7.Zin)/2,Zp:a7.Zin,phi0:ph,label:"안쪽"},
           {Rc:(a7.Zr2-a7.Zout)/2,Zp:a7.Zout,phi0:ph,offset:deltaM,
            label:"바깥"}])); });
-    var M={Rs:m*a7.Zs2/2,Rin:m*a7.Zin/2,Rout:m*a7.Zout/2,
-           Rr:m*a7.Zr2/2,RcIn:RcIn,RcOut:RcOut,delta:deltaM,
+    var M={Rs:dS2/2*scale,Rin:dPin/2*scale,Rout:dPout/2*scale,
+           Rr:dR2/2*scale,RcIn:RcIn,RcOut:RcOut,delta:deltaM,
+           m:animMt(spM)*scale,faceW:spM.b*scale,rimPx:spM.rim*scale,
+           dS:dS2,dPin:dPin,dPout:dPout,dR:dR2,
            phi0:phM.phi0,phaseFeasible:phM.feasible,
            phaseReason:phM.reason};
-    var RcLong=m*(a7.Zr34-a7.Zlong)/2,RcShort=m*(a7.Zs4+a7.Zshort)/2;
-    var deltaR=pairDelta(RcLong,RcShort,m*a7.Zlong/2,m*a7.Zshort/2);
+    var rcLongMm=centerR>0?centerR
+      :((dS3+dLong)/2+(dR34-dLong)/2)/2;
+    var compromiseR=!(centerR>0)&&Math.abs(dS3+2*dLong-dR34)>0.05;
+    var RcLong=rcLongMm*scale,RcShort=(dS4+dShort)/2*scale;
+    var deltaR=pairDelta(RcLong,RcShort,dLong/2*scale,dShort/2*scale);
     var phR=compoundPhi0(
       [{a:a7.Zs3+a7.Zr34,b:(a7.Zlong-1)/2},{a:a7.Zs3+a7.Zs4,b:0}],
       pinionCount.a7R,
@@ -10402,32 +10556,45 @@
           {Rc:(a7.Zr34-a7.Zlong)/2,Zp:a7.Zlong,phi0:ph,label:"긴"},
           {Rc:(a7.Zs4+a7.Zshort)/2,Zp:a7.Zshort,phi0:ph,offset:deltaR,
            label:"짧은"}])); });
-    var R={Rs3:m*a7.Zs3/2,Rlong:m*a7.Zlong/2,Rs4:m*a7.Zs4/2,
-           Rshort:m*a7.Zshort/2,Rr:m*a7.Zr34/2,
+    var R={Rs3:dS3/2*scale,Rlong:dLong/2*scale,Rs4:dS4/2*scale,
+           Rshort:dShort/2*scale,Rr:dR34/2*scale,
            RcLong:RcLong,RcShort:RcShort,delta:deltaR,
+           m:animMt(spR)*scale,faceW:spR.b*scale,rimPx:spR.rim*scale,
+           dS3:dS3,dLong:dLong,dS4:dS4,dShort:dShort,dR:dR34,
+           compromise:compromiseR,
            phi0:phR.phi0,phaseFeasible:phR.feasible,
            phaseReason:phR.reason};
-    a7Geom={m:m,front:F,mid:M,rear:R};
+    a7Geom={m:F.m,scale:scale,front:F,mid:M,rear:R,
+      compromise:F.compromise||R.compromise};
+    var compSets=[];
+    if(F.compromise) compSets.push("FRONT "+a7.Zs1+"/"+a7.Zp1+"/"+a7.Zr1);
+    if(R.compromise) compSets.push("REAR "+a7.Zs3+"/"+a7.Zlong+"/"+a7.Zr34);
+    animChip("a7","실제 제원 비율 · R1 ⌀"+fmt(dR1,1)+
+      " / R2 ⌀"+fmt(dR2,1)+" / R34 ⌀"+fmt(dR34,1)+
+      "mm · 치폭 b "+fmt(spF.b,0)+"mm(3D 깊이)"+
+      (compSets.length
+        ?" · ⚠ "+compSets.join("·")+" 절충 배치 (실제 중심거리 제원 없음)"
+        :""),compSets.length>0);
     var j;
     var sh=$("a7Shaft"); sh.innerHTML="";
     el("rect",{x:A7_CX.front,y:A7_CY-11,width:A7_CX.rear-A7_CX.front,
                height:22,rx:11,"class":"shaft"},sh);
     /* FRONT 싱글 */
     var fr=$("a7FrontRing"); fr.innerHTML="";
-    var frontRing=lepRingNode(fr,a7.Zr1,F.Rr,m);
+    var frontRing=lepRingNode(fr,a7.Zr1,F.Rr,F.m,F.rimPx);
     var fc=$("a7FrontCarrier"); fc.innerHTML="";
     var frontCarrier=lepCarrierNode(fc,F.Rc,F.phi0,28,null);
     var fp=$("a7FrontPlanets"); fp.innerHTML="";
     var frontPlanets=[];
     for(j=0;j<F.phi0.length;j++)
-      frontPlanets.push(lepGearNode(fp,a7.Zp1,F.Rp,m,"g-planet",
+      frontPlanets.push(lepGearNode(fp,a7.Zp1,F.Rp,F.m,"g-planet",
                                     {holes:true}));
     var fs=$("a7FrontSun"); fs.innerHTML="";
-    var frontSun=lepGearNode(fs,a7.Zs1,F.Rs,m,"g-sun",
+    var frontSun=lepGearNode(fs,a7.Zs1,F.Rs,F.m,"g-sun",
                              {holes:true,centerDot:true});
     /* MID 더블 */
     var mr=$("a7MidRing"); mr.innerHTML="";
-    var midRing=lepRingNode(mr,a7.Zr2,M.Rr,m);
+    var midRing=lepRingNode(mr,a7.Zr2,M.Rr,M.m,M.rimPx);
     var mc=$("a7MidCarrier"); mc.innerHTML="";
     var midCarrier=lepCarrierNode(mc,M.RcOut,M.phi0.map(function(p){
         return p+M.delta; }),26,
@@ -10435,36 +10602,36 @@
     var mi=$("a7MidInners"); mi.innerHTML="";
     var inners=[];
     for(j=0;j<M.phi0.length;j++)
-      inners.push(lepGearNode(mi,a7.Zin,M.Rin,m,"g-planet",
+      inners.push(lepGearNode(mi,a7.Zin,M.Rin,M.m,"g-planet",
                               {holes:true}));
     var mo=$("a7MidOuters"); mo.innerHTML="";
     var outers=[];
     for(j=0;j<M.phi0.length;j++)
-      outers.push(lepGearNode(mo,a7.Zout,M.Rout,m,"g-planet2",
+      outers.push(lepGearNode(mo,a7.Zout,M.Rout,M.m,"g-planet2",
                               {opacity:.92}));
     var ms=$("a7MidSun"); ms.innerHTML="";
-    var midSun=lepGearNode(ms,a7.Zs2,M.Rs,m,"g-sun2",
+    var midSun=lepGearNode(ms,a7.Zs2,M.Rs,M.m,"g-sun2",
                            {holes:true,centerDot:true});
     /* REAR 라비뇨 */
     var rc=$("a7RearCarrier"); rc.innerHTML="";
     var rearCarrier=lepCarrierNode(rc,R.RcLong,R.phi0,30,
       {Rc:R.RcShort,phi0:R.phi0.map(function(p){return p+R.delta;}),w:20});
     var rs3=$("a7RearS3"); rs3.innerHTML="";
-    var rearS3=lepGearNode(rs3,a7.Zs3,R.Rs3,m,"g-sun2",{holes:true});
+    var rearS3=lepGearNode(rs3,a7.Zs3,R.Rs3,R.m,"g-sun2",{holes:true});
     var rsh=$("a7RearShorts"); rsh.innerHTML="";
     var shorts=[];
     for(j=0;j<R.phi0.length;j++)
-      shorts.push(lepGearNode(rsh,a7.Zshort,R.Rshort,m,"g-planet2",
+      shorts.push(lepGearNode(rsh,a7.Zshort,R.Rshort,R.m,"g-planet2",
                               {opacity:.9}));
     var rr=$("a7RearRing"); rr.innerHTML="";
-    var rearRing=lepRingNode(rr,a7.Zr34,R.Rr,m);
+    var rearRing=lepRingNode(rr,a7.Zr34,R.Rr,R.m,R.rimPx);
     var rl=$("a7RearLongs"); rl.innerHTML="";
     var longs=[];
     for(j=0;j<R.phi0.length;j++)
-      longs.push(lepGearNode(rl,a7.Zlong,R.Rlong,m,"g-planet",
+      longs.push(lepGearNode(rl,a7.Zlong,R.Rlong,R.m,"g-planet",
                              {holes:true}));
     var rs4=$("a7RearS4"); rs4.innerHTML="";
-    var rearS4=lepGearNode(rs4,a7.Zs4,R.Rs4,m,"g-sun",
+    var rearS4=lepGearNode(rs4,a7.Zs4,R.Rs4,R.m,"g-sun",
                            {opacity:.96,dash:true,centerDot:true});
     a7Nodes={frontRing:frontRing,frontCarrier:frontCarrier,
              frontPlanets:frontPlanets,frontSun:frontSun,
@@ -12911,7 +13078,7 @@
         if(!isFinite(v)||v<=0) return;
         if(parts[1]!=="mn"&&(v<0||v>60)) return;
         a7.spec[parts[0]][parts[1]]=v;
-        a7Refresh();
+        buildA7(); a7Refresh(); a7Draw();
       });
       inp.addEventListener("change",function(){
         var parts=inp.dataset.a7s.split(".");
@@ -12954,7 +13121,9 @@
       inp.addEventListener("input",function(){
         var v=parseFloat(inp.value);
         if(isFinite(v)&&v>0){
-          a7Tab.gstr[inp.dataset.a7gstr]=v; a7GstrRender(); }
+          a7Tab.gstr[inp.dataset.a7gstr]=v;
+          if(inp.dataset.a7gstr==="b"){ buildA7(); a7Draw(); }
+          a7GstrRender(); }
       });
     });
   function a7SyncInputs(){
@@ -13010,12 +13179,12 @@
     "4":"C2가 캐리어2=R1 입력, B2가 S2 고정 — 오버드라이브."
   };
 
-  function buildCstSet(Zs,Zr,layers,sunCls,count){
+  function buildCstSet(Zs,Zr,layers,sunCls,count,ag){
     var Zp=(Zr-Zs)/2;
-    var m=2*C_R/Zr, Rs=m*Zs/2, Rp=m*Zp/2, Rc=Rs+Rp;
+    var m=ag.m, Rs=ag.Rs, Rp=ag.Rp, Rc=ag.Rc;
     var phi0=planetPhi0(Zs,Zr,Zp,count);
     layers.ring.innerHTML="";
-    var ring=lepRingNode(layers.ring,Zr,C_R,m);
+    var ring=lepRingNode(layers.ring,Zr,ag.Rr,m,ag.rimPx);
     layers.carrier.innerHTML="";
     var carrier=lepCarrierNode(layers.carrier,Rc,phi0,32,null);
     layers.planets.innerHTML="";
@@ -13024,16 +13193,47 @@
       planets.push(lepGearNode(layers.planets,Zp,Rp,m,"g-planet",{holes:true}));
     layers.sun.innerHTML="";
     var sun=lepGearNode(layers.sun,Zs,Rs,m,sunCls,{holes:true,centerDot:true});
-    return {geom:{m:m,Rs:Rs,Rp:Rp,Rc:Rc,Zp:Zp,phi0:phi0},
+    return {geom:{m:m,Rs:Rs,Rp:Rp,Rc:Rc,Rr:ag.Rr,Zp:Zp,phi0:phi0,
+      scale:ag.scale,faceW:ag.faceW,rimPx:ag.rimPx,
+      dS:ag.dS,dP:ag.dP,dR:ag.dR,compromise:ag.compromise},
             nodes:{ring:ring,carrier:carrier,planets:planets,sun:sun}};
   }
 
   function buildCst(){
+    /* V2.9: SET별 mn·β·b 실제 비율. 작용 중심거리 입력이 있으면
+       그 중심거리를 우선하고, 선-피니언/링-피니언 값이 서로 다르면
+       중간값 절충 배치로 칩에 명시한다. */
+    var sp1=animCstSpec(1),sp2=animCstSpec(2);
+    var dR1=animD(sp1,cst.Zr1),dR2=animD(sp2,cst.Zr2);
+    function outerMm(sp,dR){ return dR/2+animMt(sp)+sp.rim; }
+    var scale=Math.min(2*C_R/Math.max(dR1,dR2),
+      432/(outerMm(sp1,dR1)+outerMm(sp2,dR2)));
+    function centerOpts(i){
+      var g=(typeof adv!=="undefined"&&adv&&adv.geom)?adv.geom:{};
+      var cSP=g["centerSP"+i]||0,cRP=g["centerRP"+i]||0;
+      if(cSP>0&&cRP>0)
+        return {centerMm:(cSP+cRP)/2,
+                forceCompromise:Math.abs(cSP-cRP)>0.01};
+      if(cSP>0) return {centerMm:cSP};
+      if(cRP>0) return {centerMm:cRP};
+      return {};
+    }
+    var ag1=animSimpleGeom(sp1,cst.Zs1,(cst.Zr1-cst.Zs1)/2,cst.Zr1,
+      scale,centerOpts(1));
+    var ag2=animSimpleGeom(sp2,cst.Zs2,(cst.Zr2-cst.Zs2)/2,cst.Zr2,
+      scale,centerOpts(2));
     var set2=buildCstSet(cst.Zs2,cst.Zr2,{ring:$("cSet2Ring"),carrier:$("cSet2Carrier"),
-      planets:$("cSet2Planets"),sun:$("cSet2Sun")},"g-sun2",pinionCount.cst2);
+      planets:$("cSet2Planets"),sun:$("cSet2Sun")},"g-sun2",pinionCount.cst2,ag2);
     var set1=buildCstSet(cst.Zs1,cst.Zr1,{ring:$("cSet1Ring"),carrier:$("cSet1Carrier"),
-      planets:$("cSet1Planets"),sun:$("cSet1Sun")},"g-sun",pinionCount.cst1);
-    cstGeom={set1:set1.geom,set2:set2.geom};
+      planets:$("cSet1Planets"),sun:$("cSet1Sun")},"g-sun",pinionCount.cst1,ag1);
+    cstGeom={set1:set1.geom,set2:set2.geom,scale:scale,
+      compromise:ag1.compromise||ag2.compromise};
+    animChip("cst","실제 제원 비율 · SET1 "+animSpecText(sp1)+
+      " / SET2 "+animSpecText(sp2)+" · R1 ⌀"+fmt(dR1,0)+
+      " / R2 ⌀"+fmt(dR2,0)+"mm"+
+      (cstGeom.compromise
+        ?" · ⚠ 작용 중심거리 불일치 절충 배치":""),
+      cstGeom.compromise);
     cstNodes={set1:set1.nodes,set2:set2.nodes};
     mark3DDirty("cst");
   }
@@ -15716,6 +15916,9 @@
         var cross=crossValidate();
         if(cross.length) showInputError(cross.join(" · "));
         renderAdv();
+        if(path.indexOf("gstr.")===0||path.indexOf("geom.")===0){
+          buildCst(); resyncCst(); cstDraw();
+        }
         ["single","double","simpson","rav","lep","cst","a7"].forEach(
           renderAssembly);
       });
@@ -15943,7 +16146,7 @@
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="유성기어-계산결과-V2.8.csv";
+      a.href=url; a.download="유성기어-계산결과-V2.9.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -17240,7 +17443,7 @@
       "ΔT "+fmt(th.dT,2)+"°C · 반복 최고 "+fmt(th.peak,1)+"°C");
     var snap=specSnapshot();
     add("설정 JSON v7 (v1~v6 불러오기 호환)",
-      snap.version===8&&snap.app_version==="V2.8",
+      snap.version===8&&snap.app_version==="V2.9",
       "version "+snap.version+" · 구버전 파일은 병합 적용");
     /* 최적화 전 단수 피니언 RPM 회귀 (38/102/32 · 42/114/36 · 6000rpm) */
     var saveMaxRpm=adv.opt.maxInputRpm;
@@ -18042,6 +18245,7 @@
       if(typeof v24!=="undefined"&&v24&&v24.inp&&typeof verifyV26==="function") verifyV26(add);
       if(typeof v24!=="undefined"&&v24&&v24.inp&&typeof verifyV27==="function") verifyV27(add);
       if(typeof v24!=="undefined"&&v24&&v24.inp&&typeof verifyV28==="function") verifyV28(add);
+      if(typeof verifyV29==="function") verifyV29(add);
     }catch(err){
       add("교차 검증 실행",false,String(err&&err.message||err));
     }
@@ -18216,7 +18420,7 @@
     });
     return {
       handoff_version:1,
-      version:"V2.8",
+      version:"V2.9",
       version_date:"2026-12-19",
       generated_at:now.toISOString(),
       generated_at_local:now.toLocaleString("ko-KR"),
@@ -18573,8 +18777,8 @@
          detail:"효율·손실(상대동력×μ), P2·P3 성능맵(토크-속도 외피), 변속 과도응답(토크/관성 단계+P3 필) 1차 구현 완료. 후속 후보: 모터 효율맵 등고선 연동, 외접기어·베어링·교반 손실 추가, 변속 모델에 마찰재 슬립·유압 지연·엔진 토크 개입 반영. 우선순위는 사용자가 정한다"}],
       self_check:runSelfCheck(),
       gear_verification:verifyAll(),
-      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1","2026-12-19 V2.1: A7 메인 동력 선도 상시 표시 + 레버 3패널 기본 접힘 아코디언, 스러스트 단면 배치도·방향 화살표·표 방향·벡터 그룹 강조. 다음 V2.2","2026-12-19 V2.2: Codex 검토 계산 오류 수정 — (1) A7 헬릭스 방향과 축력 통합: 공통 MeshForce 엔진(Fa=sh·Ft·tanβ)으로 계산시트 추력·F1~F5·스러스트·단면도·Heatmap·CSV·검증이 같은 부호를 쓰고, 세트 hand 반전 시 해당 축력만 반전·절댓값 유지(기본 F1 +3306N 유지). 기어별 hand 자동 연동 표시. (2) 헬릭스 select JS 오류 수정: adv 이벤트를 [data-adv]로 분리, adv path 검사 추가. (3) A7 음의 손실 수정: Ploss=|Pin|·loss, Pout=Pin−Ploss, 4사분면 판정, 후진 행 추가. (4) 4속 최적화 피니언 최대 RPM 전 단수 운동방정식으로 수정(기본 최대 7046rpm 4단). (5) 최적화 후보 모듈-강도 연동: 후보 전용 제원으로 전 단수 선/피니언/링 굽힘·외접/내접 접촉 평가, 적용/복원에 모듈 포함. (6) 스러스트 Heatmap·베어링 상세·정격 입력, 축방향 평형 모드 A/B(NOT TESTED 명시), 헬릭스 8조합×64조건 자동 비교(적용/복원, 참고용 근사 표시), 요소별 허용 rpm·단수별 운전 rpm 과속 판정, 후진 토크 계수 0.60036 근거 표시·변경 가능. 중복 함수 (effData/optEta/optSetCandidates/runOptSearch/renderOptResults/applyOptResult/advValid/frictionData/buildCsv) 통합, 공통 엔진 GearKinematics/GearTorque/MeshForce/AxialForce/BearingReaction/PowerBalance/GearStrength/Optimization/Validation. 다음 V2.3","2026-12-19 V2.3: GearGeometry/AxialEquilibrium/BearingLife 엔진 추가. 헬리컬 외경 β 반영(Douter=df+2trim, 362.108mm 재현), 작용 중심거리·동축·표준 관계 경고(A7 FRONT/REAR 전위 확인 필요), 내접 접촉 d1=피니언(454.214MPa), 해석 하중 조건 6종 통일+SF 병기, JSON V4(target 복원·모드/단수/지지/운전빈도/후보), 하우징 반력 vs 부호합 지표 구분, Mode A/B/C 자유물체도·접촉 해석, 하중 경로도, 헬릭스 방향+각도 최적화(32768×8, Mode1/2/3, Pareto, A/B/C), 운전빈도 누적 수명. 다음 V2.4","2026-12-19 V2.4: 4단 P2/P3 컨셉 설계 최우선 — 첫 화면 4단, 설계 최적화 탭 맨 앞 컨셉 설계(차량 요구 역산, 변수 상태/출처, i1-i4 영역, 그래프 5종, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 3안 비교, 상위20/Pareto/탈락 사유, A/B/C, 적용/복원). P0: 탐색 스냅샷 전체 의존 입력(변경 취소·적용 차단), 간극 mm 실제 이끝원, B1 단수별 반력(805.263Nm 예시), 베어링 운전점 재계산(원심력 제곱비), 운전빈도 시간/빈도 택일, 동력 흐름 중립/타이업/K0/P3단독 구분·회생 방향. 7단 레퍼런스 보존·상태 불변 검증. JSON v5. 다음 V2.5","2026-12-19 V2.5: 4단 P2/P3 통합 설계·최적화 — 변수 상태 실제 연동(미정/참고 목표 오차 제외·축간거리 혼합 고정), P2/P3 상시연결 과속 기계 가능 판정 후 단수 선택(180km/h P2 3000rpm 전 단수 초과 FAIL), 후진 K0 OPEN 엔진0 P2/P3 역구동, 피크시간·연속·SOC 시간적분 간이 열모델, i1-i4 Heatmap, 외접 ZP/ZM/ZT/ZO/ZD 잇수 탐색(ZM 소거·총감속 유지), 축간거리 A/B/C Mode1~5 역산, 4축 배치·패키징 XY+Z 간섭·드래그 도면, Stage1~7 통합 최적화·구간별 후보 보존·A/B/C 비교, 7단 정규화 레퍼런스. 7단 보존·신규 최적화 금지. JSON v6. 다음 V2.6","2026-12-19 V2.6: 4단 구현 가능성·축배치 정확도 — 치합 중심거리 양방향 허용오차 탈락·치폭 중첩/유효치폭·동축 내외경 간섭·meshRows 전부 만족 시 feasible, 패키징 최적화 필수조건 통과 후보 중 최적 선정(폭382 위반 best 오류 수정·유효 없으면 최적안 없음+최근접 위반 별도), P3 합류 토크 Tjoin=T4AT_out+TP3·iP3·ηP3·Ttransfer=Tjoin·iTransfer·ηTransfer(tMain=합류 전 정의·중복 금지·구동/회생/후진/단독/동시 검증), 축좌표 역설계(메인·디프 고정 두 원 교점·P3 영역·하우징/간섭금지), 통합 최적화 복수 유효 후보·모듈/β 변형 연계·배치각 30/15/5/국부1°·취소, 정면/측면도 병렬·후보 비교 확장. 7단 레퍼런스 보존. JSON v7. 다음 V2.7","2026-12-19 V2.7: 4단 탐색·적용 정확도 — 고정축 정밀 5°+국부 1° 탐색(교점 가지 포함), 축간거리 허용오차 하한 0.5mm 제거·사용자 설정 일관 적용, 통합 후보 적용 시 잇수·모듈·헬릭스각·축간거리·배치 좌표 정확 반영+이전 상태 완전 복원, 유성 외경 후보별 실제 계산 연동 패키징 재검증, 동일 후보 모듈 배율×헬릭스 오프셋 조합 비교, 전문용어·패널·입력·지표 ? 팝업 주석(뜻/왜 중요한가/어떻게 읽나). 7단 레퍼런스 보존. JSON v8. 다음 V2.8","2026-12-19 V2.8: 오류 수정·안정화만(신규 기능 없음) — (1) 고정축 정밀 탐색: 메인·디프 좌표 고정 정밀 모드 θ1 1° 전체 각도×양쪽 교점 전수 검증(86°만 유효한 배치 누락 수정). (2) 이전 탐색 결과 무효화: 컨셉·외접·통합·잇수 최적화 스냅샷 대조, 조건 변경 시 적용 버튼 비활성, 적용 직전 현재 조건 재검증 실패 시 차단, 설정 불러오기 시 결과 무효화. (3) 강도 판정: 외접 SF/SH 요구 안전율 미만이면 종합 만족 금지, 계산 불가(허용응력·하중 부족)와 강도 미달 구분. (4) 허용오차 0mm 부동소수점 가드 1e-9mm(하한 아님). 7단 레퍼런스 보존. JSON v8 유지. 다음 V2.9"],
-      no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 제원 JSON 내보내기/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V2.1(2026-12-19), 다음 업데이트는 V2.2. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것","탭 내용은 현재 모드 전용: 상세/부품/최적화/검증 탭에 다른 변속기(4속) 패널을 그대로 보여주지 말 것. A7은 A7 전용 패널, 4속은 기존 패널, 그 외 모드는 메인만 지원 안내만 표시하고 각 탭 상단에 현재 모드명을 표시한다","헬릭스-축력 단일 출처: A7 축력은 MeshForce(Fa=sh·Ft·tanβ, a7AxialSign)만 쓴다. fa=ft·tanβ처럼 hand를 빼먹은 식을 다시 만들지 말 것. 세트 hand 반전 시 그 세트 F만 반전·절댓값 유지가 회귀 기준(F1 +3306→−3306N)","동력 부호 규약: Pin=Tin·ωin, Ploss≥0, Pout=Pin−Ploss 전 모델 공통(PowerBalance). lossKw=loss·pinKw처럼 음의 손실을 만들지 말 것. 사분면은 토크·rpm 부호로 판정","최적화 피니언 RPM: 1단/4단 근사식 금지. GearKinematics.cst 전 단수에서 np_rel=−(Zs/Zp)(nS−nC) 최대값+발생 단수를 쓴다(기본 7046rpm 4단, 허용 6000 탈락)","최적화 강도: 후보 모듈을 candidateSpec에 넣어 평가하고 전역 gstr.mn을 후보 평가에 쓰지 말 것. 적용/복원은 잇수·모듈·피니언수·치폭 함께","adv 이벤트 분리: .adv-input/.adv-check/.adv-select는 반드시 [data-adv] 선택자로 붙인다. A7 입력(data-a7hand 등)에 advSet(undefined)가 닿으면 split 오류가 난다","헬릭스 8조합은 참고용 근사: 시트 계수 행렬 재사용이라 지지 경로·접촉 검증 전 최종 권장 확정 금지. 축방향 평형 모드 B는 제원 부족 시 NOT TESTED 유지, 자기검증 PASS 금지","외경은 GearGeometry만: outer=m(Zr+2)+2rim처럼 β를 빼먹지 말 것. Douter=df+2trim, df=mnZr/cosβ+2.5mn (44/43/130·2.5·20°·rim5=362.108mm, 340 허용 탈락이 회귀 기준)","내접 접촉 d1=피니언: 선기어 ds를 내접에 쓰면 σH 8.97% 과소(416.815 vs 454.214MPa). 외접 d1=선, u 정의와 (u±1)/u를 함께 유지","해석 토크 단일 출처 loadBasis(): 최적화·부품·베어링·마찰·CSV가 같은 기준을 쓰고 결과 상단에 표시. 기준이 다르면 SF가 다른 게 정상이며 최대 설계 vs 현재 운전을 병기","JSON V4 전 항목: a7Tab.target·모드/단수·지지 설정·운전빈도·헬릭스 설정·후보 A/B/C 누락 금지. Round-trip(5.21 저장→4.50→복원)이 회귀 기준, 구버전 V1~V3 병합 호환 유지","하우징 반력 명칭 구분: 부호합은 '스러스트 계수 기반 부호합 지표'일 뿐 실제 하우징 반력이 아니다. 실제값은 하우징 직접 지지면 반력 합이며 국부 하중을 함께 본다. 지지 연결 기본값은 예시 모델이라 검증 완료 표시 전에는 실차 경로로 확정 금지","단방향 접촉 인장 금지: AxialEquilibrium은 Fj=max(0,k·p+Fpre)만 허용하고 구속 부족·특이행렬이면 해를 만들지 않는다. 예시 모델 결과를 실차 해석으로 표시하지 말 것","헬릭스 각도 최적화는 참고용: 지지 미검증 시 하우징 목적 비활성, 각도 변경 시 기하·강도·물림률 재계산, Mode2는 mn 재계산. 최종 권장 확정 금지","4단 컨셉 설계가 최우선: 7단은 설계 완료 레퍼런스이며 4단 탐색/적용/복원이 7단 상태(a7/a7Tab)를 바꾸면 안 된다. 7단 토크 분배·스러스트 계수·지지 구조·후진 계수·단수별 하중을 4단에 복사 금지, 선택 항목만 출처와 함께 초기 탐색 범위로 복사","4단 현재값은 예시/회귀 기준: 38/102·42/114·목표 기어비·모듈·P2/P3·FDR·피니언 개수를 확정값으로 고정 금지. 변수마다 확정/탐색/참고/미정과 출처 표시, 미정은 0·임의 PASS 금지","탐색 스냅샷 전체 의존 입력: adv.load/geom 등 하나라도 바뀌면 탐색 취소+이전 결과 적용 차단 (hfStar 1.25→1.40 외경 362.108→362.858 무효화가 회귀 기준)","B1 단수별 반력: 전체 최대토크×k1 금지. 단수별 실제 토크×반력계수, 안전율 1회, P3 토크 합산 금지 (1단200/2단450·k1=102/38·SF1.5 → 805.263Nm)","베어링 운전점 재계산: 합성하중 토크비 확대 금지. Ft/Fa는 토크, 원심력은 m·Rc·ω² (rpm 2배→4배, 무토크 회전 유지, 정지 정하중 분리)","동력 흐름 상태 구분: 중립을 1단으로 대체 금지. K0 개방/P3 단독/중립/타이업/0rpm 구분, 해 미정 이유 표시. 회생은 상류 90kW·η90%→하류 100kW·손실 10kW 방향 유지","P2/P3 과속 기계 판정: 상시 연결 모터는 토크 0이어도 회전 제한 유지, 가능 단수 중에서만 구동력 선택, 전 단수 제한 시 도달 불가·FAIL (i1 3.7/i4 0.73/gp2.2/G3.4/180km/h/P2 3000rpm 재현)","후진 K0 OPEN: 1단 역구동에서 엔진 음의 rpm·토크 금지, 엔진 전달토크 0·P2/P3 역회전만","피크·SOC 시간적분: 피크 허용시간 종료 후 연속 정격 제한, SOC=SOCinit−∫Pbatt dt/Eusable, 간이 열모델 명시","변수 상태 연동: 확정만 고정, 참고/미정 목표 기어비는 오차 점수 제외, 축간거리 미정은 자동산출·일부 고정 혼합 허용, 미정 0·임의 PASS 금지","외접 공유기어 ZM 소거: iP3_total=(ZT·ZD)/(ZP·ZO), ZM 변경 시 iP3·트랜스퍼·FDR·축간거리 변화·총감속 유지가 회귀 기준. ZP/ZT 동일 치형, ZT/ZO 다른 모듈 허용","패키징 간섭 XY+Z 동시: 축방향 분리 부품은 XY 겹침만으로 간섭 판정 금지, 정상 치합쌍은 치합 조건 별도 검증","고정축 탐색 누락 금지: 메인·디프 좌표 고정에서도 정밀 5° 주변+국부 1°(교점 가지 반전) 탐색을 적용한다. 격자만 돌리고 유효 후보 없음을 단정하지 말 것","허용오차 하한 금지: 축간거리 허용오차에 0.5mm 같은 임의 하한을 두지 말고 사용자 설정값을 표·치합·위반량에 그대로 쓴다","통합 후보 적용·복원 완전성: 잇수·모듈·헬릭스각·축간거리·배치 좌표·거리 오버라이드·유성 외경 입력까지 캡처/반영/복원한다. 일부만 반영하고 적용 완료로 표시하지 말 것","유성 외경 후보 연동: 패키징 유성기어 외경은 고정 입력값이 아니라 후보별 실제 계산 외경(mech.outer)을 쓰고, 명시 입력은 0=자동/양수=명시로 구분한다","동일 후보 변형 비교: 모듈·헬릭스 조합은 후보마다 돌아가며 하나씩 배정하지 말고 동일 잇수 후보에 전 조합을 비교한다"],
+      changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 제원 JSON 내보내기/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1","2026-12-19 V2.1: A7 메인 동력 선도 상시 표시 + 레버 3패널 기본 접힘 아코디언, 스러스트 단면 배치도·방향 화살표·표 방향·벡터 그룹 강조. 다음 V2.2","2026-12-19 V2.2: Codex 검토 계산 오류 수정 — (1) A7 헬릭스 방향과 축력 통합: 공통 MeshForce 엔진(Fa=sh·Ft·tanβ)으로 계산시트 추력·F1~F5·스러스트·단면도·Heatmap·CSV·검증이 같은 부호를 쓰고, 세트 hand 반전 시 해당 축력만 반전·절댓값 유지(기본 F1 +3306N 유지). 기어별 hand 자동 연동 표시. (2) 헬릭스 select JS 오류 수정: adv 이벤트를 [data-adv]로 분리, adv path 검사 추가. (3) A7 음의 손실 수정: Ploss=|Pin|·loss, Pout=Pin−Ploss, 4사분면 판정, 후진 행 추가. (4) 4속 최적화 피니언 최대 RPM 전 단수 운동방정식으로 수정(기본 최대 7046rpm 4단). (5) 최적화 후보 모듈-강도 연동: 후보 전용 제원으로 전 단수 선/피니언/링 굽힘·외접/내접 접촉 평가, 적용/복원에 모듈 포함. (6) 스러스트 Heatmap·베어링 상세·정격 입력, 축방향 평형 모드 A/B(NOT TESTED 명시), 헬릭스 8조합×64조건 자동 비교(적용/복원, 참고용 근사 표시), 요소별 허용 rpm·단수별 운전 rpm 과속 판정, 후진 토크 계수 0.60036 근거 표시·변경 가능. 중복 함수 (effData/optEta/optSetCandidates/runOptSearch/renderOptResults/applyOptResult/advValid/frictionData/buildCsv) 통합, 공통 엔진 GearKinematics/GearTorque/MeshForce/AxialForce/BearingReaction/PowerBalance/GearStrength/Optimization/Validation. 다음 V2.3","2026-12-19 V2.3: GearGeometry/AxialEquilibrium/BearingLife 엔진 추가. 헬리컬 외경 β 반영(Douter=df+2trim, 362.108mm 재현), 작용 중심거리·동축·표준 관계 경고(A7 FRONT/REAR 전위 확인 필요), 내접 접촉 d1=피니언(454.214MPa), 해석 하중 조건 6종 통일+SF 병기, JSON V4(target 복원·모드/단수/지지/운전빈도/후보), 하우징 반력 vs 부호합 지표 구분, Mode A/B/C 자유물체도·접촉 해석, 하중 경로도, 헬릭스 방향+각도 최적화(32768×8, Mode1/2/3, Pareto, A/B/C), 운전빈도 누적 수명. 다음 V2.4","2026-12-19 V2.4: 4단 P2/P3 컨셉 설계 최우선 — 첫 화면 4단, 설계 최적화 탭 맨 앞 컨셉 설계(차량 요구 역산, 변수 상태/출처, i1-i4 영역, 그래프 5종, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 3안 비교, 상위20/Pareto/탈락 사유, A/B/C, 적용/복원). P0: 탐색 스냅샷 전체 의존 입력(변경 취소·적용 차단), 간극 mm 실제 이끝원, B1 단수별 반력(805.263Nm 예시), 베어링 운전점 재계산(원심력 제곱비), 운전빈도 시간/빈도 택일, 동력 흐름 중립/타이업/K0/P3단독 구분·회생 방향. 7단 레퍼런스 보존·상태 불변 검증. JSON v5. 다음 V2.5","2026-12-19 V2.5: 4단 P2/P3 통합 설계·최적화 — 변수 상태 실제 연동(미정/참고 목표 오차 제외·축간거리 혼합 고정), P2/P3 상시연결 과속 기계 가능 판정 후 단수 선택(180km/h P2 3000rpm 전 단수 초과 FAIL), 후진 K0 OPEN 엔진0 P2/P3 역구동, 피크시간·연속·SOC 시간적분 간이 열모델, i1-i4 Heatmap, 외접 ZP/ZM/ZT/ZO/ZD 잇수 탐색(ZM 소거·총감속 유지), 축간거리 A/B/C Mode1~5 역산, 4축 배치·패키징 XY+Z 간섭·드래그 도면, Stage1~7 통합 최적화·구간별 후보 보존·A/B/C 비교, 7단 정규화 레퍼런스. 7단 보존·신규 최적화 금지. JSON v6. 다음 V2.6","2026-12-19 V2.6: 4단 구현 가능성·축배치 정확도 — 치합 중심거리 양방향 허용오차 탈락·치폭 중첩/유효치폭·동축 내외경 간섭·meshRows 전부 만족 시 feasible, 패키징 최적화 필수조건 통과 후보 중 최적 선정(폭382 위반 best 오류 수정·유효 없으면 최적안 없음+최근접 위반 별도), P3 합류 토크 Tjoin=T4AT_out+TP3·iP3·ηP3·Ttransfer=Tjoin·iTransfer·ηTransfer(tMain=합류 전 정의·중복 금지·구동/회생/후진/단독/동시 검증), 축좌표 역설계(메인·디프 고정 두 원 교점·P3 영역·하우징/간섭금지), 통합 최적화 복수 유효 후보·모듈/β 변형 연계·배치각 30/15/5/국부1°·취소, 정면/측면도 병렬·후보 비교 확장. 7단 레퍼런스 보존. JSON v7. 다음 V2.7","2026-12-19 V2.7: 4단 탐색·적용 정확도 — 고정축 정밀 5°+국부 1° 탐색(교점 가지 포함), 축간거리 허용오차 하한 0.5mm 제거·사용자 설정 일관 적용, 통합 후보 적용 시 잇수·모듈·헬릭스각·축간거리·배치 좌표 정확 반영+이전 상태 완전 복원, 유성 외경 후보별 실제 계산 연동 패키징 재검증, 동일 후보 모듈 배율×헬릭스 오프셋 조합 비교, 전문용어·패널·입력·지표 ? 팝업 주석(뜻/왜 중요한가/어떻게 읽나). 7단 레퍼런스 보존. JSON v8. 다음 V2.8","2026-12-19 V2.8: 오류 수정·안정화만(신규 기능 없음) — (1) 고정축 정밀 탐색: 메인·디프 좌표 고정 정밀 모드 θ1 1° 전체 각도×양쪽 교점 전수 검증(86°만 유효한 배치 누락 수정). (2) 이전 탐색 결과 무효화: 컨셉·외접·통합·잇수 최적화 스냅샷 대조, 조건 변경 시 적용 버튼 비활성, 적용 직전 현재 조건 재검증 실패 시 차단, 설정 불러오기 시 결과 무효화. (3) 강도 판정: 외접 SF/SH 요구 안전율 미만이면 종합 만족 금지, 계산 불가(허용응력·하중 부족)와 강도 미달 구분. (4) 허용오차 0mm 부동소수점 가드 1e-9mm(하한 아님). 7단 레퍼런스 보존. JSON v8 유지. 다음 V2.9","2026-12-19 V2.9: 애니메이션(2D/ISO 3D) 기본 표시를 입력 제원 실제 비율로 변경 — 세트별 d=mn·Z/cosβ(작용 피치원/작용 중심거리 입력 우선), 치폭 b는 3D 깊이, 림 제원 비율, 모듈·β·b·중심거리 변경 시 즉시 재구성, 전 모드 공통 축척(7단 R1 115.6/R2 129.1/R34 157.7mm). 표준 관계 불일치(FRONT 50/17/82·REAR 50/23/94)이고 실제 중심거리 제원이 없으면 절충 배치 칩+? 팝업 명시. 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.0"],
+      no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 제원 JSON 내보내기/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V2.1(2026-12-19), 다음 업데이트는 V2.2. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것","탭 내용은 현재 모드 전용: 상세/부품/최적화/검증 탭에 다른 변속기(4속) 패널을 그대로 보여주지 말 것. A7은 A7 전용 패널, 4속은 기존 패널, 그 외 모드는 메인만 지원 안내만 표시하고 각 탭 상단에 현재 모드명을 표시한다","헬릭스-축력 단일 출처: A7 축력은 MeshForce(Fa=sh·Ft·tanβ, a7AxialSign)만 쓴다. fa=ft·tanβ처럼 hand를 빼먹은 식을 다시 만들지 말 것. 세트 hand 반전 시 그 세트 F만 반전·절댓값 유지가 회귀 기준(F1 +3306→−3306N)","동력 부호 규약: Pin=Tin·ωin, Ploss≥0, Pout=Pin−Ploss 전 모델 공통(PowerBalance). lossKw=loss·pinKw처럼 음의 손실을 만들지 말 것. 사분면은 토크·rpm 부호로 판정","최적화 피니언 RPM: 1단/4단 근사식 금지. GearKinematics.cst 전 단수에서 np_rel=−(Zs/Zp)(nS−nC) 최대값+발생 단수를 쓴다(기본 7046rpm 4단, 허용 6000 탈락)","최적화 강도: 후보 모듈을 candidateSpec에 넣어 평가하고 전역 gstr.mn을 후보 평가에 쓰지 말 것. 적용/복원은 잇수·모듈·피니언수·치폭 함께","adv 이벤트 분리: .adv-input/.adv-check/.adv-select는 반드시 [data-adv] 선택자로 붙인다. A7 입력(data-a7hand 등)에 advSet(undefined)가 닿으면 split 오류가 난다","헬릭스 8조합은 참고용 근사: 시트 계수 행렬 재사용이라 지지 경로·접촉 검증 전 최종 권장 확정 금지. 축방향 평형 모드 B는 제원 부족 시 NOT TESTED 유지, 자기검증 PASS 금지","외경은 GearGeometry만: outer=m(Zr+2)+2rim처럼 β를 빼먹지 말 것. Douter=df+2trim, df=mnZr/cosβ+2.5mn (44/43/130·2.5·20°·rim5=362.108mm, 340 허용 탈락이 회귀 기준)","내접 접촉 d1=피니언: 선기어 ds를 내접에 쓰면 σH 8.97% 과소(416.815 vs 454.214MPa). 외접 d1=선, u 정의와 (u±1)/u를 함께 유지","해석 토크 단일 출처 loadBasis(): 최적화·부품·베어링·마찰·CSV가 같은 기준을 쓰고 결과 상단에 표시. 기준이 다르면 SF가 다른 게 정상이며 최대 설계 vs 현재 운전을 병기","JSON V4 전 항목: a7Tab.target·모드/단수·지지 설정·운전빈도·헬릭스 설정·후보 A/B/C 누락 금지. Round-trip(5.21 저장→4.50→복원)이 회귀 기준, 구버전 V1~V3 병합 호환 유지","하우징 반력 명칭 구분: 부호합은 '스러스트 계수 기반 부호합 지표'일 뿐 실제 하우징 반력이 아니다. 실제값은 하우징 직접 지지면 반력 합이며 국부 하중을 함께 본다. 지지 연결 기본값은 예시 모델이라 검증 완료 표시 전에는 실차 경로로 확정 금지","단방향 접촉 인장 금지: AxialEquilibrium은 Fj=max(0,k·p+Fpre)만 허용하고 구속 부족·특이행렬이면 해를 만들지 않는다. 예시 모델 결과를 실차 해석으로 표시하지 말 것","헬릭스 각도 최적화는 참고용: 지지 미검증 시 하우징 목적 비활성, 각도 변경 시 기하·강도·물림률 재계산, Mode2는 mn 재계산. 최종 권장 확정 금지","4단 컨셉 설계가 최우선: 7단은 설계 완료 레퍼런스이며 4단 탐색/적용/복원이 7단 상태(a7/a7Tab)를 바꾸면 안 된다. 7단 토크 분배·스러스트 계수·지지 구조·후진 계수·단수별 하중을 4단에 복사 금지, 선택 항목만 출처와 함께 초기 탐색 범위로 복사","4단 현재값은 예시/회귀 기준: 38/102·42/114·목표 기어비·모듈·P2/P3·FDR·피니언 개수를 확정값으로 고정 금지. 변수마다 확정/탐색/참고/미정과 출처 표시, 미정은 0·임의 PASS 금지","탐색 스냅샷 전체 의존 입력: adv.load/geom 등 하나라도 바뀌면 탐색 취소+이전 결과 적용 차단 (hfStar 1.25→1.40 외경 362.108→362.858 무효화가 회귀 기준)","B1 단수별 반력: 전체 최대토크×k1 금지. 단수별 실제 토크×반력계수, 안전율 1회, P3 토크 합산 금지 (1단200/2단450·k1=102/38·SF1.5 → 805.263Nm)","베어링 운전점 재계산: 합성하중 토크비 확대 금지. Ft/Fa는 토크, 원심력은 m·Rc·ω² (rpm 2배→4배, 무토크 회전 유지, 정지 정하중 분리)","동력 흐름 상태 구분: 중립을 1단으로 대체 금지. K0 개방/P3 단독/중립/타이업/0rpm 구분, 해 미정 이유 표시. 회생은 상류 90kW·η90%→하류 100kW·손실 10kW 방향 유지","P2/P3 과속 기계 판정: 상시 연결 모터는 토크 0이어도 회전 제한 유지, 가능 단수 중에서만 구동력 선택, 전 단수 제한 시 도달 불가·FAIL (i1 3.7/i4 0.73/gp2.2/G3.4/180km/h/P2 3000rpm 재현)","후진 K0 OPEN: 1단 역구동에서 엔진 음의 rpm·토크 금지, 엔진 전달토크 0·P2/P3 역회전만","피크·SOC 시간적분: 피크 허용시간 종료 후 연속 정격 제한, SOC=SOCinit−∫Pbatt dt/Eusable, 간이 열모델 명시","변수 상태 연동: 확정만 고정, 참고/미정 목표 기어비는 오차 점수 제외, 축간거리 미정은 자동산출·일부 고정 혼합 허용, 미정 0·임의 PASS 금지","외접 공유기어 ZM 소거: iP3_total=(ZT·ZD)/(ZP·ZO), ZM 변경 시 iP3·트랜스퍼·FDR·축간거리 변화·총감속 유지가 회귀 기준. ZP/ZT 동일 치형, ZT/ZO 다른 모듈 허용","패키징 간섭 XY+Z 동시: 축방향 분리 부품은 XY 겹침만으로 간섭 판정 금지, 정상 치합쌍은 치합 조건 별도 검증","고정축 탐색 누락 금지: 메인·디프 좌표 고정에서도 정밀 5° 주변+국부 1°(교점 가지 반전) 탐색을 적용한다. 격자만 돌리고 유효 후보 없음을 단정하지 말 것","허용오차 하한 금지: 축간거리 허용오차에 0.5mm 같은 임의 하한을 두지 말고 사용자 설정값을 표·치합·위반량에 그대로 쓴다","통합 후보 적용·복원 완전성: 잇수·모듈·헬릭스각·축간거리·배치 좌표·거리 오버라이드·유성 외경 입력까지 캡처/반영/복원한다. 일부만 반영하고 적용 완료로 표시하지 말 것","유성 외경 후보 연동: 패키징 유성기어 외경은 고정 입력값이 아니라 후보별 실제 계산 외경(mech.outer)을 쓰고, 명시 입력은 0=자동/양수=명시로 구분한다","동일 후보 변형 비교: 모듈·헬릭스 조합은 후보마다 돌아가며 하나씩 배정하지 말고 동일 잇수 후보에 전 조합을 비교한다","애니메이션 실제 제원 비율 유지: 2D/ISO 3D 기본 표시는 세트별 d=mn·Z/cosβ(작용 피치원/작용 중심거리 입력 우선)·치폭 b 3D 깊이·림 제원 비율의 공통 축척으로 그린다. 링 반경 고정·공통 모듈 통일로 되돌리지 말 것(7단 R1 115.6/R2 129.1mm가 달라 보여야 함). 표준 관계 불일치이고 실제 중심거리 제원이 없으면 절충 배치 칩+? 팝업을 명시하고, 표시 비율을 계산에 쓰지 않는다"],
       how_to_continue:[
         "이 파일 하나가 전체 소스다. 수정 후에도 handoff-data 블록과 다운로드 버튼이 유지되는지 확인할 것",
         "기어비를 바꿀 때는 잇수·연결·작동표를 먼저 검산하고, 표의 비율과 솔버 결과가 일치하는지 확인할 것",
@@ -18823,7 +19027,7 @@
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V2.8",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V2.9",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -19319,6 +19523,7 @@
           showInputError(""); advSet(inp.dataset.adv,v);
           if(typeof optState!=="undefined"&&optState) optCheckStale();
           renderAdv();
+          buildCst(); resyncCst(); cstDraw();
         });
       });
     var d1=v23CstGeom(1),d2=v23CstGeom(2);
@@ -19417,7 +19622,12 @@
         inp.addEventListener("change",function(){
           var v=parseFloat(inp.value);
           if(isFinite(v)){ v23.geomA7[inp.dataset.v23geom]=v;
-            v23A7GeomRender(); }
+            v23A7GeomRender();
+            if(inp.dataset.v23geom==="centerFront"||
+               inp.dataset.v23geom==="centerRear"||
+               inp.dataset.v23geom==="rim"){
+              buildA7(); resyncA7(); a7Draw();
+            } }
         });
       });
     $("a7GeomSummary").textContent=
@@ -20221,7 +20431,7 @@
       a7.spec[set].beta=r.betas[i];
       a7.spec[set].mn=r.mns[i];
     });
-    a7SyncInputs(); a7Refresh(); a7Draw();
+    a7SyncInputs(); buildA7(); a7Refresh(); a7Draw();
   }
   function v23HelixRender(){
     var box=$("a7HelixOptTables"); if(!box) return;
@@ -20342,7 +20552,7 @@
         a7.spec[set].beta=H.prev.betas[i];
         a7.spec[set].mn=H.prev.mns[i];
       });
-      H.prev=null; a7SyncInputs(); a7Refresh(); a7Draw();
+      H.prev=null; a7SyncInputs(); buildA7(); a7Refresh(); a7Draw();
     });
     Array.prototype.forEach.call(
       box.querySelectorAll("[data-v23helix-apply]"),function(b){
@@ -20513,6 +20723,7 @@
     a7Refresh=saveRefresh; a7Draw=saveDraw;
     v23.helix.prev=savePrev;
     a7SyncInputs();
+    buildA7(); resyncA7(); /* V2.9: 복원된 제원으로 애니메이션 재구성 */
     add("V2.3 헬릭스 최적화 적용·복원",applied&&
       a7.spec.front.hand===saveSpec.front.hand,
       "적용 RH/LH/RH 18/24/20° → 복원 "+
@@ -23017,6 +23228,7 @@
       afterPrint=a7Print();
     }finally{
       v24.inp=saveInp24; adv=saveAdv24;
+      buildCst(); resyncCst(); /* V2.9 복원 제원 반영 */
       v24.search.results=saveResults; v24.search.prev=savePrev;
       v24.search.stale=saveStale; v24.search.snapshot=saveSnap;
       syncAdvInputs(); v24RenderResults();
@@ -23026,7 +23238,7 @@
       "A7 잇수·제원·토크·목표·단수 지문 동일");
     var snap=specSnapshot();
     add("V2.8 JSON v8 (v1~v7 호환·컨셉 포함)",
-      snap.version===8&&snap.app_version==="V2.8"&&!!snap.v24&&
+      snap.version===8&&snap.app_version==="V2.9"&&!!snap.v24&&
       !!snap.v24.inp&&!!snap.v24.inp.ext,
       "version "+snap.version+" · 컨셉·외접·축배치 입력 포함");
     add("V2.4 모바일 가로 넘침",false,
@@ -25569,6 +25781,7 @@
         v24.search.prev=before;
         v24RestorePrev();
         v24.inp=saveInp27; adv=saveAdv27;
+      buildCst(); resyncCst(); /* V2.9 복원 제원 반영 */
         v24.search.prev=savePrev;
         v24.search.integrated=saveIntegrated;
         v24.search.stale=saveStale;
@@ -25796,6 +26009,7 @@
     }finally{
       v24VerifyRunning=wasRunning;
       v24.inp=saveInp; adv=saveAdv;
+      buildCst(); resyncCst(); /* V2.9 복원 제원 반영 */
       Object.keys(saveHyb).forEach(function(k){ hyb[k]=saveHyb[k]; });
       Object.keys(saveSearch).forEach(function(k){
         S[k]=saveSearch[k]; });
@@ -25807,6 +26021,56 @@
       if(typeof renderOptResults==="function") renderOptResults();
       if(typeof renderOptSummary==="function") renderOptSummary();
     }
+  }
+
+  /* V2.9 애니메이션 실제 제원 비율 검증 (상태 변경 없음) */
+  function verifyV29(add){
+    function near(a,b,tol){ return Math.abs(a-b)<=tol; }
+    var g=a7Geom;
+    add("V2.9 7단 링 지름비 실제 제원 (R1≠R2)",
+      !!g&&near(g.front.Rr/g.mid.Rr,g.front.dR/g.mid.dR,1e-9)&&
+      near(g.rear.Rr/g.mid.Rr,g.rear.dR/g.mid.dR,1e-9)&&
+      (Math.abs(g.front.dR-g.mid.dR)<0.01||
+       Math.abs(g.front.Rr-g.mid.Rr)>1),
+      "R1 ⌀"+fmt(g.front.dR,1)+" / R2 ⌀"+fmt(g.mid.dR,1)+
+      " / R34 ⌀"+fmt(g.rear.dR,1)+"mm · 화면 반경 "+
+      fmt(g.front.Rr,1)+"/"+fmt(g.mid.Rr,1)+"/"+fmt(g.rear.Rr,1)+"px");
+    var centerF=(typeof v23!=="undefined"&&v23&&v23.geomA7)
+      ?v23.geomA7.centerFront:0;
+    var centerR=(typeof v23!=="undefined"&&v23&&v23.geomA7)
+      ?v23.geomA7.centerRear:0;
+    var chipA7=$("animChip-a7");
+    var expectComp=(g.front.compromise||g.rear.compromise);
+    add("V2.9 절충 배치 칩 명시 (중심거리 제원 없을 때)",
+      !!chipA7&&chipA7.textContent.indexOf("실제 제원 비율")>=0&&
+      (!expectComp||chipA7.textContent.indexOf("절충 배치")>=0)&&
+      (centerF>0?!g.front.compromise:true)&&
+      (centerR>0?!g.rear.compromise:true),
+      chipA7?chipA7.textContent:"칩 없음");
+    var cg=cstGeom;
+    var sp1=animCstSpec(1),sp2=animCstSpec(2);
+    add("V2.9 4속 SET 지름·치폭 비율 실제 제원",
+      !!cg&&near(cg.set1.Rr/cg.set2.Rr,
+                 cg.set1.dR/cg.set2.dR,1e-9)&&
+      near(cg.set1.faceW,sp1.b*cg.scale,1e-9)&&
+      near(cg.set2.faceW,sp2.b*cg.scale,1e-9),
+      "R1 ⌀"+fmt(cg.set1.dR,0)+" / R2 ⌀"+fmt(cg.set2.dR,0)+
+      "mm · b "+fmt(sp1.b,0)+"/"+fmt(sp2.b,0)+"mm → 3D 깊이 "+
+      fmt(cg.set1.faceW,1)+"/"+fmt(cg.set2.faceW,1)+"px");
+    var d0=animD({mn:2,beta:0,b:20,rim:6},50);
+    var d60=animD({mn:2,beta:60,b:20,rim:6},50);
+    var ag=animSimpleGeom({mn:2,beta:20,b:30,rim:5},38,32,102,1.2);
+    add("V2.9 d=mn·Z/cosβ · 치폭 깊이 환산",
+      near(d0,100,1e-9)&&near(d60,200,1e-9)&&
+      near(ag.faceW,36,1e-9)&&near(ag.Rr,ag.dR/2*1.2,1e-9),
+      "β0° ⌀"+fmt(d0,1)+" → β60° ⌀"+fmt(d60,1)+
+      "mm · b30×scale1.2=깊이 "+fmt(ag.faceW,1)+"px");
+    var chipsOk=["single","double","simpson","rav","lep","cst","a7"]
+      .every(function(m){
+        var c=$("animChip-"+m);
+        return c&&c.textContent.indexOf("실제 제원 비율")>=0; });
+    add("V2.9 전 모드 실제 제원 비율 칩",chipsOk,
+      "7개 모드 stage 아래 한 줄 칩 + ? 팝업");
   }
 
   v25Bind();
@@ -25893,13 +26157,15 @@
     (holes||[]).forEach(function(h){ s.holes.push(circleHole(h.x,h.y,h.r)); });
     return extrude(s,width);
   }
-  function ringGearGeo(Z,Rp,m,width){
-    var outer=Rp+1.0*m+24, s=new THREE.Shape(), i, a;
+  function ringGearGeo(Z,Rp,m,width,rimPx){
+    var rim=rimPx===undefined?24:rimPx;
+    var outer=Rp+1.0*m+rim, s=new THREE.Shape(), i, a;
     s.absarc(0,0,outer,0,Math.PI*2,false);
     s.holes.push(new THREE.Path(toothPoints(Z,Rp-.85*m,Rp+1.0*m)));
-    var rimR=Rp+1.0*m+12;
-    for(i=1;i<6;i++){ a=i*Math.PI/3+.26;
-      s.holes.push(circleHole(rimR*Math.cos(a),rimR*Math.sin(a),5)); }
+    var rimR=Rp+1.0*m+rim/2;
+    var holeR=Math.max(1.8,Math.min(5,rim*0.28));
+    if(rim>7) for(i=1;i<6;i++){ a=i*Math.PI/3+.26;
+      s.holes.push(circleHole(rimR*Math.cos(a),rimR*Math.sin(a),holeR)); }
     return extrude(s,width);
   }
   function boreOf(Rs){ return Math.max(12,Math.min(22,Rs*.22)); }
@@ -25919,10 +26185,11 @@
     ms.add(mk);
     return ms;
   }
-  function ringMesh(Z,Rp,m,width){
-    var ms=mesh(ringGearGeo(Z,Rp,m,width),MAT.ring);
-    var rimR=Rp+1.0*m+12, a=.26;
-    var mk=cylZ(7,5,MAT.marker,24);
+  function ringMesh(Z,Rp,m,width,rimPx){
+    var rim=rimPx===undefined?24:rimPx;
+    var ms=mesh(ringGearGeo(Z,Rp,m,width,rim),MAT.ring);
+    var rimR=Rp+1.0*m+rim/2, a=.26;
+    var mk=cylZ(Math.max(2.5,Math.min(7,rim*0.32)),5,MAT.marker,24);
     mk.position.set(rimR*Math.cos(a),rimR*Math.sin(a),width/2+1);
     ms.add(mk);
     return ms;
@@ -25984,8 +26251,8 @@
 
   function buildSceneSingle(){
     mats();
-    var g=geom, grp=new THREE.Group(), W=62, plateZ=45;
-    var ring=ringMesh(state.Zr,R_RING,g.m,W);
+    var g=geom, grp=new THREE.Group(), W=g.faceW, plateZ=W/2+14;
+    var ring=ringMesh(state.Zr,R_RING,g.m,W,g.rimPx);
     grp.add(ring);
     var pinR=Math.max(9,Math.min(15,g.Rp*.24));
     var carrier=carrierGroup(g.Rc,g.phi0,plateZ,pinR,plateZ*2+8);
@@ -25997,10 +26264,10 @@
       return p;
     });
     var sun=sunMesh(state.Zs,g.Rs,g.m,W,MAT.sun);
-    sun.add(shaftMesh(boreOf(g.Rs)-.8,156,0));
+    sun.add(shaftMesh(boreOf(g.Rs)-.8,W+94,0));
     grp.add(sun);
-    var outer=R_RING+g.m+24;
-    return {group:grp,radius:Math.hypot(outer+56,84),
+    var outer=R_RING+g.m+g.rimPx;
+    return {group:grp,radius:Math.hypot(outer+56,plateZ+40),
       anchors:{sun:[0,-g.Rs*.55,74],ring:[0,outer+38,0],
                carrier:[g.Rc*1.02,-g.Rc*.42,74],center:[0,0,96]},
       sync:function(){
@@ -26013,8 +26280,8 @@
 
   function buildSceneDouble(){
     mats();
-    var g=dblGeom, grp=new THREE.Group(), W=62, plateZ=45;
-    var ring=ringMesh(dbl.Zr,R_RING,g.m,W);
+    var g=dblGeom, grp=new THREE.Group(), W=g.faceW, plateZ=W/2+14;
+    var ring=ringMesh(dbl.Zr,R_RING,g.m,W,g.rimPx);
     grp.add(ring);
     var pinR=Math.max(8,Math.min(14,g.Rp*.24));
     var carrier=carrierGroup(g.RcOut,g.phi0,plateZ,pinR,plateZ*2+8,
@@ -26033,10 +26300,10 @@
       return p;
     });
     var sun=sunMesh(dbl.Zs,g.Rs,g.m,W,MAT.sun);
-    sun.add(shaftMesh(boreOf(g.Rs)-.8,156,0));
+    sun.add(shaftMesh(boreOf(g.Rs)-.8,W+94,0));
     grp.add(sun);
-    var outer=R_RING+g.m+24;
-    return {group:grp,radius:Math.hypot(outer+56,84),
+    var outer=R_RING+g.m+g.rimPx;
+    return {group:grp,radius:Math.hypot(outer+56,plateZ+40),
       anchors:{sun:[0,-g.Rs*.55,74],ring:[0,outer+38,0],
                carrier:[g.RcOut*1.02,-g.RcOut*.42,74],center:[0,0,96]},
       sync:function(){
@@ -26055,18 +26322,18 @@
 
   function buildSceneSimpson(){
     mats();
-    /* 두 세트가 한 축을 공유하므로 모듈은 하나로 통일한다(앞 세트 기준).
-       앞뒤 링 잇수가 다르면 뒤 링 반경이 그만큼 달라진다. */
-    var m=2*S_R/simp.Zrf, Rs=m*simp.Zs/2;
-    var Zpf=(simp.Zrf-simp.Zs)/2, Zpr=(simp.Zrr-simp.Zs)/2;
-    var RpF=m*Zpf/2, RpR=m*Zpr/2, RcF=Rs+RpF, RcR=Rs+RpR;
-    var ringRF=S_R, ringRR=m*simp.Zrr/2;
-    var grp=new THREE.Group(), W=54, zF=45, zR=-45, plateZ=38;
+    /* V2.9: 2D와 같은 실제 제원 비율(공통 scale), 깊이는 치폭 b */
+    var gF=simpGeom.front,gR=simpGeom.rear;
+    var m=gF.m, Rs=gF.Rs;
+    var RpF=gF.Rp, RpR=gR.Rp, RcF=gF.Rc, RcR=gR.Rc;
+    var ringRF=gF.Rr, ringRR=gR.Rr;
+    var grp=new THREE.Group(), W=gF.faceW,
+        zF=W/2+18, zR=-(W/2+18), plateZ=W/2+14;
     function setGroup(Zr,ringR,Rp,Rc,phi0,zc){
       var holder=new THREE.Group();
       holder.position.z=zc;
       grp.add(holder);
-      var ring=ringMesh(Zr,ringR,m,W);
+      var ring=ringMesh(Zr,ringR,m,W,gF.rimPx);
       holder.add(ring);
       var pinR=Math.max(8,Math.min(14,Rp*.24));
       var carrier=carrierGroup(Rc,phi0,plateZ,pinR,plateZ*2+8);
@@ -26083,21 +26350,22 @@
     var front=setGroup(simp.Zrf,ringRF,RpF,RcF,simpGeom.front.phi0,zF);
     var rear=setGroup(simp.Zrr,ringRR,RpR,RcR,simpGeom.rear.phi0,zR);
     /* 공통 선기어: 두 세트를 관통하는 긴 선기어 한 개 */
-    var sun=sunMesh(simp.Zs,Rs,m,150,MAT.sun);
-    sun.add(shaftMesh(boreOf(Rs)-.8,196,0));
+    var sunLen=2*zF+W;
+    var sun=sunMesh(simp.Zs,Rs,m,sunLen,MAT.sun);
+    sun.add(shaftMesh(boreOf(Rs)-.8,sunLen+46,0));
     grp.add(sun);
     /* 출력 연결 표시: 뒤 링기어 외주에 캐리어 색 밴드 (앞 캐리어와 한 몸) */
-    var bandR=ringRR+m+24-3;
+    var bandR=ringRR+m+gR.rimPx-3;
     var band=new THREE.Mesh(new THREE.TorusGeometry(bandR,8,segN(14),segN(96)),MAT.carrier);
     band.scale.z=.7;
     rear.ring.add(band);
     var bandMk=mesh(new THREE.BoxGeometry(16,16,12),MAT.marker,bandR,0,0);
     rear.ring.add(bandMk);
-    var outer=Math.max(ringRF,ringRR)+m+24;
-    return {group:grp,radius:Math.hypot(outer+42,100),
-      anchors:{frontRing:[0,ringRF+m+24+36,zF],sun:[0,-Rs*.55,zF+40],
-               rearRing:[-(ringRR+m+24)-26,(ringRR+m+24)*.34,zR],
-               rearCarrier:[RcR*1.05,-RcR*.45,zR+40],center:[0,0,110]},
+    var outer=Math.max(ringRF,ringRR)+m+gF.rimPx;
+    return {group:grp,radius:Math.hypot(outer+42,zF+plateZ+24),
+      anchors:{frontRing:[0,ringRF+m+gF.rimPx+36,zF],sun:[0,-Rs*.55,zF+40],
+               rearRing:[-(ringRR+m+gR.rimPx)-26,(ringRR+m+gR.rimPx)*.34,zR],
+               rearCarrier:[RcR*1.05,-RcR*.45,zR+40],center:[0,0,zF+plateZ+30]},
       sync:function(){
         sun.rotation.z=simp.th.S;
         front.ring.rotation.z=simp.th.Rf;
@@ -26112,8 +26380,8 @@
   function buildSceneRav(){
     mats();
     var t=RAV_SETS[rav.set], g=ravGeom, grp=new THREE.Group();
-    var zF=30, zR=-30, plateZ=68;
-    var ring=ringMesh(t.Zr,R_RING,g.m,58);
+    var W=g.faceW, zF=W/2+2, zR=-(W/2+2), plateZ=zF+W/2+14;
+    var ring=ringMesh(t.Zr,R_RING,g.m,W,g.rimPx);
     ring.position.z=zF;
     grp.add(ring);
     var pinRL=Math.max(9,Math.min(15,g.Rpl*.24));
@@ -26124,33 +26392,33 @@
     grp.add(carrier);
     /* 긴 피니언은 앞면·뒷면을 모두 관통하고, 짧은 피니언은 뒷면에만 있다 */
     var longs=g.phi0.map(function(phi){
-      var p=planetMesh(t.Zpl,g.Rpl,g.m,112,MAT.planet,pinRL);
+      var p=planetMesh(t.Zpl,g.Rpl,g.m,W+2*zF-4,MAT.planet,pinRL);
       p.position.set(g.RcL*Math.cos(phi),g.RcL*Math.sin(phi),0);
       carrier.add(p);
       return p;
     });
     var shorts=shortPhi.map(function(phi){
-      var p=planetMesh(t.Zps,g.Rps,g.m,52,MAT.planet2,pinRS);
+      var p=planetMesh(t.Zps,g.Rps,g.m,W,MAT.planet2,pinRS);
       p.position.set(g.RcS*Math.cos(phi),g.RcS*Math.sin(phi),zR);
       carrier.add(p);
       return p;
     });
-    var small=sunMesh(t.Zs,g.Rs,g.m,56,MAT.sun);
+    var small=sunMesh(t.Zs,g.Rs,g.m,W,MAT.sun);
     small.position.z=zF;
-    small.add(shaftMesh(boreOf(g.Rs)-.8,150,10));
+    small.add(shaftMesh(boreOf(g.Rs)-.8,2*plateZ+16,8));
     grp.add(small);
-    var large=sunMesh(t.Zl,g.Rl,g.m,56,MAT.sun2);
+    var large=sunMesh(t.Zl,g.Rl,g.m,W,MAT.sun2);
     large.position.z=zR;
-    var tube=cylZ(30,92,MAT.steel,40);
-    tube.position.z=-34;
+    var tube=cylZ(30,plateZ+24,MAT.steel,40);
+    tube.position.z=-(plateZ/2+6);
     large.add(tube);
-    var tubeKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,28,0,-66);
+    var tubeKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,28,0,-(plateZ+2));
     large.add(tubeKey);
     grp.add(large);
-    var outer=R_RING+g.m+24;
-    return {group:grp,radius:Math.hypot(outer+56,110),
-      anchors:{ring:[0,outer+38,zF],carrier:[-g.RcL*1.04,-g.RcL*.4,84],
-               large:[0,-g.Rl*.86,64],small:[0,-g.Rs*.55,84],center:[0,0,110]},
+    var outer=R_RING+g.m+g.rimPx;
+    return {group:grp,radius:Math.hypot(outer+56,plateZ+42),
+      anchors:{ring:[0,outer+38,zF],carrier:[-g.RcL*1.04,-g.RcL*.4,plateZ+16],
+               large:[0,-g.Rl*.86,zF+34],small:[0,-g.Rs*.55,plateZ+16],center:[0,0,plateZ+42]},
       sync:function(){
         small.rotation.z=rav.th.s;
         large.rotation.z=rav.th.l;
@@ -26164,35 +26432,41 @@
   function buildSceneLep(){
     mats();
     var t=LEP_SETS[lep.set], g=lepGeom, grp=new THREE.Group();
-    var m=496/t.Zring;
-    var Rs1=m*t.Zs1/2, Rr1=m*t.Zr1/2, Rp1=m*g.Zp1/2, Rc1=Rs1+Rp1;
-    var Rs=m*t.Zsmall/2, Rl=m*t.Zlarge/2, Rpl=m*t.Zlong/2, Rps=m*t.Zshort/2;
-    var RcL=Rl+Rpl, RcS=Rs+Rps;
+    /* V2.9: 2D 실제 제원 비율을 3D 무대 크기로만 다시 축소 */
+    var k=(496/Math.max(animD(ANIM_EDU,t.Zring),
+                        animD(ANIM_EDU,t.Zr1)))/g.scale;
+    var m=g.m*k, W=g.faceW*k, rimPx=g.rimPx*k;
+    var Rs1=g.Rs1*k, Rr1=g.Rr1*k, Rp1=g.Rp1*k, Rc1=g.Rc1*k;
+    var Rs=g.Rs*k, Rl=g.Rl*k, Rpl=g.Rpl*k, Rps=g.Rps*k;
+    var RcL=g.RcL*k, RcS=g.RcS*k, Rring=g.Rring*k;
+    var rearHalf=W+16, plateFront=W/2+14;
+    var zRear=-(rearHalf+plateFront+16), zFront=rearHalf+16;
     /* 앞 싱글 세트 */
     var front=new THREE.Group();
-    front.position.z=88;
+    front.position.z=zFront;
     grp.add(front);
-    var frontRing=ringMesh(t.Zr1,Rr1,m,54);
+    var frontRing=ringMesh(t.Zr1,Rr1,m,W,rimPx);
     front.add(frontRing);
     var pinR1=Math.max(8,Math.min(14,Rp1*.24));
-    var frontCarrier=carrierGroup(Rc1,g.phi01,38,pinR1,84);
+    var frontCarrier=carrierGroup(Rc1,g.phi01,plateFront,pinR1,
+      plateFront*2+8);
     front.add(frontCarrier);
     var frontPlanets=g.phi01.map(function(phi){
-      var p=planetMesh(g.Zp1,Rp1,m,54,MAT.planet,pinR1);
+      var p=planetMesh(g.Zp1,Rp1,m,W,MAT.planet,pinR1);
       p.position.set(Rc1*Math.cos(phi),Rc1*Math.sin(phi),0);
       frontCarrier.add(p);
       return p;
     });
-    frontCarrier.add(shaftMesh(17,150,-72));
-    var frontSun=sunMesh(t.Zs1,Rs1,m,54,MAT.sun);
-    frontSun.add(shaftMesh(boreOf(Rs1)-.8,120,42));
+    frontCarrier.add(shaftMesh(17,2*(zFront-zRear),-(zFront-zRear)/2-10));
+    var frontSun=sunMesh(t.Zs1,Rs1,m,W,MAT.sun);
+    frontSun.add(shaftMesh(boreOf(Rs1)-.8,W+66,33));
     front.add(frontSun);
     /* 뒤 라비뇨 세트: 큰 선기어·긴 피니언·링기어 앞면, 작은 선기어·짧은 피니언 뒷면 */
     var rear=new THREE.Group();
-    rear.position.z=-48;
+    rear.position.z=zRear;
     grp.add(rear);
-    var zF=25, zR=-25, plateZ=62;
-    var rearRing=ringMesh(t.Zring,R_RING,m,54);
+    var zF=W/2+2, zR=-(W/2+2), plateZ=zF+W/2+14;
+    var rearRing=ringMesh(t.Zring,Rring,m,W,rimPx);
     rearRing.position.z=zF;
     rear.add(rearRing);
     var pinRL=Math.max(9,Math.min(15,Rpl*.24));
@@ -26202,39 +26476,42 @@
       {Rc:RcS,phi0:shortPhi,pinR:pinRS});
     rear.add(rearCarrier);
     var longs=g.phi0.map(function(phi){
-      var p=planetMesh(t.Zlong,Rpl,m,100,MAT.planet,pinRL);
+      var p=planetMesh(t.Zlong,Rpl,m,W+2*zF-4,MAT.planet,pinRL);
       p.position.set(RcL*Math.cos(phi),RcL*Math.sin(phi),0);
       rearCarrier.add(p);
       return p;
     });
     var shorts=shortPhi.map(function(phi){
-      var p=planetMesh(t.Zshort,Rps,m,52,MAT.planet2,pinRS);
+      var p=planetMesh(t.Zshort,Rps,m,W,MAT.planet2,pinRS);
       p.position.set(RcS*Math.cos(phi),RcS*Math.sin(phi),zR);
       rearCarrier.add(p);
       return p;
     });
-    var large=sunMesh(t.Zlarge,Rl,m,54,MAT.sun2);
+    var large=sunMesh(t.Zlarge,Rl,m,W,MAT.sun2);
     large.position.z=zF;
-    var largeTube=cylZ(32,76,MAT.steel,40);
-    largeTube.position.z=58;
+    var largeTube=cylZ(32,plateZ+14,MAT.steel,40);
+    largeTube.position.z=zF+plateZ/2;
     large.add(largeTube);
-    var largeKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,30,0,84);
+    var largeKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,30,0,plateZ+zF);
     large.add(largeKey);
     rear.add(large);
-    var small=sunMesh(t.Zsmall,Rs,m,54,MAT.sun);
+    var small=sunMesh(t.Zsmall,Rs,m,W,MAT.sun);
     small.position.z=zR;
-    var smallTube=cylZ(24,84,MAT.steel,40);
-    smallTube.position.z=-62;
+    var smallTube=cylZ(24,plateZ+22,MAT.steel,40);
+    smallTube.position.z=-(plateZ/2+8);
     small.add(smallTube);
-    var smallKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,22,0,-88);
+    var smallKey=mesh(new THREE.BoxGeometry(9,11,24),MAT.dark,22,0,-(plateZ+12));
     small.add(smallKey);
     rear.add(small);
-    var outer=R_RING+m+24;
-    var frontOuter=Rr1+m+24;
-    return {group:grp,radius:Math.hypot(outer+56,140),
-      anchors:{frontRing:[0,frontOuter+36,88],frontSun:[165,-30,168],
-               ring:[0,outer+38,-23],carrier:[-RcL*1.18,45,36],
-               large:[-190,-180,20],small:[195,-175,0],center:[0,0,120]},
+    var outer=Rring+m+rimPx;
+    var frontOuter=Rr1+m+rimPx;
+    return {group:grp,radius:Math.hypot(Math.max(outer,frontOuter)+56,
+                                        zFront+plateFront+40),
+      anchors:{frontRing:[0,frontOuter+36,zFront],
+               frontSun:[165,-30,zFront+80],
+               ring:[0,outer+38,zRear+zF],carrier:[-RcL*1.18,45,zRear+84],
+               large:[-190,-180,zRear+68],small:[195,-175,zRear+48],
+               center:[0,0,zFront+plateFront+40]},
       sync:function(){
         frontRing.rotation.z=lep.th.Rf;
         frontSun.rotation.z=0;
@@ -26251,55 +26528,56 @@
 
   function buildSceneCst(){
     mats();
-    /* 두 세트가 한 축을 공유하므로 모듈은 하나로 통일한다(1번 세트 기준).
-       2번 세트 링 반경은 잇수만큼 달라진다. 1번 세트가 앞(z+), 2번 세트가 뒤. */
-    var m=2*C_R/cst.Zr1;
-    var Rs1=m*cst.Zs1/2, Rs2=m*cst.Zs2/2;
-    var Zp1=(cst.Zr1-cst.Zs1)/2, Zp2=(cst.Zr2-cst.Zs2)/2;
-    var Rp1=m*Zp1/2, Rp2=m*Zp2/2, Rc1=Rs1+Rp1, Rc2=Rs2+Rp2;
-    var ringR1=C_R, ringR2=m*cst.Zr2/2;
-    var grp=new THREE.Group(), W=54, z1=45, z2=-45, plateZ=38;
-    function setGroup(Zs,Zr,ringR,Rs,Rp,Rc,phi0,zc,sunMat){
+    /* V2.9: SET별 mn·β·b 실제 비율(공통 scale). 1번 세트가 앞(z+). */
+    var g1=cstGeom.set1,g2=cstGeom.set2;
+    var grp=new THREE.Group();
+    var plate1=g1.faceW/2+14, plate2=g2.faceW/2+14;
+    var gap=plate1+plate2+18, z1=gap/2, z2=-gap/2;
+    function setGroup(Zs,Zr,g,phi0,zc,sunMat,plateZ){
       var holder=new THREE.Group();
       holder.position.z=zc;
       grp.add(holder);
-      var ring=ringMesh(Zr,ringR,m,W);
+      var ring=ringMesh(Zr,g.Rr,g.m,g.faceW,g.rimPx);
       holder.add(ring);
-      var pinR=Math.max(8,Math.min(14,Rp*.24));
-      var carrier=carrierGroup(Rc,phi0,plateZ,pinR,plateZ*2+8);
+      var pinR=Math.max(8,Math.min(14,g.Rp*.24));
+      var carrier=carrierGroup(g.Rc,phi0,plateZ,pinR,plateZ*2+8);
       holder.add(carrier);
       var Zp=(Zr-Zs)/2;
       var planets=phi0.map(function(phi){
-        var p=planetMesh(Zp,Rp,m,W,MAT.planet,pinR);
-        p.position.set(Rc*Math.cos(phi),Rc*Math.sin(phi),0);
+        var p=planetMesh(Zp,g.Rp,g.m,g.faceW,MAT.planet,pinR);
+        p.position.set(g.Rc*Math.cos(phi),g.Rc*Math.sin(phi),0);
         carrier.add(p);
         return p;
       });
-      var sun=sunMesh(Zs,Rs,m,W,sunMat);
+      var sun=sunMesh(Zs,g.Rs,g.m,g.faceW,sunMat);
       holder.add(sun);
       return {ring:ring,carrier:carrier,planets:planets,sun:sun,phi0:phi0,Zp:Zp};
     }
-    var set1=setGroup(cst.Zs1,cst.Zr1,ringR1,Rs1,Rp1,Rc1,cstGeom.set1.phi0,z1,MAT.sun);
-    var set2=setGroup(cst.Zs2,cst.Zr2,ringR2,Rs2,Rp2,Rc2,cstGeom.set2.phi0,z2,MAT.sun2);
-    set1.sun.add(shaftMesh(boreOf(Rs1)-.8,120,42));
-    set2.sun.add(shaftMesh(boreOf(Rs2)-.8,120,-42));
+    var set1=setGroup(cst.Zs1,cst.Zr1,g1,g1.phi0,z1,MAT.sun,plate1);
+    var set2=setGroup(cst.Zs2,cst.Zr2,g2,g2.phi0,z2,MAT.sun2,plate2);
+    set1.sun.add(shaftMesh(boreOf(g1.Rs)-.8,g1.faceW+66,33));
+    set2.sun.add(shaftMesh(boreOf(g2.Rs)-.8,g2.faceW+66,-33));
+    var ringR1=g1.Rr,ringR2=g2.Rr,Rs1=g1.Rs,Rs2=g2.Rs;
     /* 연결 표시: 출력(R2+캐리어1)은 캐리어 색 밴드를 R2 외주에,
        R1=캐리어2 연결은 강철색 밴드를 R1 외주에 두른다. */
-    var outBandR=ringR2+m+24-3;
+    var outBandR=ringR2+g2.m+g2.rimPx-3;
     var outBand=new THREE.Mesh(new THREE.TorusGeometry(outBandR,8,segN(14),segN(96)),MAT.carrier);
     outBand.scale.z=.7;
     set2.ring.add(outBand);
     set2.ring.add(mesh(new THREE.BoxGeometry(16,16,12),MAT.marker,outBandR,0,0));
-    var xBandR=ringR1+m+24-3;
+    var xBandR=ringR1+g1.m+g1.rimPx-3;
     var xBand=new THREE.Mesh(new THREE.TorusGeometry(xBandR,8,segN(14),segN(96)),MAT.steel);
     xBand.scale.z=.7;
     set1.ring.add(xBand);
     set1.ring.add(mesh(new THREE.BoxGeometry(16,16,12),MAT.marker,xBandR,0,0));
-    var outer=Math.max(ringR1,ringR2)+m+24;
-    return {group:grp,radius:Math.hypot(outer+42,110),
-      anchors:{s1:[0,-Rs1*.55,z1+46],x:[0,ringR1+m+24+36,z1],
-               s2:[0,-Rs2*.55,z2-46],out:[-(ringR2+m+24)-26,(ringR2+m+24)*.34,z2],
-               center:[0,0,110]},
+    var outer=Math.max(ringR1+g1.m+g1.rimPx,ringR2+g2.m+g2.rimPx);
+    return {group:grp,radius:Math.hypot(outer+42,z1+plate1+28),
+      anchors:{s1:[0,-Rs1*.55,z1+plate1+10],
+               x:[0,ringR1+g1.m+g1.rimPx+36,z1],
+               s2:[0,-Rs2*.55,z2-plate2-10],
+               out:[-(ringR2+g2.m+g2.rimPx)-26,
+                    (ringR2+g2.m+g2.rimPx)*.34,z2],
+               center:[0,0,z1+plate1+28]},
       sync:function(){
         set1.sun.rotation.z=cst.th.S1;
         set1.ring.rotation.z=cst.th.X;
@@ -26316,99 +26594,104 @@
   function buildSceneA7(){
     mats();
     /* 세 세트를 한 축(Z)에 축방향 배치: FRONT 앞(z+), MID 가운데,
-       REAR 뒤(z-). 모듈은 REAR 링(94T) 기준 하나로 통일한다. */
+       REAR 뒤(z-). V2.9: 세트별 mn·β·b 실제 비율(공통 scale),
+       깊이는 치폭 b. FRONT/REAR 절충 배치는 2D와 같은 중심 반경. */
     var g=a7Geom, grp=new THREE.Group();
-    var m=496/a7.Zr34;
-    function R(Z){ return m*Z/2; }
-    var W=40, zF=118, zM=0, zR=-118;
+    var k=(496/Math.max(g.front.dR,g.mid.dR,g.rear.dR))/g.scale;
+    var mF=g.front.m*k,mM=g.mid.m*k,mR=g.rear.m*k;
+    var W=g.front.faceW*k, rimF=g.front.rimPx*k,
+        rimM=g.mid.rimPx*k, rimR=g.rear.rimPx*k;
+    var plate=W/2+14, rearHalf=W+16;
+    var zM=0, zF=plate+plate+18, zR=-(plate+rearHalf+18);
     /* FRONT 싱글: S1 고정, R1 입력, C1 감속 */
     var front=new THREE.Group(); front.position.z=zF; grp.add(front);
-    var ring1=ringMesh(a7.Zr1,R(a7.Zr1),m,W); front.add(ring1);
-    var RcF=m*(a7.Zs1+a7.Zr1)/4;
-    var pinRF=Math.max(7,Math.min(13,R(a7.Zp1)*.24));
-    var carrier1=carrierGroup(RcF,g.front.phi0,30,pinRF,68);
+    var ring1=ringMesh(a7.Zr1,g.front.Rr*k,mF,W,rimF); front.add(ring1);
+    var RcF=g.front.Rc*k;
+    var pinRF=Math.max(7,Math.min(13,g.front.Rp*k*.24));
+    var carrier1=carrierGroup(RcF,g.front.phi0,plate,pinRF,plate*2+8);
     front.add(carrier1);
     var planetsF=g.front.phi0.map(function(phi){
-      var p=planetMesh(a7.Zp1,R(a7.Zp1),m,W,MAT.planet,pinRF);
+      var p=planetMesh(a7.Zp1,g.front.Rp*k,mF,W,MAT.planet,pinRF);
       p.position.set(RcF*Math.cos(phi),RcF*Math.sin(phi),0);
       carrier1.add(p);
       return p;
     });
-    var sun1=sunMesh(a7.Zs1,R(a7.Zs1),m,W,MAT.sun);
-    sun1.add(shaftMesh(boreOf(R(a7.Zs1))-.8,90,40));
+    var sun1=sunMesh(a7.Zs1,g.front.Rs*k,mF,W,MAT.sun);
+    sun1.add(shaftMesh(boreOf(g.front.Rs*k)-.8,W+50,25));
     front.add(sun1);
-    carrier1.add(shaftMesh(16,120,-58)); /* C1 = S2 연결축 */
+    carrier1.add(shaftMesh(16,zF+plate,-(zF/2))); /* C1 = S2 연결축 */
     /* MID 더블: S2 = C1, C2 = S3 */
     var mid=new THREE.Group(); mid.position.z=zM; grp.add(mid);
-    var ring2=ringMesh(a7.Zr2,R(a7.Zr2),m,W); mid.add(ring2);
-    var RcIn=m*(a7.Zs2+a7.Zin)/2, RcOut=m*(a7.Zr2-a7.Zout)/2;
-    var pinRM=Math.max(7,Math.min(12,R(a7.Zin)*.24));
+    var ring2=ringMesh(a7.Zr2,g.mid.Rr*k,mM,W,rimM); mid.add(ring2);
+    var RcIn=g.mid.RcIn*k, RcOut=g.mid.RcOut*k;
+    var pinRM=Math.max(7,Math.min(12,g.mid.Rin*k*.24));
     var outerPhi=g.mid.phi0.map(function(p){ return p+g.mid.delta; });
-    var carrier2=carrierGroup(RcOut,outerPhi,30,pinRM,68,
+    var carrier2=carrierGroup(RcOut,outerPhi,plate,pinRM,plate*2+8,
       {Rc:RcIn,phi0:g.mid.phi0,pinR:pinRM});
     mid.add(carrier2);
     var inners=g.mid.phi0.map(function(phi){
-      var p=planetMesh(a7.Zin,R(a7.Zin),m,W,MAT.planet,pinRM);
+      var p=planetMesh(a7.Zin,g.mid.Rin*k,mM,W,MAT.planet,pinRM);
       p.position.set(RcIn*Math.cos(phi),RcIn*Math.sin(phi),0);
       carrier2.add(p);
       return p;
     });
     var outers=outerPhi.map(function(phi){
-      var p=planetMesh(a7.Zout,R(a7.Zout),m,W,MAT.planet2,pinRM);
+      var p=planetMesh(a7.Zout,g.mid.Rout*k,mM,W,MAT.planet2,pinRM);
       p.position.set(RcOut*Math.cos(phi),RcOut*Math.sin(phi),0);
       carrier2.add(p);
       return p;
     });
-    var sun2=sunMesh(a7.Zs2,R(a7.Zs2),m,W,MAT.sun2); mid.add(sun2);
-    carrier2.add(shaftMesh(20,120,-58)); /* C2 = S3 연결축 */
+    var sun2=sunMesh(a7.Zs2,g.mid.Rs*k,mM,W,MAT.sun2); mid.add(sun2);
+    carrier2.add(shaftMesh(20,-zR,-zR/2)); /* C2 = S3 연결축 */
     /* REAR 라비뇨: S3·롱·R34 앞면, S4·숏 뒷면, 롱은 두 면 관통 */
     var rear=new THREE.Group(); rear.position.z=zR; grp.add(rear);
-    var zA=24, zB=-24, plateZ=56;
-    var ring34=ringMesh(a7.Zr34,R(a7.Zr34),m,W);
+    var zA=W/2+2, zB=-(W/2+2), plateZ=zA+W/2+14;
+    var ring34=ringMesh(a7.Zr34,g.rear.Rr*k,mR,W,rimR);
     ring34.position.z=zA; rear.add(ring34);
-    var RcLong=m*(a7.Zr34-a7.Zlong)/2, RcShort=m*(a7.Zs4+a7.Zshort)/2;
-    var pinRL=Math.max(8,Math.min(14,R(a7.Zlong)*.24));
-    var pinRS=Math.max(7,Math.min(12,R(a7.Zshort)*.26));
+    var RcLong=g.rear.RcLong*k, RcShort=g.rear.RcShort*k;
+    var pinRL=Math.max(8,Math.min(14,g.rear.Rlong*k*.24));
+    var pinRS=Math.max(7,Math.min(12,g.rear.Rshort*k*.26));
     var shortPhi=g.rear.phi0.map(function(p){ return p+g.rear.delta; });
     var carrier34=carrierGroup(RcLong,g.rear.phi0,plateZ,pinRL,
       plateZ*2+8,{Rc:RcShort,phi0:shortPhi,pinR:pinRS});
     rear.add(carrier34);
     var longs=g.rear.phi0.map(function(phi){
-      var p=planetMesh(a7.Zlong,R(a7.Zlong),m,92,MAT.planet,pinRL);
+      var p=planetMesh(a7.Zlong,g.rear.Rlong*k,mR,W+2*zA-4,MAT.planet,pinRL);
       p.position.set(RcLong*Math.cos(phi),RcLong*Math.sin(phi),0);
       carrier34.add(p);
       return p;
     });
     var shorts=shortPhi.map(function(phi){
-      var p=planetMesh(a7.Zshort,R(a7.Zshort),m,W,MAT.planet2,pinRS);
+      var p=planetMesh(a7.Zshort,g.rear.Rshort*k,mR,W,MAT.planet2,pinRS);
       p.position.set(RcShort*Math.cos(phi),RcShort*Math.sin(phi),zB);
       carrier34.add(p);
       return p;
     });
-    var sun3=sunMesh(a7.Zs3,R(a7.Zs3),m,W,MAT.sun2);
+    var sun3=sunMesh(a7.Zs3,g.rear.Rs3*k,mR,W,MAT.sun2);
     sun3.position.z=zA; rear.add(sun3);
-    var sun4=sunMesh(a7.Zs4,R(a7.Zs4),m,W,MAT.sun);
+    var sun4=sunMesh(a7.Zs4,g.rear.Rs4*k,mR,W,MAT.sun);
     sun4.position.z=zB;
-    var s4Tube=cylZ(12,260,MAT.steel,32);
-    s4Tube.position.z=110; /* UD/C로 C1까지 이어지는 동축 튜브 */
+    var s4Len=zF-zR+40;
+    var s4Tube=cylZ(12,s4Len,MAT.steel,32);
+    s4Tube.position.z=s4Len/2-10; /* UD/C로 C1까지 이어지는 동축 튜브 */
     sun4.add(s4Tube);
-    var s4Key=mesh(new THREE.BoxGeometry(8,10,22),MAT.dark,10,0,226);
+    var s4Key=mesh(new THREE.BoxGeometry(8,10,22),MAT.dark,10,0,s4Len-24);
     sun4.add(s4Key);
     rear.add(sun4);
     /* 출력 표시: R34 외주 캐리어 색 밴드 */
-    var outBandR=R(a7.Zr34)+m+24-3;
+    var outBandR=g.rear.Rr*k+mR+rimR-3;
     var outBand=new THREE.Mesh(
       new THREE.TorusGeometry(outBandR,8,segN(14),segN(96)),MAT.carrier);
     outBand.scale.z=.7;
     ring34.add(outBand);
     ring34.add(mesh(new THREE.BoxGeometry(16,16,12),MAT.marker,outBandR,0,0));
-    var outer=R(a7.Zr34)+m+24;
-    return {group:grp,radius:Math.hypot(outer+56,190),
-      anchors:{input:[0,R(a7.Zr1)+m+62,zF],
-               fixed:[0,-R(a7.Zs1)*.55,zF+52],
-               els:[R(a7.Zr2)+m+58,-46,zM],
+    var outer=g.rear.Rr*k+mR+rimR;
+    return {group:grp,radius:Math.hypot(outer+56,zF+plate+46),
+      anchors:{input:[0,g.front.Rr*k+mF+rimF+38,zF],
+               fixed:[0,-g.front.Rs*k*.55,zF+plate+18],
+               els:[g.mid.Rr*k+mM+rimM+34,-46,zM],
                out:[-(outer+30),outer*.34,zR+zA],
-               center:[0,0,196]},
+               center:[0,0,zF+plate+52]},
       sync:function(){
         var th=a7.th;
         sun1.rotation.z=0;
