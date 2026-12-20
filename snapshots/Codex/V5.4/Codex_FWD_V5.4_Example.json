@@ -1,0 +1,1520 @@
+{
+  "kind": "Codex-FWD",
+  "schema": 1,
+  "version": "5.4",
+  "saved": "2026-12-20T12:45:20.429Z",
+  "active": 0,
+  "step": 1,
+  "plans": [
+    {
+      "values": {
+        "max": 19000,
+        "b": 20,
+        "j": 20,
+        "a": 160,
+        "c": -80,
+        "e": 30,
+        "al": 20,
+        "ao": 20,
+        "E": 210,
+        "pkP": 60,
+        "pkM": 150,
+        "pkT": 175,
+        "pkO": 75,
+        "pkD": 180,
+        "zP": 0,
+        "zM": 0,
+        "zT": 0,
+        "zO": 38,
+        "zD": 38,
+        "fwP": 24,
+        "fwM": 30,
+        "fwT": 30,
+        "fwO": 34,
+        "fwD": 34,
+        "zGap": 3,
+        "zMax": 80,
+        "Alo": 79,
+        "Ahi": 86,
+        "Blo": 131,
+        "Bhi": 138,
+        "Clo": 98,
+        "Chi": 106,
+        "bore": 355,
+        "cl": 5,
+        "minAxis": 65,
+        "v": 180,
+        "r": 325,
+        "g": 10.8,
+        "h": 3.6,
+        "w": 410,
+        "y": 540,
+        "P": 24,
+        "M": 72,
+        "T": 86,
+        "O": 24,
+        "D": 72,
+        "m": 1.6,
+        "u": 2,
+        "n": 19000,
+        "di": 30,
+        "do": 55,
+        "tp": 60,
+        "tm": 200,
+        "L": 120,
+        "x": 75,
+        "d": 42,
+        "ka": 150,
+        "kb": 150,
+        "bp": 22,
+        "bt": 28,
+        "bo": 32
+      },
+      "sources": {},
+      "status": {
+        "max": 4,
+        "b": 4,
+        "j": 4,
+        "a": 4,
+        "c": 4,
+        "e": 4,
+        "al": 4,
+        "ao": 4,
+        "E": 4,
+        "pkP": 4,
+        "pkM": 4,
+        "pkT": 4,
+        "pkO": 4,
+        "pkD": 4,
+        "zP": 4,
+        "zM": 4,
+        "zT": 4,
+        "zO": 4,
+        "zD": 4,
+        "fwP": 4,
+        "fwM": 4,
+        "fwT": 4,
+        "fwO": 4,
+        "fwD": 4,
+        "zGap": 4,
+        "zMax": 4,
+        "Alo": 4,
+        "Ahi": 4,
+        "Blo": 4,
+        "Bhi": 4,
+        "Clo": 4,
+        "Chi": 4,
+        "bore": 4,
+        "cl": 4,
+        "minAxis": 4,
+        "v": 4,
+        "r": 4,
+        "g": 4,
+        "h": 4,
+        "w": 4,
+        "y": 4,
+        "P": 4,
+        "M": 4,
+        "T": 4,
+        "O": 4,
+        "D": 4,
+        "m": 4,
+        "u": 4,
+        "n": 4,
+        "di": 4,
+        "do": 4,
+        "tp": 4,
+        "tm": 4,
+        "L": 4,
+        "x": 4,
+        "d": 4,
+        "ka": 4,
+        "kb": 4,
+        "bp": 4,
+        "bt": 4,
+        "bo": 4
+      },
+      "note": ""
+    },
+    {
+      "values": {
+        "max": 19000,
+        "b": 20,
+        "j": 20,
+        "a": 90,
+        "c": -90,
+        "e": -90,
+        "al": 20,
+        "ao": 20,
+        "E": 210
+      },
+      "sources": {},
+      "status": {
+        "max": 1,
+        "b": 1,
+        "j": 1,
+        "a": 1,
+        "c": 1,
+        "e": 1,
+        "al": 1,
+        "ao": 1,
+        "E": 1
+      },
+      "note": ""
+    },
+    {
+      "values": {
+        "max": 19000,
+        "b": 20,
+        "j": 20,
+        "a": 90,
+        "c": -90,
+        "e": -90,
+        "al": 20,
+        "ao": 20,
+        "E": 210
+      },
+      "sources": {},
+      "status": {
+        "max": 1,
+        "b": 1,
+        "j": 1,
+        "a": 1,
+        "c": 1,
+        "e": 1,
+        "al": 1,
+        "ao": 1,
+        "E": 1
+      },
+      "note": ""
+    }
+  ],
+  "results": [
+    {
+      "status": "PENDING",
+      "reasonCodes": [
+        "DIMENSION_UNKNOWN",
+        "LIMIT_UNCONFIRMED",
+        "AXIAL_GAP_UNKNOWN"
+      ],
+      "confirmedViolations": [],
+      "limits": {
+        "lim": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "max": {
+          "value": 19000,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "bore": {
+          "value": 355,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "cl": {
+          "value": 5,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "zMax": {
+          "value": 80,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "zGap": {
+          "value": 3,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "zStart": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "w": {
+          "value": 410,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "y": {
+          "value": 540,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "minAxis": {
+          "value": 65,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "bp": {
+          "value": 22,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "bt": {
+          "value": 28,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "bo": {
+          "value": 32,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Alo": {
+          "value": 79,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Ahi": {
+          "value": 86,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Blo": {
+          "value": 131,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Bhi": {
+          "value": 138,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Clo": {
+          "value": 98,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "Chi": {
+          "value": 106,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "pkP": {
+          "value": 60,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "pkM": {
+          "value": 150,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "pkT": {
+          "value": 175,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "pkO": {
+          "value": 75,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        },
+        "pkD": {
+          "value": 180,
+          "limitStatus": "example",
+          "source": "내장 예시"
+        }
+      },
+      "outputs": {
+        "center": [
+          37.572225431087205,
+          -48.74274981600419
+        ],
+        "outer": 159.7392602443004,
+        "wall": 17.760739755699603,
+        "walls": [
+          17.76073975577222,
+          53.060466455081624,
+          17.760739755772192,
+          65.03590396269306,
+          17.760739755699603
+        ],
+        "critical": 4,
+        "reserve": 12.760739755699603,
+        "required": 329.4785204886008,
+        "axial": {
+          "fail": [],
+          "pockets": [
+            {
+              "d": 60,
+              "gap": 7.967786768462485,
+              "extra": 2.967786768462485
+            },
+            {
+              "d": 150,
+              "gap": 12.103360305387461,
+              "extra": 7.103360305387461
+            },
+            {
+              "d": 175,
+              "gap": 12.684569253657259,
+              "extra": 7.6845692536572585
+            },
+            {
+              "d": 75,
+              "gap": 9.95973346057811,
+              "extra": 4.959733460578111
+            },
+            {
+              "d": 180,
+              "gap": 11.379200381734336,
+              "extra": 6.379200381734336
+            }
+          ],
+          "spans": [
+            [
+              -12,
+              12
+            ],
+            [
+              -15,
+              15
+            ],
+            [
+              -15,
+              15
+            ],
+            [
+              21,
+              55
+            ],
+            [
+              21,
+              55
+            ]
+          ],
+          "contact": [
+            {
+              "pair": "PM",
+              "overlap": 24,
+              "target": 22
+            },
+            {
+              "pair": "MT",
+              "overlap": 30,
+              "target": 28
+            },
+            {
+              "pair": "OD",
+              "overlap": 34,
+              "target": 32
+            }
+          ],
+          "clear": [
+            {
+              "pair": "MD",
+              "gap": 6
+            },
+            {
+              "pair": "TO",
+              "gap": 6
+            },
+            {
+              "pair": "TD",
+              "gap": 6
+            }
+          ],
+          "low": -15,
+          "high": 55,
+          "width": 70,
+          "required": 76,
+          "complete": true
+        },
+        "axisCross": false,
+        "axisNear": 138.31257966324998,
+        "wheel": 1469.1225516174954,
+        "ceiling": 12.932889757277982,
+        "gp": 3,
+        "gt": 1.1944444444444444,
+        "go": 3,
+        "G": 10.75,
+        "H": 3.583333333333333,
+        "diam": [
+          40.86442646307503,
+          122.59327938922507,
+          146.4308614926855,
+          51.08053307884378,
+          153.24159923653133
+        ],
+        "A": 81.72885292615005,
+        "B": 134.51207044095528,
+        "C": 102.16106615768756,
+        "xy": [
+          [
+            -76.8,
+            27.952913991644355
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            23.357775906277663,
+            -132.46852984397702
+          ],
+          [
+            23.357775906277663,
+            -132.46852984397702
+          ],
+          [
+            111.83185447653779,
+            -81.38799676513325
+          ]
+        ],
+        "R": [
+          22.032213231537515,
+          62.89663969461254,
+          74.81543074634274,
+          27.54026653942189,
+          78.62079961826566
+        ],
+        "left": 98.83221323153751,
+        "top": 62.89663969461254,
+        "width": 289.284867326341,
+        "height": 270.1806002849323,
+        "gap": 92.27300459545123,
+        "rpm": [
+          19000,
+          6333.333333333333,
+          5302.325581395349,
+          5302.325581395349,
+          1767.4418604651162
+        ],
+        "speed": [
+          40.65347095702633,
+          40.65347095702633,
+          40.65347095702633,
+          14.181443357102209,
+          14.181443357102205
+        ],
+        "need": 15793.067429888077,
+        "ndm": 807500,
+        "Fp": 2936.5394399559636,
+        "Ft": 6199.361039907035,
+        "Fo": 17771.5016477335,
+        "U": [
+          64.45730775749655,
+          -3148.460541404665,
+          -1068.8129478927146
+        ],
+        "V": [
+          -6522.141520753281,
+          1288.205260654627,
+          2256.382889995731
+        ],
+        "F": [
+          -6457.684212995784,
+          -1860.255280750038,
+          1187.5699421030165
+        ],
+        "Fr": 6720.2853439666815,
+        "ra": 2520.1070039875053,
+        "rb": 4200.178339979176,
+        "flex": 6.628975473267063,
+        "support": 23.80101059321533,
+        "slip": [
+          [
+            10.89494818998578,
+            1.5618692160348406,
+            -3.272950619181038
+          ],
+          [
+            5.059505861837843,
+            1.6557787850461936,
+            -17.986972695951692
+          ],
+          [
+            3.8005633220880766,
+            1.5618692160348437,
+            -4.091188273976277
+          ]
+        ]
+      },
+      "warnings": []
+    },
+    {
+      "status": "PENDING",
+      "reasonCodes": [
+        "DIMENSION_UNKNOWN",
+        "AXIAL_GAP_UNKNOWN",
+        "LIMIT_UNCONFIRMED"
+      ],
+      "confirmedViolations": [],
+      "limits": {
+        "lim": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "max": {
+          "value": 19000,
+          "limitStatus": "assumed",
+          "source": "사용자 입력 · 출처 미기재"
+        },
+        "bore": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "cl": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zMax": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zGap": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zStart": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "w": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "y": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "minAxis": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bp": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bt": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Alo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Ahi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Blo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Bhi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Clo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Chi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkP": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkM": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkT": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkO": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkD": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        }
+      },
+      "outputs": {
+        "walls": [],
+        "center": [],
+        "axial": {
+          "fail": [],
+          "pockets": [
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            }
+          ],
+          "spans": [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "contact": [
+            {
+              "pair": "PM",
+              "overlap": null
+            },
+            {
+              "pair": "MT",
+              "overlap": null
+            },
+            {
+              "pair": "OD",
+              "overlap": null
+            }
+          ],
+          "clear": [],
+          "low": null,
+          "high": null,
+          "width": null,
+          "required": null,
+          "complete": false
+        },
+        "axisCross": false,
+        "axisNear": null,
+        "wheel": null,
+        "ceiling": null,
+        "gp": null,
+        "gt": null,
+        "go": null,
+        "G": null,
+        "H": null,
+        "diam": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "A": null,
+        "B": null,
+        "C": null,
+        "xy": [
+          [
+            null,
+            null
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "R": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "left": null,
+        "top": null,
+        "width": null,
+        "height": null,
+        "gap": null,
+        "rpm": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "speed": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "need": null,
+        "ndm": null,
+        "Fp": null,
+        "Ft": null,
+        "Fo": null,
+        "U": [
+          null,
+          null,
+          null
+        ],
+        "V": [
+          null,
+          null,
+          null
+        ],
+        "F": [
+          null,
+          null,
+          null
+        ],
+        "Fr": null,
+        "ra": null,
+        "rb": null,
+        "flex": null,
+        "support": null,
+        "slip": [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "warnings": []
+    },
+    {
+      "status": "PENDING",
+      "reasonCodes": [
+        "DIMENSION_UNKNOWN",
+        "AXIAL_GAP_UNKNOWN",
+        "LIMIT_UNCONFIRMED"
+      ],
+      "confirmedViolations": [],
+      "limits": {
+        "lim": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "max": {
+          "value": 19000,
+          "limitStatus": "assumed",
+          "source": "사용자 입력 · 출처 미기재"
+        },
+        "bore": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "cl": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zMax": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zGap": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "zStart": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "w": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "y": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "minAxis": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bp": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bt": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "bo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Alo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Ahi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Blo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Bhi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Clo": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "Chi": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkP": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkM": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkT": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkO": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        },
+        "pkD": {
+          "value": null,
+          "limitStatus": "assumed",
+          "source": "미입력"
+        }
+      },
+      "outputs": {
+        "walls": [],
+        "center": [],
+        "axial": {
+          "fail": [],
+          "pockets": [
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            },
+            {
+              "gap": null,
+              "extra": null
+            }
+          ],
+          "spans": [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "contact": [
+            {
+              "pair": "PM",
+              "overlap": null
+            },
+            {
+              "pair": "MT",
+              "overlap": null
+            },
+            {
+              "pair": "OD",
+              "overlap": null
+            }
+          ],
+          "clear": [],
+          "low": null,
+          "high": null,
+          "width": null,
+          "required": null,
+          "complete": false
+        },
+        "axisCross": false,
+        "axisNear": null,
+        "wheel": null,
+        "ceiling": null,
+        "gp": null,
+        "gt": null,
+        "go": null,
+        "G": null,
+        "H": null,
+        "diam": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "A": null,
+        "B": null,
+        "C": null,
+        "xy": [
+          [
+            null,
+            null
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "R": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "left": null,
+        "top": null,
+        "width": null,
+        "height": null,
+        "gap": null,
+        "rpm": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "speed": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "need": null,
+        "ndm": null,
+        "Fp": null,
+        "Ft": null,
+        "Fo": null,
+        "U": [
+          null,
+          null,
+          null
+        ],
+        "V": [
+          null,
+          null,
+          null
+        ],
+        "F": [
+          null,
+          null,
+          null
+        ],
+        "Fr": null,
+        "ra": null,
+        "rb": null,
+        "flex": null,
+        "support": null,
+        "slip": [
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "warnings": []
+    }
+  ],
+  "search": null,
+  "fields": {
+    "v": [
+      "v",
+      "차량 최고속",
+      "km/h"
+    ],
+    "r": [
+      "r",
+      "타이어 동반경",
+      "mm"
+    ],
+    "max": [
+      "max",
+      "P3 회전수 상한",
+      "rpm"
+    ],
+    "g": [
+      "g",
+      "P3 총감속비 목표",
+      "배"
+    ],
+    "h": [
+      "h",
+      "4속 출력 → 디프 목표",
+      "배"
+    ],
+    "w": [
+      "w",
+      "가용 폭",
+      "mm"
+    ],
+    "y": [
+      "y",
+      "가용 높이",
+      "mm"
+    ],
+    "bore": [
+      "bore",
+      "공통 하우징 내경",
+      "mm"
+    ],
+    "cl": [
+      "cl",
+      "요구 간극 (편측)",
+      "mm"
+    ],
+    "hx": [
+      "hx",
+      "내경 중심 X",
+      "mm"
+    ],
+    "hy": [
+      "hy",
+      "내경 중심 Y",
+      "mm"
+    ],
+    "Alo": [
+      "Alo",
+      "A · P–M 최소",
+      "mm"
+    ],
+    "Ahi": [
+      "Ahi",
+      "A · P–M 최대",
+      "mm"
+    ],
+    "Blo": [
+      "Blo",
+      "B · M–T 최소",
+      "mm"
+    ],
+    "Bhi": [
+      "Bhi",
+      "B · M–T 최대",
+      "mm"
+    ],
+    "Clo": [
+      "Clo",
+      "C · O–D 최소",
+      "mm"
+    ],
+    "Chi": [
+      "Chi",
+      "C · O–D 최대",
+      "mm"
+    ],
+    "P": [
+      "P",
+      "P3 피니언 P",
+      "잇수"
+    ],
+    "M": [
+      "M",
+      "TR 드라이브 M",
+      "잇수"
+    ],
+    "T": [
+      "T",
+      "TR 드리븐 T",
+      "잇수"
+    ],
+    "O": [
+      "O",
+      "아웃풋 O",
+      "잇수"
+    ],
+    "D": [
+      "D",
+      "디프 D",
+      "잇수"
+    ],
+    "m": [
+      "m",
+      "PMT 모듈",
+      "mm"
+    ],
+    "b": [
+      "b",
+      "M 헬릭스각",
+      "°"
+    ],
+    "u": [
+      "u",
+      "OD 모듈",
+      "mm"
+    ],
+    "j": [
+      "j",
+      "O 헬릭스각",
+      "°"
+    ],
+    "a": [
+      "a",
+      "M → P 방향",
+      "°"
+    ],
+    "c": [
+      "c",
+      "M → T 방향",
+      "°"
+    ],
+    "e": [
+      "e",
+      "O → D 방향",
+      "°"
+    ],
+    "minAxis": [
+      "minAxis",
+      "D–M 및 D–P 최소 축거리",
+      "mm"
+    ],
+    "pkP": [
+      "pkP",
+      "P 포켓 내경",
+      "mm"
+    ],
+    "pkM": [
+      "pkM",
+      "M 포켓 내경",
+      "mm"
+    ],
+    "pkT": [
+      "pkT",
+      "T 포켓 내경",
+      "mm"
+    ],
+    "pkO": [
+      "pkO",
+      "O 포켓 내경",
+      "mm"
+    ],
+    "pkD": [
+      "pkD",
+      "D 포켓 내경",
+      "mm"
+    ],
+    "zP": [
+      "zP",
+      "P 중심 Z",
+      "mm"
+    ],
+    "fwP": [
+      "fwP",
+      "P 실제 치폭",
+      "mm"
+    ],
+    "zM": [
+      "zM",
+      "M 중심 Z",
+      "mm"
+    ],
+    "fwM": [
+      "fwM",
+      "M 실제 치폭",
+      "mm"
+    ],
+    "zT": [
+      "zT",
+      "T 중심 Z",
+      "mm"
+    ],
+    "fwT": [
+      "fwT",
+      "T 실제 치폭",
+      "mm"
+    ],
+    "zO": [
+      "zO",
+      "O 중심 Z",
+      "mm"
+    ],
+    "fwO": [
+      "fwO",
+      "O 실제 치폭",
+      "mm"
+    ],
+    "zD": [
+      "zD",
+      "D 중심 Z",
+      "mm"
+    ],
+    "fwD": [
+      "fwD",
+      "D 실제 치폭",
+      "mm"
+    ],
+    "zGap": [
+      "zGap",
+      "최소 축방향 간극 · 편측",
+      "mm"
+    ],
+    "zMax": [
+      "zMax",
+      "하우징 내부 폭",
+      "mm"
+    ],
+    "zStart": [
+      "zStart",
+      "내부 시작 Z · 비우면 자유 이동",
+      "mm"
+    ],
+    "n": [
+      "n",
+      "P3 검토 회전수",
+      "rpm"
+    ],
+    "di": [
+      "di",
+      "P3 베어링 내경",
+      "mm"
+    ],
+    "do": [
+      "do",
+      "베어링 외경",
+      "mm"
+    ],
+    "lim": [
+      "lim",
+      "베어링 허용속도",
+      "rpm"
+    ],
+    "tp": [
+      "tp",
+      "P3 축 토크",
+      "N·m"
+    ],
+    "tm": [
+      "tm",
+      "4속 출력축 토크",
+      "N·m"
+    ],
+    "al": [
+      "al",
+      "PMT 치직각 압력각",
+      "°"
+    ],
+    "ao": [
+      "ao",
+      "OD 치직각 압력각",
+      "°"
+    ],
+    "L": [
+      "L",
+      "M 베어링 간격",
+      "mm"
+    ],
+    "x": [
+      "x",
+      "A 기준 M 작용점",
+      "mm"
+    ],
+    "d": [
+      "d",
+      "M 축 외경",
+      "mm"
+    ],
+    "E": [
+      "E",
+      "탄성계수",
+      "GPa"
+    ],
+    "ka": [
+      "ka",
+      "A 등가 지지강성",
+      "N/μm"
+    ],
+    "kb": [
+      "kb",
+      "B 등가 지지강성",
+      "N/μm"
+    ],
+    "bp": [
+      "bp",
+      "P–M 유효 치폭",
+      "mm"
+    ],
+    "bt": [
+      "bt",
+      "M–T 유효 치폭",
+      "mm"
+    ],
+    "bo": [
+      "bo",
+      "O–D 유효 치폭",
+      "mm"
+    ]
+  },
+  "statusLabels": [
+    "미정",
+    "가정",
+    "목표",
+    "확정",
+    "예시"
+  ],
+  "steps": [
+    "요구조건",
+    "기어 배치",
+    "고속 회전",
+    "이중 맞물림",
+    "지지 강성",
+    "치면 검토",
+    "설계안 비교"
+  ],
+  "flow": "P3 피니언 P → TR 드라이브 M → TR 드리븐 T ∥ 아웃풋 O → 디프 D",
+  "limitations": [
+    "휠 rpm = km/h × 10⁶ ÷ (120πr). 감속비 상한은 P3 허용 rpm ÷ 휠 rpm입니다. 직결·직진이며 슬립 및 과속 여유는 제외합니다.",
+    "PCD = mn·Z/cosβ, 작동거리 근사 = PCD 합/2. 이끝 반경 = PCD/2 + mn. 실제 벽 간극 = 하우징 내경/2 − 중심 편심 − 이끝 반경. 최소 간극에서 요구 간극을 뺀 여유가 0 이상이어야 합니다. 공통 원형 단면에서 자유 중심은 최소 포위원을 사용합니다. P와 T는 같은 평면, O와 D는 다른 평면입니다. 축·모터·리브·치형 간섭 및 공차는 별도 검토하세요. 탐색은 P·O·모듈·M→T 고정, M/T/D ±5(미정 시 거리 범위), 6~1000T. P와 D 배치각은 현재값 기준 30° 간격 12방향입니다. 확정값은 고정합니다. 잇수 조합별 가장 작은 내경을 선택하며 배치만 탐색은 각도별로 표시합니다. 최적해 보증은 없습니다.",
+    "주속 = πdn / 60000, 치합 주파수 = Zn / 60. nDm = n(내경+외경)/2. 허용속도는 실제 윤활·부하·온도 조건의 제조사 값을 사용하세요. 수명, 스키딩, 위험회전수는 미검증입니다.",
+    "M 양의 토크는 반시계 방향. 접선력 P측 = 2000Tp/dP, T측 = −(P측 + 2000Tm/dM). 반경력은 중심 방향, 축력은 −Ft·tanβ. 손실과 관성은 제외합니다. 두 접점이 반대 토크를 전달하면 교번 굽힘을 검토하세요. 같은 치합 주파수의 위상과 전달오차는 별도 검토합니다.",
+    "단일 횡하중·중실 원형 보, I=πd⁴/64. 지지 변위는 A/B 반력÷강성의 선형 보간입니다. 베어링과 케이스의 직렬 등가강성을 사용하세요. 축력 편심 모멘트, 상대축 변형과 실제 치폭 편하중은 제외합니다. FEM·LTCA로 확인하세요.",
+    "정면 접촉 경로에서 최대 이론 미끄럼속도 = 두 각속도 크기 합 × 피치점에서 먼 접촉 끝까지 거리. 이끝 높이 mn 가정. |Ft|/(치폭·mn)은 비교 지표입니다. 윤활유·온도·조도·하중분포가 없으므로 ISO/TS 6336-20/21 스커핑 판정은 보류합니다.",
+    "JSON은 세 설계안과 입력 상태를 저장하고 복원 시 재계산합니다. 핸드오프 HTML에는 실행 코드와 기존 시뮬레이터도 포함됩니다. 저장하지 않고 닫으면 변경사항이 사라집니다."
+  ],
+  "next": "Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증."
+}
