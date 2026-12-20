@@ -1,0 +1,6 @@
+interface:
+  display_name: "기어·유성기어·변속기 설계 검토"
+  short_description: "기어비, 조립성, 동력 흐름, 스러스트와 P2/P3 설계 검산"
+  default_prompt: "$gear-transmission-review 자료의 확정값과 미정값을 구분하고 설계식과 계산 결과를 독립적으로 검증해 주세요."
+policy:
+  allow_implicit_invocation: true
