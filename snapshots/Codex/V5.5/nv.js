@@ -1,0 +1,238 @@
+// Codex V5.5 | all speeds normalized to transmission input unless explicitly stated.
+(()=>{
+'use strict';
+const root=document.getElementById('nvLab'), pi=Math.PI, abs=Math.abs, finite=Number.isFinite;
+const fmt=(x,n=3)=>finite(x)?(abs(x)<.5*10**-n?0:x).toFixed(n):'—';
+const seq=n=>Array.from({length:n},(_,i)=>i), gcd=(a,b)=>b?gcd(b,a%b):a;
+const names=['A7TR1H · 7속','전륜 · 4속','독립 · 싱글','독립 · 더블'];
+const tabs=['운동학','조립·헌팅','위상·분담','사이드밴드','스펙트럼','Campbell','RPM 비교','설계 비교'];
+const ref=[21.477,12.572,0,-12.879,18.939,50,72.001];
+const mid=[36.082,21.121,0,-21.636,0,21.121,36.082];
+const state={mode:0,tab:0,d:0,torque:100,rpm:1000,max:6000,fn:0,band:20,q:0,target:1,tol:.1,r2:1498,r3:3000,output:0,
+ single:[28,33,95,3],double:[29,23,25,89,3],edits:{}};
+const defaults=JSON.stringify(state),base={}, colors=['#087d79','#bc6220','#675bc7','#16689d','#a63c68','#598227'];
+const cleanList=v=>Array.isArray(v)&&v.length<=16&&v.every(x=>finite(x)&&abs(x)<1e6);
+try{
+ const v=JSON.parse(document.getElementById('handoff-data').textContent).nvh;
+ if(v){
+ for(const k in state)if(typeof state[k]==='number'&&finite(v[k])&&v[k]>=0&&v[k]<=1e6)state[k]=v[k];
+ for(const k of ['single','double'])if(cleanList(v[k])&&v[k].length===state[k].length)state[k]=v[k];
+ for(const [k,p] of Object.entries(v.edits||{}))if(/^\d+-\d+-\d+$/.test(k)&&cleanList(p.a)&&cleanList(p.w))state.edits[k]=p;
+ }
+}catch{}
+if(!state.max)state.max=6000;
+if(!names[state.mode])state.mode=0;if(!tabs[state.tab])state.tab=0;
+const s=state;
+function set(name,z,p,r,n,u,c,v,extra={}){
+ const m=(u-c)*z;
+ return {name,z,p,r,n,u,c,v,m:abs(m)<1e-9?0:m,...extra};
+}
+function model(src){
+ const {a,c,counts:h,fwd}=src;
+ if(s.mode===0)return src.seven.map(({sol:{w,ratio}})=>({ratio,sets:[
+ set('FRONT',a.Zs1,[a.Zp1],a.Zr1,h.a7F,w.S1,w.C1,w.R1),
+ set('MID',a.Zs2,[a.Zin,a.Zout],a.Zr2,h.a7M,w.S2,w.C2,w.R2),
+ set('REAR',a.Zs4,[a.Zshort,a.Zlong],a.Zr34,h.a7R,w.S4,w.C34,w.R34,{large:a.Zs3,ls:w.S3})
+ ]}));
+ if(s.mode===1){
+ const v=fwd.plans[fwd.active].values;
+ return src.four.map(({ratio,w,Zp1,Zp2})=>{
+ const sets=[set('SET 1',c.Zs1,[Zp1],c.Zr1,h.cst1,w.S1,w.O,w.X,{geo:src.geom[0]}),
+ set('SET 2',c.Zs2,[Zp2],c.Zr2,h.cst2,w.S2,w.X,w.O,{geo:src.geom[1]})];
+ // The AT output drives M. T and O are one shaft. P is backdriven at -M/P.
+ const {P,M,T,O,D}=v, ext=(name,z,r,u)=>sets.push({ext:true,name,z,r,u,v:-u*z/r,m:u*z,c:0});
+ if(P&&M)ext('P–M',P,M,-w.O*M/P);
+ if(M&&T)ext('M–T',M,T,w.O);
+ if(M&&T&&O&&D)ext('O–D',O,D,-w.O*M/T);
+ return {ratio,sets};
+ });
+ }
+ const arr=s.mode===2?s.single:s.double,[z,...p]=arr,n=p.pop(),r=p.pop();
+ if(!arr.every(x=>Number.isInteger(x)&&x>0&&x<=500)||n>12||r<=z||r<=p.at(-1))return [];
+ const ratio=1+(p.length===1?1:-1)*r/z;
+ return [{ratio,sets:[set(p.length===1?'싱글':'더블',z,p,r,n,1,1/ratio,0)]}];
+}
+function positions(g,i){
+ const key=[s.mode,i,g.n].join('-'),p=s.edits[key]||{a:seq(g.n).map(j=>360*j/g.n),w:seq(g.n).map(()=>1)};
+ const sum=p.w.reduce((a,b)=>a+b,0),K=g.r+(g.p.length===1?g.z:-g.z);
+ const ok=p.a.length===g.n&&p.w.length===g.n&&p.a.every(x=>x>=0&&x<360)&&new Set(p.a).size===g.n&&p.w.every(x=>x>=0)&&sum>0;
+ const fits=k=>p.a.every(x=>abs(k*(x-p.a[0])/360-Math.round(k*(x-p.a[0])/360))<1e-6);
+ const fit=ok&&fits(K)&&(!g.large||fits(g.large+g.r));
+ function H(z,k){
+ if(!fit)return NaN;
+ const arg=p.a.map(x=>x*pi/180*z*k);
+ return Math.hypot(...[Math.cos,Math.sin].map(f=>arg.reduce((t,x,j)=>t+f(x)*p.w[j],0)))/sum;
+ }
+ return {...p,key,sum,ok,fit,H,K};
+}
+function sources(g){
+ if(g.ext)return [[g.name[0],g.u],[g.name.at(-1),g.v]];
+ return [['선',g.u-g.c],...g.p.map((p,i)=>[g.large?['숏','롱'][i]:g.p.length>1?['IP','OP'][i]:'피니언',(i?1:-1)*g.m/p]),['링',g.v-g.c],...(g.large?[['싱글선',g.ls-g.c]]:[])];
+}
+const tb=(h,rows)=>'<div class="nvScroll"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const button=(key,v,t,on=false)=>'<button type="button" data-key="'+key+'" data-v="'+v+'" aria-pressed="'+on+'">'+t+'</button>';
+const input=(key,title,v=s[key])=>'<label>'+title+'<input type="number" step="any" data-in="'+key+'" value="'+(v??'')+'"></label>';
+const bar=x=>'<div class="nvBar">'+x+'</div>',note=x=>'<p>'+x+'</p>';
+const card=(t,x)=>'<section><h3>'+t+'</h3>'+x+'</section>';
+const dot=(g,i)=>'<i style="background:'+colors[i]+'"></i>'+g.name;
+const title=['Zs','Zp','Zr','N'], double=['Zs','IP','OP','Zr','N'];
+let src,all,row,pg,frequency,ratio,choice,output,scope;
+function specs(){
+ if(s.mode<2)return '';
+ const k=s.mode===2?'single':'double';
+ return bar(s[k].map((v,i)=>input('z'+i,(s.mode===2?title:double)[i],v)).join('')+'선 입력 · 링 고정 · 캐리어 출력');
+}
+function geometry(){
+ return card('조립 위상과 치수',tb(['세트','선 / 피니언 / 링','N','조건 계수 ÷ N','배치 위상','중심거리 검토','인접 간극'],pg.map((g,i)=>{
+ const {K,fit}=positions(g,i),gap=g.geo?.clrMm;
+ return [dot(g,i),teeth(g),g.n,fmt(K/g.n)+(g.large?' · '+fmt((g.large+g.r)/g.n):''),fit?'성립':'<b>재검토</b>',g.p.length===1?'ΔZ = '+(g.r-g.z-2*g.p[0]):'복합 · 별도 검토',finite(gap)?fmt(gap)+' mm':'미평가'];
+ }))+note('싱글 ΔZ = Zr − Zs − 2Zp. 0이 아니면 전위와 작동 중심거리를 확인하십시오. 배치 위상은 위상·분담 시트의 상대각 기준입니다. 4속 간극은 메인 설계 배치 기준이며 사용자 지정 각도에는 적용되지 않습니다.'))+
+ card('치쌍 반복 주기',tb(['세트','맞물림 잇수','최대공약수','반복 치합 수','헌팅'],row.sets.flatMap((g,i)=>{
+ const z=[g.z,...(g.p||[]),g.r],pairs=z.slice(1).map((x,j)=>[z[j],x]);
+ if(g.large)pairs.push([g.large,g.p[1]]);
+ return pairs.map(([a,b])=>{const d=gcd(a,b);return [dot(g,i),a+' × '+b,d,a*b/d,d===1?'전 치 조합':'부분 반복']});
+ })));
+}
+function teeth(g){return [g.large?g.large+'·'+g.z:g.z,...(g.p||[]),g.r].join(' / ')}
+function kine(){
+ const check=s.mode===0&&pg.map(teeth).join('|')==='50 / 17 / 82|34 / 18 / 19 / 82|50·34 / 22 / 23 / 94';
+ return card('전 단수 비교 · 입력축 기준 부호 오더',tb(['단','기어비',...row.sets.map(dot),...(check?['사진 대조¹']:[])],all.map((a,j)=>[button('d',j,'D'+(j+1),s.d===j),fmt(a.ratio),...a.sets.map(g=>fmt(g.m)),...(check?[a.sets.every((g,i)=>abs(g.m-[-31.061,mid[j],ref[j]][i])<=.00051)?'일치':'확인']:[])]))+
+ note('부호는 선기어의 캐리어 상대속도 기준이며 REAR는 더블선 기준입니다. 외접은 앞 기어 기준입니다. GMF는 절댓값입니다.'+(check?' ¹ 사진의 FRONT·MID·REAR 3자리 값과 대조합니다.':'')))+
+ card('이상 전달 토크 · 단일 입력',bar(input('torque','입력 N·m')+'　출력 '+fmt(s.torque*ratio,2)+' N·m')+note('출력축에 전달하는 부호 토크입니다. 정상상태·무손실로 가정하며 4속은 P3 토크와 종감속을 제외한 변속기 출력입니다.'))+
+ card('D'+(s.d+1)+'　치합 주파수',tb(['세트','잇수','GMF · Hz','입력 차수','출력 차수','캐리어 rpm','통과 Hz¹'],row.sets.map((g,i)=>[dot(g,i),teeth(g),fmt(abs(g.m)*frequency),fmt(abs(g.m)),fmt(abs(g.m*ratio)),g.ext?'—':fmt(g.c*s.rpm),g.ext?'—':fmt(abs(g.c)*frequency*g.n)]))+note('¹ 고정 센서에서의 평균 통과율율 N × |캐리어 Hz|. 0 Hz는 상대 회전이 없는 상태입니다. 하중 전달 여부는 별도로 확인하십시오.'))+
+ card('요소별 회전속도',tb(['세트','요소','절대 rpm','캐리어 상대 rpm','절대 Hz'],row.sets.flatMap((g,i)=>sources(g).map(([k,u])=>[dot(g,i),k,fmt((u+g.c)*s.rpm),g.ext?'—':fmt(u*s.rpm),fmt(abs(u+g.c)*frequency)]))));
+}
+function picker(){
+ return bar(pg.map((g,i)=>button('q',i,g.name,i===s.q)).join(''));
+}
+function phase(){
+ const g=choice,p=positions(g,s.q);
+ const circles=p.a.map((a,j)=>{const t=a*pi/180,x=130+84*Math.sin(t),y=130-84*Math.cos(t);return '<circle cx="'+x+'" cy="'+y+'" r="15" fill="#0d857b"/><text x="'+x+'" y="'+(y+5)+'" fill="white">'+(j+1)+'</text>'}).join('');
+ const diagram='<svg viewBox="0 0 260 260" style="width:230px;text-anchor:middle"><circle cx="130" cy="130" r="111" fill="#14304b"/><circle cx="130" cy="130" r="84" stroke="#80a9b9" stroke-dasharray="4 5" fill="none"/>'+circles+'<text x="130" y="136" fill="white">'+g.name+'</text></svg>';
+ return picker()+card('피니언 그룹 배치 · 시계 방향',bar(diagram+'<div>'+p.a.map((v,i)=>bar(input('a'+i,'P'+(i+1)+' 각도 °',v)+input('w'+i,'하중 비중',p.w[i])+(p.ok?fmt(p.w[i]*100/p.sum,1)+'%':''))).join('')+'</div>')+button('reset',0,'등간격 · 균등 분담 복원')+note('NVH 전용 가정입니다. 위치각은 0 이상 360° 미만이며 하중 비중은 합계로 정규화합니다. 메인 설계는 변경하지 않습니다.'))+
+ (!p.fit?note('배치 위상 또는 입력값을 확인하십시오. 위상 합산은 보류합니다.'):card('정규화 위상 합성계수 |H|',tb(['기준','1×','2×','3×','4×','5×'],[g.z,g.r,...(g.large?[g.large]:[])].map(z=>[z+'T',...seq(5).map(k=>fmt(p.H(z,k+1)))]))+note('0은 이상적인 스칼라 상쇄, 1은 동위상 합산입니다. 실제 방사소음은 전달경로와 구조 응답에 따라 달라집니다.')+tb(['그룹','선 1×','링 1×'],p.a.map((x,i)=>['P'+(i+1),fmt(x*g.z%360,2)+'°',fmt(x*g.r%360,2)+'°']))));
+}
+function lines(){
+ const list=[];
+ row.sets.forEach((g,i)=>{
+ const rot=sources(g).map(([k,u])=>[k,u+g.c]);
+ if(!g.ext)rot.push(['캐리어',g.c],['평균 통과율',g.c*g.n]);
+ for(const [k,u] of rot)if(abs(u)>1e-9)list.push([i,k==='평균 통과율'?k:k+' 회전',abs(u)]);
+ if(!g.m)return;
+ for(let h=1;h<=3;h++){
+ const m=h*abs(g.m);
+ list.push([i,h+'× GMF',m]);
+ if(h===1)for(const [t,u] of sources(g)){
+ if(abs(u)<1e-9)continue;
+ for(const j of [-3,-2,-1,1,2,3])list.push([i,t+' '+(j>0?'+':'')+j,abs(m+j*abs(u))]);
+ }
+ }
+ });
+ return list.sort((a,b)=>a[2]-b[2]);
+}
+function axis(){return bar(button('output',0,'입력축 기준',!s.output)+button('output',1,'출력축 기준',!!s.output))}
+function side(){
+ return axis()+card('1× GMF 주변 차수 · '+scope,tb(['세트','변조원','−3','−2','−1','GMF','+1','+2','+3'],row.sets.filter(g=>g.m).flatMap(g=>sources(g).map(([t,u])=>[g.name,t,...seq(7).map(j=>fmt(abs(abs(g.m)+(j-3)*abs(u))*output))])))+note('치합 차수 ± k × 변조 차수의 후보입니다. 유성기어는 캐리어 기준 상대 회전, 외접은 축 회전을 적용합니다. 변조가 없으면 실제 측대역은 나타나지 않을 수 있습니다.'))+
+ card('캐리어 기준 간격 · 입력축 부호 오더',tb(['세트','−2','−1','중심','+1','+2'],pg.filter(g=>g.m).map((g,i)=>[g.name,...seq(5).map(j=>fmt(g.m+(j-2)*g.c))])));
+}
+function graph(xMax,yMax,paths,xlabel,ylabel){
+ const X=x=>70+x*700/xMax,Y=y=>276-y*240/yMax;
+ let svg='<svg viewBox="0 0 800 332" role="img" aria-label="'+xlabel+' / '+ylabel+'"><g fill="#a8c3d9" font-size="13">';
+ for(let i=0;i<=5;i++){
+ const x=X(xMax*i/5),y=Y(yMax*i/5);
+ svg+='<path stroke="#28465d" d="M70 '+y+'H770 M'+x+' 36V276"/><text x="61" y="'+(y+4)+'" text-anchor="end">'+fmt(yMax*i/5,yMax<10?1:0)+'</text><text x="'+x+'" y="298" text-anchor="middle">'+fmt(xMax*i/5,xMax<10?2:1)+'</text>';
+ }
+ return svg+'<text x="16" y="21">'+ylabel+'</text><text x="410" y="322" text-anchor="middle">'+xlabel+'</text></g>'+paths(X,Y)+'</svg>';
+}
+function spectrum(){
+ const ls=lines(),max=Math.max(1,...ls.map(a=>a[2]*output))*1.04;
+ const matches=ls.filter(a=>abs(a[2]*output-s.target)<=s.tol/100*s.target+1e-9);
+ return axis()+card('차수 스펙트럼 · 후보 위치',graph(max,row.sets.length+1,(X,Y)=>ls.map(([i,t,u])=>{
+ const x=X(u*output),y=Y(i+1),gm=t.includes('GMF'),rot=t.includes('회전')||t.includes('통과');
+ return '<path stroke="'+(gm?'#56e2c5':rot?'#9bbcff':'#ffbf70')+'" stroke-width="'+(gm?3:1)+'" d="M'+x+' '+(y+11)+'v-'+(gm?30:15)+'"><title>'+row.sets[i].name+' '+t+' '+fmt(u*output)+'</title></path>';
+ }).join('')+row.sets.map((g,i)=>'<text fill="white" x="5" y="'+(Y(i+1)+4)+'" font-size="12">'+g.name+'</text>').join('')+'<path stroke="#fff" stroke-dasharray="3 4" d="M'+X(Math.min(s.target,max))+' 36V276" opacity="'+(s.target>max?0:1)+'"/>',scope+' 차수','세트')+note('청록은 GMF 1~3배, 파랑은 회전·통과, 주황은 1배의 측대역입니다. 선 높이는 성분 구분용입니다.'))+
+ card('차수 역추적',bar(input('target','검색 차수')+input('tol','오차 ± %'))+(matches.length?tb(['세트','후보','차수','Hz'],matches.map(([i,t,u])=>[row.sets[i].name,t,fmt(u*output),fmt(u*frequency)])):note('범위에 해당하는 성분이 없습니다.')));
+}
+function camp(){
+ const mx=Math.max(1,s.fn+s.band,...row.sets.map(g=>abs(g.m)*s.max/20))*1.05;
+ const hits=[];
+ const plot=graph(s.max,mx,(X,Y)=>{
+ let out='';
+ if(s.fn)out+='<rect x="70" y="'+Y(s.fn+s.band)+'" width="700" height="'+240*Math.min(s.fn+s.band,2*s.band)/mx+'" fill="#ffbc64" opacity=".18"/><path d="M70 '+Y(s.fn)+'H770" stroke="#ffd499"/>';
+ row.sets.forEach((g,i)=>{
+ if(!g.m)return;
+ for(let h=1;h<=3;h++){
+ const k=abs(g.m)*h/60,n=s.fn/k;
+ out+='<path stroke="'+colors[i]+'" stroke-width="3" stroke-dasharray="'+['','9 4','2 4'][h-1]+'" d="M70 276L770 '+Y(k*s.max)+'"/>';
+ if(s.fn&&n<=s.max){hits.push([g.name,h,fmt(n,1),fmt(Math.max(0,(s.fn-s.band)/k),1)+' – '+fmt(Math.min(s.max,(s.fn+s.band)/k),1)]);out+='<circle cx="'+X(n)+'" cy="'+Y(s.fn)+'" r="4" fill="#ffd499"/>'}
+ }
+ });
+ return out;
+ },'입력 rpm','Hz');
+ return card('Campbell · 회전수별 가진 주파수',bar(input('max','최대 입력 rpm')+input('fn','고유 Hz · 0 해제')+input('band','검토폭 ± Hz'))+plot+bar(row.sets.map((g,i)=>'<span>'+dot(g,i)+'</span>').join(''))+note('실선 1×　긴 파선 2×　점선 3× · 단수 고정 기구학 스윕입니다. 축별 허용속도는 별도 검토하십시오.'))+
+ card('고유주파수 교차 후보',!s.fn?note('시험 또는 해석에서 확보한 고유주파수를 입력하십시오.'):hits.length?tb(['세트','배수','입력 rpm','검토 구간 rpm'],hits):note('범위 안에 중심 교차점이 없습니다.'));
+}
+function tracking(){
+ const ns=[s.rpm,s.r2,s.r3];
+ return card('운전점별 치합 주파수 · Hz',bar(input('r2','입력 B rpm')+input('r3','입력 C rpm'))+tb(['세트','배수','입력 차수',...ns.map((n,i)=>'ABC'[i]+' · '+fmt(n,0)+' rpm')],row.sets.flatMap((g,i)=>seq(3).map(j=>[dot(g,i),j+1,fmt(abs(g.m)*(j+1)),...ns.map(n=>fmt(abs(g.m)*(j+1)*n/60))])))+note('동일 단수에서 입력 회전수가 변하면 주파수는 비례해 변하고 차수는 유지됩니다.'))+
+ card('응답 해석 · 미평가',note('조립체의 관성·맞물림 강성·구속조건과 가진력·감쇠가 검증되지 않았습니다. 고유모드와 상대진폭은 표시하지 않습니다.'));
+}
+function snapshot(){
+ return {label:names[s.mode]+(s.mode===1?' · '+plan()+'안':''),rpm:s.rpm,rows:all.map(r=>r.sets.map(g=>({name:g.name,z:teeth(g),m:g.m})))};
+}
+function compare(){
+ const old=base[s.mode],now=snapshot();
+ return card('변경 전후 · '+now.label,bar(button('pin',0,old?'현재안으로 기준 교체':'현재안을 기준으로 고정')+button('csv',0,'전체 단수 CSV'))+note('기준은 이 탭을 열어 둔 동안 모델별로 유지됩니다. 메인에서 제원을 수정한 뒤 NVH 탭으로 돌아오면 결과가 갱신됩니다.')+
+ (!old?'':note(old.label+' · '+old.rpm+' rpm → '+now.label+' · '+now.rpm+' rpm')+tb(['단','세트','기준 잇수','현재 잇수','기준 차수','현재 차수','Δ 절대차수','Δ Hz'],now.rows.flatMap((r,i)=>[...new Set([...r,...old.rows[i]].map(g=>g.name))].map(t=>{
+ const a=old.rows[i].find(g=>g.name===t),b=r.find(g=>g.name===t);
+ return ['D'+(i+1),t,a?.z||'—',b?.z||'—',fmt(a?.m),fmt(b?.m),fmt(abs(b?.m)-abs(a?.m)),fmt((abs(b?.m)*now.rpm-abs(a?.m)*old.rpm)/60)];
+ })))));
+}
+function plan(){return 'ABC'[src.fwd.active]}
+function csv(){
+ const rows=[['model','gear','ratio','input_rpm','mesh','teeth','signed_input_order','output_order_abs','GMF_Hz','2x_Hz','3x_Hz','carrier_rpm','phase_H1','phase_H2','phase_H3','status']];
+ all.forEach((r,j)=>r.sets.forEach((g,i)=>{
+ const hz=abs(g.m)*frequency;
+ rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
+ }));
+ const a=document.createElement('a');a.download='Codex_NVH_V5.5.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function draw(){
+ src=window.nvSource();all=model(src);
+ if(!all[s.d])s.d=0;
+ row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
+ pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
+ const v=src.fwd.plans[src.fwd.active].values;
+ const header='<div class="nvHead"><small>CODEX　 /　 NVH　 V5.5</small><h2>유성기어 가진 분석</h2>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ let html=header+specs();
+ if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');return}
+ const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
+ html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
+ if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　P3 '+fmt(p3*s.rpm,1)+' rpm'+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+['P–M','M–T','O–D'].filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
+ html+='<div class="nvStats">'+[['출력 rpm',fmt(s.rpm/ratio,1)],...pg.map(g=>[g.name+' · Hz',fmt(abs(g.m)*frequency,2)])].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')+'</div>';
+ html+='<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>';
+ root.innerHTML=html+[kine,geometry,phase,side,spectrum,camp,tracking,compare][s.tab]()+note('이론 계산 · 출력축은 변속기 출력 기준입니다. CSV에는 현 모델의 전 단수 계산값을 저장합니다.');
+}
+root.addEventListener('click',e=>{
+ const {key,v}=e.target.dataset;if(!key)return;
+ if(key==='csv')return csv();
+ if(key==='pin')base[s.mode]=snapshot();
+ else if(key==='reset')delete s.edits[positions(choice,s.q).key];
+ else if(key==='p3'){const g=row.sets.find(g=>g.name==='P–M');s.rpm=src.fwd.plans[src.fwd.active].values.n/abs(g.u)}
+ else if(['d','mode','q','tab','output'].includes(key)){s[key]=+v;if(key==='mode')s.d=s.q=0}
+ draw();
+});
+root.addEventListener('change',e=>{
+ const k=e.target.dataset.in,x=e.target.valueAsNumber;if(!k)return;
+ if(!finite(x)||x<0||x>1e6||(k==='max'&&x===0)){draw();root.insertAdjacentHTML('afterbegin','<p role="alert">입력 범위를 확인하십시오. 0~1,000,000, 최대 회전수는 양수입니다. 이전 값을 유지합니다.</p>');return}
+ if(/^z\d/.test(k))s[s.mode===2?'single':'double'][+k[1]]=x;
+ else if(/^[aw]\d/.test(k)){const p=positions(choice,s.q);p[k[0]][+k.slice(1)]=x;s.edits[p.key]={a:p.a,w:p.w}}
+ else s[k]=x;
+ draw();
+});
+window.nvLabApp={draw,save:()=>state,read:()=>all,reset(){
+ Object.assign(s,JSON.parse(defaults));for(const k of Object.keys(base))delete base[k];
+ if(!root.parentElement.hidden)requestAnimationFrame(draw);
+}};
+if(!root.parentElement.hidden)draw();
+})();
