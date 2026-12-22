@@ -1,0 +1,46 @@
+﻿시험,결과,근거
+FWD 전체 확정,PASS,판정 일치
+FWD 허용속도 일치,PASS,판정 일치
+FWD 최고속 초과,REJECTED,BEARING_RPM_EXCEEDED
+FWD 허용속도 가정 초과,PENDING,LIMIT_UNCONFIRMED|BEARING_RPM_EXCEEDED
+FWD 허용속도 가정 만족,PENDING,LIMIT_UNCONFIRMED
+FWD D 위치 미정,REJECTED,DIMENSION_UNKNOWN|AXIAL_SPAN_EXCEEDED
+FWD D 위치 미정 여유,PENDING,DIMENSION_UNKNOWN
+FWD 벽 간극 미정,PENDING,AXIAL_GAP_UNKNOWN
+FWD 벽 간극 포함 일치,PASS,판정 일치
+FWD 벽 간극 포함 초과,REJECTED,AXIAL_SPAN_EXCEEDED
+FWD 치폭 부족,REJECTED,MESH_OVERLAP_INSUFFICIENT
+FWD 치폭 가정,PENDING,LIMIT_UNCONFIRMED|MESH_OVERLAP_INSUFFICIENT
+FWD 동축 간섭,REJECTED,AXIAL_OVERLAP
+FWD 반경 비중첩 Z 중첩,PASS,판정 일치
+FWD 고정 Z 경계,PASS,판정 일치
+FWD 고정 Z 초과,REJECTED,AXIAL_SPAN_EXCEEDED
+FWD 다중 사유,REJECTED,DIMENSION_UNKNOWN|BEARING_RPM_EXCEEDED|AXIAL_SPAN_EXCEEDED|MESH_OVERLAP_INSUFFICIENT
+FWD 간극 보완 후 비중첩,PASS,판정 일치
+7속 사진 대조,PASS,7단 × 3세트 21개 부호 오더 반올림 오차 0.00051 이내
+4속 동적 갱신,PASS,S1 변경 및 P 잇수 변경과 비교 기준 유지
+P3,PASS,예시 19000 rpm 환산 및 HTML 재복원
+독립 싱글,PASS,600 rpm 216.26016 Hz / 2:1:1 하중 H1=0.25 / 부적합 각도 보류
+독립 더블,PASS,600 rpm 430.16667 Hz
+모바일,PASS,390px 8개 시트 내부 가로 넘침 없음. 실제 단말 미시험
+CSV,PASS,1000 rpm 7속 21행 및 4속 20행 출력 차수와 GMF 대조
+기존 교차검증,WARNING,119 PASS / 0 FAIL / 3 WARNING / 12 NOT TESTED
+기존 A7,WARNING,34 PASS / 0 FAIL / 1 WARNING / 2 NOT TESTED
+NVH 그래픽,PASS,"7속·더블·4속·390px 화면, 위상 및 워터폴, 직결 0 Hz 보류, SVG 유한값 검사"
+NVH 입력·테마·P3,PASS,각도 오류 8건 보존 · 명암 전환 · D1~4 토크 부호 ± P3 19000 rpm 동일 GMF
+독립 조합,PASS,싱글·더블 각 6개 운전 조건의 Willis 관계와 토크 및 동력 평형
+더블 배치,PASS,"29/23/25/89 3개 그룹에서 IP 22~28, OP 21~23, 간극 20.033 및 28.426, A/B 도면 전환, OP 21T 적용"
+핀 토크,PASS,"6개 조합 × A/B × 압력각 4개 순토크 평형, 각 핀 분담 실측은 미확인"
+원본 비교,보류,A/B 이름과 선별식의 전체 적용 범위 추가 대조 필요
+회귀 대조,PASS,V5.5.2와 7속 및 4속 1000 rpm CSV 바이트 일치
+측대역 기준표,PASS,싱글 및 더블의 두 축 기준 총 98개 수치 대조. 반올림 오차 0.00501차 이내
+위상과 복합변조,PASS,"더블 127개 및 싱글 97개 후보. 불균등 분담, 조립 오류, 캐리어 고정 분기"
+7속·4속,PASS,모든 단수와 세트의 측대역 화면 유한값 검사 및 V5.6 요약 CSV 일치
+모달 행렬,PASS,360조건 전체 행렬 NumPy 대조 최대 차이 2.01e-11 Hz 이하. 모든 강성 2배이면 주파수 √2배
+모달 UI,PASS,"7속 3세트와 전륜 2세트, 독립 싱글·더블, 위상과 반경 전환, 세트별 저장, 오류 복귀, HTML 재복원, Campbell 전달, 390px"
+측대역 회귀,PASS,7속 및 4속 1000 rpm CSV V5.7과 동일
+더블 동위상 1,차이,"사진 988.53 Hz, 계산 1168.30 Hz, +18.19%"
+모드 합성,PASS,360개 모델 × 6개 주파수. 전체 행렬 직접 해와 최대 차이 5.85e-15 µm/N 이하
+응답 UI,PASS,"가진력 2배·0 N, 감쇠 변경, 동일 rpm, 정지, 390px 4종 모델 검사"
+기존 CSV,PASS,A7 21행 및 전륜 20행 V5.8과 동일
+전체 변속기 고유모드·응답진폭·실차 소음,미평가,결합 경계조건 및 계측 자료 필요
