@@ -2122,6 +2122,17 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
 #compare68 .cmpMesh .cmpTrack:last-child i{background:#8150a0}
 #compare68 .cmpTrack u{position:absolute;inset:0 auto 0 0;background:#a3b3c3;border-radius:4px}
 #compare68 .cmpTrack i{position:relative}
+#package68{margin:16px 0 22px}
+#package68 .pkgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:10px;margin:12px 0}
+#package68 .pkgCard{background:white;border:1px solid #d4e3ed;border-radius:14px;padding:14px;min-width:0}
+#package68 svg{width:100%;max-width:410px;margin:10px auto}
+#package68 .pkgKey,#package68 .pkgSize{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:13px}
+#package68 .pkgKey span:before{display:inline-block;content:"";width:11px;height:11px;background:#ffcf78;border-radius:3px;margin-right:6px}
+#package68 .pkgKey span:nth-child(2):before{background:#90dace}
+#package68 .pkgKey span:nth-child(3):before{background:#365776}
+#package68 .pkgKey span:nth-child(4):before{background:#e4ebf1;box-shadow:inset 0 0 0 1px #9aacbf}
+#package68 .pkgSize{background:#eaf6f3;color:#095957;padding:9px;border-radius:8px;justify-content:space-between}
+#package68 .pkgSize b{font-size:16px}
 </style><style>.drPanel{margin:12px 0;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
 .drPanel .drItem{--dr:#126752;--bg:#e1f6ef;background:var(--bg);border-left:4px solid var(--dr);color:#193446;padding:12px 14px;border-radius:9px;margin:7px 0}
 .drPanel [data-level=error]{--dr:#a02b26;--bg:#fff0ed}
@@ -23905,18 +23916,7 @@ three/build/three.module.js:
     var pin1Abs={rpm:kin.pin1Abs.v*nMax,gear:kin.pin1Abs.gear};
     var pin2Abs={rpm:kin.pin2Abs.v*nMax,gear:kin.pin2Abs.gear};
     var pinRel=Math.max(pin1Rel.rpm,pin2Rel.rpm);
-    var outer=Math.max(A.outer,B.outer);
-    var axial=(A.b||adv.gstr.set1.b)+(B.b||adv.gstr.set2.b)+20;
-    function mass(c,b){
-      var g=c.geo;
-      var ring=GearGeometry.massInertia({internal:true,
-        dOuter:g.ringOuter,da:g.rp.g2.da,b:b}).massKg;
-      var sun=GearGeometry.massInertia({da:g.sp.g1.da,b:b}).massKg;
-      var pin=c.n*GearGeometry.massInertia({da:g.sp.g2.da,b:b}).massKg;
-      return ring+sun+pin;
-    }
-    var massKg=mass(A,A.b||adv.gstr.set1.b)+
-      mass(B,B.b||adv.gstr.set2.b);
+    var {outer,axial,massKg}=gearPackage68(A,B);
     /* 후보별 전용 제원: 모듈은 후보 모듈을 쓰고 전역 제원은
        건드리지 않는다. 단수별 실제 치합 토크(a1/a2×최대 입력)로
        선/피니언/링 굽힘과 외접/내접 접촉을 전부 평가한다.
@@ -28432,6 +28432,83 @@ three/build/three.module.js:
      사용자가 선택한 항목만 초기 탐색 범위로 가져온다.
      현재 38/102·42/114, 목표 기어비, 모듈, P2/P3, FDR, 피니언
      개수는 예시/회귀 기준이며 확정값이 아니다. */
+  // Both optimization and quick comparison use the same gear-only estimate.
+  function gearPackage68(A,B){
+    const b1=A.b||adv.gstr.set1.b,b2=B.b||adv.gstr.set2.b;
+    const allowance=20;
+    function mass(c,b){
+      const g=c.geo;
+      const ring=GearGeometry.massInertia({internal:true,
+        dOuter:g.ringOuter,da:g.rp.g2.da,b}).massKg;
+      const sun=GearGeometry.massInertia({da:g.sp.g1.da,b}).massKg;
+      const pin=c.n*GearGeometry.massInertia({da:g.sp.g2.da,b}).massKg;
+      return ring+sun+pin;
+    }
+    return {outer:Math.max(A.outer,B.outer),axial:b1+b2+allowance,
+      b1,b2,allowance,massKg:mass(A,b1)+mass(B,b2)};
+  }
+
+  function package68Plot(p,m,limit,scale){
+    const mid=106,blue='#365776',line='#58758b',teal='#087667';
+    const path=(d,color=line,dash='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="1.2" stroke-dasharray="'+dash+'"/>';
+    const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="#1a405c" font-size="14" font-weight="650" text-anchor="middle">'+t+'</text>';
+    const label='세트 1 외경 '+fmt(p.a.outer,1)+' mm, 세트 2 외경 '+fmt(p.b.outer,1)+' mm, 축 길이 추정 '+fmt(m.axial,1)+' mm';
+    let svg='<svg viewBox="0 0 360 235" role="img" aria-label="'+label+'">';
+    const r=scale*limit/2;
+    for(const [j,g] of [p.a,p.b].entries()){
+      const x=j?286:74;
+      svg+=text(x,19,'세트 '+(j+1))+
+        '<circle cx="'+x+'" cy="'+mid+'" r="'+r+'" stroke="#8099ab" stroke-width="1.3" stroke-dasharray="4 3" fill="#f5f9fc"/>'+
+        '<g transform="translate('+(x-90)+' '+(mid-90)+')">'+quick68Art(g,150/scale)+'</g>'+
+        text(x,199,'Ø '+fmt(g.outer,1))+
+        text(x,220,'치폭 '+fmt(j?m.b2:m.b1,1));
+    }
+    const left=180-scale*m.axial/2,right=360-left;
+    const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+    svg+=text(180,19,'옆면');
+    const gap=scale*m.allowance;
+    svg+=rect(left+scale*m.b1,mid-r,gap,2*r,'#e4ebf1');
+    for(const [j,g] of [p.a,p.b].entries()){
+      const w=scale*(j?m.b2:m.b1),x=j?right-w:left;
+      const R=scale*g.outer/2,P=scale*g.pitch/2,S=P*g.zs/g.zr;
+      svg+=rect(x,mid-R,w,2*R,blue)+rect(x,mid-P,w,2*P,'#90dace')+
+        rect(x,mid-S,w,2*S,'#ffcf78')+
+        path('M'+x+' '+(mid-P)+'h'+w+'M'+x+' '+(mid+P)+'h'+w,teal);
+    }
+    svg+=path('M'+(left-7)+' '+mid+'H'+(right+7),blue,'5 2')+
+      path('M'+left+' 177v10m0 -5H'+right+'m0 -5v10')+
+      text(180,199,fmt(m.axial,1))+text(180,220,'축 길이');
+    return svg+'</svg>';
+  }
+  function package68Length(length,limit){
+    const spare=limit-length;
+    return '<p'+(spare<0?' role="alert"':'')+'>공통 축 길이 '+fmt(length,1)+' mm · 한도 '+fmt(limit,1)+' mm · '+
+      fmt(Math.abs(spare),1)+' mm '+(spare<0?'초과 · 치폭과 설치 공간을 확인하세요.':'여유')+'</p>';
+  }
+  function package68Panel(picks,o){
+    const rows=picks.map(p=>{
+      const part=(g,j)=>optCandMetrics(g.zs,g.zr,g.zp,o['module'+j+'Mm'],g.n,adv.gstr['set'+j]);
+      return gearPackage68(part(p.a,1),part(p.b,2));
+    });
+    const limit=o.maxOuterMm,scale=Math.min(136/limit,58/Math.max(...rows.map(m=>m.axial)));
+    const min=Math.min(...rows.map(m=>m.outer));
+    return '<section id="package68"><h3>두 기어 세트의 설치 공간</h3>'+
+      '<p>점선은 허용 링 외경 Ø '+fmt(limit,1)+' mm입니다. 정면과 옆면은 모든 후보에 같은 축척을 적용했습니다.</p>'+
+      package68Length(rows[0].axial,o.maxAxialMm)+
+      '<div class="pkgKey"><span>선기어</span><span>피니언</span><span>링기어</span><span>축 방향 여유 가정</span></div>'+
+      '<div class="pkgGrid">'+rows.map((m,i)=>{
+        const p=picks[i],delta=m.outer-min;
+        return '<div class="pkgCard"><h4>'+quick68Name(p)+'</h4>'+
+          package68Plot(p,m,limit,scale)+
+          '<div class="pkgSize"><b>Ø '+fmt(m.outer,1)+' × '+fmt(m.axial,1)+' mm</b><span>'+
+          (delta<.05?'최소 외경':'최소 대비 +'+fmt(delta,1)+' mm')+'</span></div>'+
+          '<p>외경 한도까지 '+fmt(limit-m.outer,1)+' mm<br>기어 질량 추정 '+fmt(m.massKg,2)+' kg</p></div>';
+      }).join('')+'</div><p>단위는 mm입니다. 축 길이는 두 치폭에 여유 '+rows[0].allowance+
+      ' mm를 더한 추정치입니다. 옆면의 회색 띠는 여유를 한곳에 모아 표시했습니다.</p>'+
+      '<details><summary>크기와 질량의 계산 범위</summary><p>가장 큰 링기어 소재 외경과 두 세트의 축 길이를 비교합니다. 외경 여유는 지름 차이입니다. 하우징과 클러치, 베어링을 포함한 변속기 전체 크기는 별도 검토가 필요합니다.</p>'+
+      '<p>강재 원판과 고리로 선기어·피니언·링기어 질량을 근사했습니다. 이 사이 공간과 축 구멍은 빼지 않았으며 캐리어와 축은 제외했습니다.</p></details></section>';
+  }
+
   // 2nd gear C1+B2. R1 and C2 share a shaft, S2 is stationary.
   function compare68Mesh(p,G,radius){
     const output=40/3.6/(2*Math.PI*radius)*G;
@@ -28453,7 +28530,7 @@ three/build/three.module.js:
     }
     const ctx=v24Ctx(x);
     const rows=q.result.picks.map(p=>({
-      name:p.keys.map(k=>({err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'})[k]).join(' · '),
+      name:quick68Name(p),
       perf:v24Perf(ctx,{i1:p.ratios[0],i4:p.ratios[3],G,gp},true),
       mesh:compare68Mesh(p,G,v.tireR),gears:[p.a,p.b]
     }));
@@ -28628,7 +28705,7 @@ three/build/three.module.js:
     return {sets,picks};
   }
 
-  function quick68Disc(g,i,max){
+  function quick68Art(g,max){
     const R=75*g.outer/max,scale=150*g.pitch/max/g.zr;
     const ring=g.zr*scale/2,sun=g.zs*scale/2,pin=g.zp*scale/2;
     const circle=(x,y,r,fill,stroke,w=1.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
@@ -28637,6 +28714,13 @@ three/build/three.module.js:
       const t=2*Math.PI*j/g.n,x=90+Math.sin(t)*(pin+sun),y=90-Math.cos(t)*(pin+sun);
       art+=circle(x,y,pin,'#a3e5da','#087667')+circle(x,y,2.4,'#087667','none');
     }
+    return art;
+  }
+  function quick68Name(p){
+    return p.keys.map(k=>({err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'})[k]).join(' · ');
+  }
+  function quick68Disc(g,i,max){
+    const art=quick68Art(g,max);
     return '<svg viewBox="0 0 180 184" role="img" aria-label="'+i+'세트 피니언 '+g.n+'개">'+art+
       '<text text-anchor="middle" x="90" y="95" font-size="14" font-weight="750" fill="#613708">'+g.zs+'</text></svg>';
   }
@@ -28646,13 +28730,12 @@ three/build/three.module.js:
       '<p>링 외경 한도 '+fmt(opt.maxOuterMm,1)+' mm · 피니언 최소 간극 '+fmt(opt.minClearM,2)+' 모듈 · 베어링 공간 '+fmt(opt.minBearingSpaceMm,1)+' mm 이상</p>'+
       '<p>목표 우선은 1단과 4단의 상대 오차를 각각 최소화합니다. 다른 안은 각 단의 최저 오차에서 2%p 이내로 제한합니다. 외경은 각 링의 소재 외경, 위상은 균등 분담 시 1~3배 치합 성분 중 동위상인 개수를 최소화합니다. 실제 소음과 강도, 차속별 성능은 별도 검토하세요.</p></details>':'';
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
-    const labels={err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'};
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return '<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return package68Panel(result.picks,opt)+'<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];
-      return '<article><h4>'+p.keys.map(k=>labels[k]).join(' · ')+'</h4>'+
+      return '<article><h4>'+quick68Name(p)+'</h4>'+
         '<div class="q68pair">'+gears.map((g,k)=>'<div>'+quick68Disc(g,k+1,max)+'<b>세트 '+(k+1)+'</b><br>'+[g.zs,g.zp,g.zr].join(' / ')+' T</div>').join('')+'</div>'+
         '<p class="q68ratios">'+p.ratios.map((v,j)=>'<span>'+(j+1)+'단<br><b>'+fmt(v,3)+'</b></span>').join('')+'</p>'+
         '<p>1·4단 최대 오차 <b>'+fmt(p.error,2)+'%</b><br>최대 링 외경 <b>'+fmt(p.outer,1)+' mm</b><br>최소 간극 <b>'+fmt(Math.min(p.a.gap,p.b.gap),2)+' mm</b></p>'+
@@ -28671,7 +28754,7 @@ three/build/three.module.js:
     const spec=g=>[g.beta,g.alpha,g.b,g.x];
     return JSON.stringify([t.i1,t.i4,v24.status.teeth,v24.status.module,
       cst.Zs1,cst.Zr1,cst.Zs2,cst.Zr2,o.n1,o.n2,o.module1Mm,o.module2Mm,
-      o.zsMin,o.zsMax,o.zrMin,o.zrMax,o.zpMin,o.maxOuterMm,o.minBearingSpaceMm,
+      o.zsMin,o.zsMax,o.zrMin,o.zrMax,o.zpMin,o.maxOuterMm,o.maxAxialMm,o.minBearingSpaceMm,
       o.minClearM,o.pinDiaMm,adv.geom.rimMm,adv.geom.haStar,adv.geom.hfStar,
       spec(adv.gstr.set1),spec(adv.gstr.set2)]);
   }

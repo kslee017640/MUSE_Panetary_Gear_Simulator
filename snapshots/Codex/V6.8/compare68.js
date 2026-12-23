@@ -19,7 +19,7 @@
     }
     const ctx=v24Ctx(x);
     const rows=q.result.picks.map(p=>({
-      name:p.keys.map(k=>({err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'})[k]).join(' · '),
+      name:quick68Name(p),
       perf:v24Perf(ctx,{i1:p.ratios[0],i4:p.ratios[3],G,gp},true),
       mesh:compare68Mesh(p,G,v.tireR),gears:[p.a,p.b]
     }));

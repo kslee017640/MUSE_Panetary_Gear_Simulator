@@ -23493,18 +23493,7 @@ three/build/three.module.js:
     var pin1Abs={rpm:kin.pin1Abs.v*nMax,gear:kin.pin1Abs.gear};
     var pin2Abs={rpm:kin.pin2Abs.v*nMax,gear:kin.pin2Abs.gear};
     var pinRel=Math.max(pin1Rel.rpm,pin2Rel.rpm);
-    var outer=Math.max(A.outer,B.outer);
-    var axial=(A.b||adv.gstr.set1.b)+(B.b||adv.gstr.set2.b)+20;
-    function mass(c,b){
-      var g=c.geo;
-      var ring=GearGeometry.massInertia({internal:true,
-        dOuter:g.ringOuter,da:g.rp.g2.da,b:b}).massKg;
-      var sun=GearGeometry.massInertia({da:g.sp.g1.da,b:b}).massKg;
-      var pin=c.n*GearGeometry.massInertia({da:g.sp.g2.da,b:b}).massKg;
-      return ring+sun+pin;
-    }
-    var massKg=mass(A,A.b||adv.gstr.set1.b)+
-      mass(B,B.b||adv.gstr.set2.b);
+    var {outer,axial,massKg}=gearPackage68(A,B);
     /* 후보별 전용 제원: 모듈은 후보 모듈을 쓰고 전역 제원은
        건드리지 않는다. 단수별 실제 치합 토크(a1/a2×최대 입력)로
        선/피니언/링 굽힘과 외접/내접 접촉을 전부 평가한다.

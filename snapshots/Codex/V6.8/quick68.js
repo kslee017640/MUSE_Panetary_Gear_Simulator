@@ -44,7 +44,7 @@
     return {sets,picks};
   }
 
-  function quick68Disc(g,i,max){
+  function quick68Art(g,max){
     const R=75*g.outer/max,scale=150*g.pitch/max/g.zr;
     const ring=g.zr*scale/2,sun=g.zs*scale/2,pin=g.zp*scale/2;
     const circle=(x,y,r,fill,stroke,w=1.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
@@ -53,6 +53,13 @@
       const t=2*Math.PI*j/g.n,x=90+Math.sin(t)*(pin+sun),y=90-Math.cos(t)*(pin+sun);
       art+=circle(x,y,pin,'#a3e5da','#087667')+circle(x,y,2.4,'#087667','none');
     }
+    return art;
+  }
+  function quick68Name(p){
+    return p.keys.map(k=>({err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'})[k]).join(' · ');
+  }
+  function quick68Disc(g,i,max){
+    const art=quick68Art(g,max);
     return '<svg viewBox="0 0 180 184" role="img" aria-label="'+i+'세트 피니언 '+g.n+'개">'+art+
       '<text text-anchor="middle" x="90" y="95" font-size="14" font-weight="750" fill="#613708">'+g.zs+'</text></svg>';
   }
@@ -62,13 +69,12 @@
       '<p>링 외경 한도 '+fmt(opt.maxOuterMm,1)+' mm · 피니언 최소 간극 '+fmt(opt.minClearM,2)+' 모듈 · 베어링 공간 '+fmt(opt.minBearingSpaceMm,1)+' mm 이상</p>'+
       '<p>목표 우선은 1단과 4단의 상대 오차를 각각 최소화합니다. 다른 안은 각 단의 최저 오차에서 2%p 이내로 제한합니다. 외경은 각 링의 소재 외경, 위상은 균등 분담 시 1~3배 치합 성분 중 동위상인 개수를 최소화합니다. 실제 소음과 강도, 차속별 성능은 별도 검토하세요.</p></details>':'';
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
-    const labels={err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'};
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return '<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return package68Panel(result.picks,opt)+'<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];
-      return '<article><h4>'+p.keys.map(k=>labels[k]).join(' · ')+'</h4>'+
+      return '<article><h4>'+quick68Name(p)+'</h4>'+
         '<div class="q68pair">'+gears.map((g,k)=>'<div>'+quick68Disc(g,k+1,max)+'<b>세트 '+(k+1)+'</b><br>'+[g.zs,g.zp,g.zr].join(' / ')+' T</div>').join('')+'</div>'+
         '<p class="q68ratios">'+p.ratios.map((v,j)=>'<span>'+(j+1)+'단<br><b>'+fmt(v,3)+'</b></span>').join('')+'</p>'+
         '<p>1·4단 최대 오차 <b>'+fmt(p.error,2)+'%</b><br>최대 링 외경 <b>'+fmt(p.outer,1)+' mm</b><br>최소 간극 <b>'+fmt(Math.min(p.a.gap,p.b.gap),2)+' mm</b></p>'+
@@ -87,7 +93,7 @@
     const spec=g=>[g.beta,g.alpha,g.b,g.x];
     return JSON.stringify([t.i1,t.i4,v24.status.teeth,v24.status.module,
       cst.Zs1,cst.Zr1,cst.Zs2,cst.Zr2,o.n1,o.n2,o.module1Mm,o.module2Mm,
-      o.zsMin,o.zsMax,o.zrMin,o.zrMax,o.zpMin,o.maxOuterMm,o.minBearingSpaceMm,
+      o.zsMin,o.zsMax,o.zrMin,o.zrMax,o.zpMin,o.maxOuterMm,o.maxAxialMm,o.minBearingSpaceMm,
       o.minClearM,o.pinDiaMm,adv.geom.rimMm,adv.geom.haStar,adv.geom.hfStar,
       spec(adv.gstr.set1),spec(adv.gstr.set2)]);
   }

@@ -36,3 +36,13 @@ for(const p of res.picks){
  assert.ok(Math.abs(second-output*p.b.zr*(1-p.ratios[3]))<1e-9);
 }
 console.log('PASS 2nd gear mesh frequencies');
+const pkg=Function('GearGeometry','fmt',fs.readFileSync('package68.js','utf8')+';return {gearPackage68,package68Length}')(
+ {massInertia:({b})=>({massKg:b})},(n,d)=>n.toFixed(d));
+const part68={n:4,b:25,outer:180,geo:{sp:{g1:{},g2:{}},rp:{g2:{}}}};
+const dims=pkg.gearPackage68(part68,{...part68,b:35,outer:210,n:3});
+assert.equal(dims.outer,210);
+assert.equal(dims.axial,80);
+assert.equal(dims.massKg,6*25+5*35);
+assert.match(pkg.package68Length(dims.axial,70),/10\.0 mm 초과/);
+assert.doesNotMatch(pkg.package68Length(dims.axial,80),/초과/);
+console.log('PASS gear dimensions, counts and axial limits');
