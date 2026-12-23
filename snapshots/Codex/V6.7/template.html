@@ -6213,7 +6213,8 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>전 단수 자동 검증</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="전 단수 자동 검증 패널" aria-expanded="false" aria-controls="verifyBody" aria-label="전 단수 자동 검증 패널 펼치기">+</button></div>
-    <p class="detail-summary" id="verifySummary">계산 중…</p>
+    <p id="verifySummary">계산 중…</p>
+    <div id="verifyNotes67"></div>
     <div class="detail-body" id="verifyBody" hidden>
     <table class="verify-table">
       <thead><tr><th scope="col">모드</th><th scope="col">단수</th>
@@ -24981,7 +24982,8 @@ three/build/three.module.js:
       var nFail=extra.filter(function(x){return x.status==="FAIL";}).length;
       var nWarn=extra.filter(function(x){return x.status==="WARNING";}).length;
       var nNot=extra.filter(function(x){return x.status==="NOT TESTED";}).length;
-      sum.textContent=(v.ok&&nFail===0?"✓ 전 모드 전 단수 검증 통과":"⚠ 검증 확인 필요")+
+      $("verifyNotes67").innerHTML=reviewVerification(extra,v);
+      sum.textContent=(v.ok&&nFail===0?"기어비·평형 계산 통과":"⚠ 계산 확인 필요")+
         " · 최대 잔차 "+resFmt(v.max_residual)+
         " · 교차 검증 PASS "+nPass+" / FAIL "+nFail+" / WARNING "+nWarn+" / NOT TESTED "+nNot+
         " · 자유 요소 과속(>"+fmt(OVERSPEED_LIMIT,1)+"배) "+v.overspeed_count+"건";

@@ -30,7 +30,7 @@ assert.equal(base.veh.mass,1650);
  const act=k=>p.click('[data-v24-act="'+k+'"]');
  await p.setContent(html);await p.click('#tabBtnOpt');
  console.log(await p.locator('#verifySummary').textContent(),errors);
- await act('hev3759');assert.equal(await read('drive.atNm'),'460');assert.equal(await read('target.i2'),'2.05');
+ await act('hev3759');assert.equal(await read('drive.atNm'),'460');assert.equal(await p.locator('[data-v24="target.i2"]').count(),0);assert.match(await p.innerText('#ratio67'),/1.650/);
  await act('hev3510');assert.equal(await read('drive.GMin'),'3.4749');
  await act('hevTow');assert(Math.abs(+(await read('veh.towMass'))-2267.96)<.01);
  await act('hevSolo');assert.equal(await read('veh.towMass'),'0');
@@ -44,6 +44,6 @@ assert.equal(base.veh.mass,1650);
  assert.equal(plan.g,3.759*3.14);assert.equal(plan.r,370);
  await p.waitForTimeout(1200);console.log(await p.locator('#verifySummary').textContent(),await p.locator('#verifyExtraBody tr').filter({hasText:'FAIL'}).allTextContents(),errors);
  assert((await p.locator('#verifySummary').textContent()).includes('FAIL 0'));
- assert.deepEqual(errors,[]);console.log('PASS HEV 6.4');
+ assert.deepEqual(errors,[]);console.log('PASS HEV 6.7');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
