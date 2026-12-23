@@ -64,7 +64,7 @@
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
     const labels={err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'};
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return '<p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return '<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];
@@ -100,6 +100,7 @@
   function quick68Update(){
     if(checkingDesign68||v24VerifyRunning||!$('q68caption'))return;
     if(quick68State&&quick68State.key!==quick68Key())quick68Reset();
+    compare68Draw();
     const o=quick68Config(),t=v24.inp.target;
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
   }
@@ -115,7 +116,7 @@
       const result=quick68Search(t,o,v24.status.teeth==='확정·고정'?cst:null,
         (zs,zr,zp,mn,n,j)=>optCandMetrics(zs,zr,zp,mn,n,adv.gstr['set'+j]));
       quick68State={key:quick68Key(),result};
-      $('q68result').innerHTML=quick68Cards(result,o);
+      $('q68result').innerHTML=quick68Cards(result,o);compare68Draw();
     };
     $('q68result').onclick=e=>{
       if(e.target.dataset.save68!==undefined)return design68Save(+e.target.dataset.save68);

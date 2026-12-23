@@ -24,3 +24,19 @@
 #quick68 .q68files button,#quick68 .q68files input{margin-top:8px}
 #quick68 [data-save68],#quick68 #q68load{color:#154b75;background:#e5eff9}
 #quick68 #q68msg{overflow-wrap:anywhere;font-weight:bold}
+#compare68 .cmpGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px}
+#compare68 section,#compare68 .cmpMesh{background:white;border:1px solid #d4e3ed;border-radius:12px;padding:14px;margin:5px 0}
+#compare68 h3{margin-top:18px}
+#compare68 h4{margin:0}
+#compare68 small{color:#405a73;font-size:13px}
+#compare68 .cmpLine{display:flex;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+#compare68 .cmpLine b{color:#07655f}
+#compare68 .cmpFail b{color:#983e10}
+#compare68 .cmpTrack{height:8px;background:#e4edf2;position:relative;margin:5px 0;border-radius:4px}
+#compare68 .cmpTrack i{display:block;height:100%;border-radius:4px;background:#148279}
+#compare68 .cmpFail+.cmpTrack i{background:#c85d22}
+#compare68 .cmpTrack em{position:absolute;top:-3px;height:14px;width:2px;background:#182d48}
+#compare68 .cmpMesh .cmpTrack i{background:#3c6daa}
+#compare68 .cmpMesh .cmpTrack:last-child i{background:#8150a0}
+#compare68 .cmpTrack u{position:absolute;inset:0 auto 0 0;background:#a3b3c3;border-radius:4px}
+#compare68 .cmpTrack i{position:relative}

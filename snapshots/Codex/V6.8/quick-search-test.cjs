@@ -27,3 +27,12 @@ assert.ok(run({},{...fixed,Zr2:73}).error);
 assert.ok(run({zrMax:1e6}).error);
 assert.ok(search({...t,i4:.5},o,null,metric).error);
 console.log('PASS quick search');
+const mesh=Function(fs.readFileSync('compare68.js','utf8')+';return compare68Mesh')();
+for(const p of res.picks){
+ const [first,second]=mesh(p,3.759,.37);
+ const output=40000/3600/(2*Math.PI*.37)*3.759;
+ // Independent mesh checks via the other member in each set.
+ assert.ok(Math.abs(first-output*p.a.zs*(p.ratios[1]-1))<1e-9);
+ assert.ok(Math.abs(second-output*p.b.zr*(1-p.ratios[3]))<1e-9);
+}
+console.log('PASS 2nd gear mesh frequencies');

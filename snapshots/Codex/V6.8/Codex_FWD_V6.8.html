@@ -2106,6 +2106,22 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
 #quick68 .q68files button,#quick68 .q68files input{margin-top:8px}
 #quick68 [data-save68],#quick68 #q68load{color:#154b75;background:#e5eff9}
 #quick68 #q68msg{overflow-wrap:anywhere;font-weight:bold}
+#compare68 .cmpGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px}
+#compare68 section,#compare68 .cmpMesh{background:white;border:1px solid #d4e3ed;border-radius:12px;padding:14px;margin:5px 0}
+#compare68 h3{margin-top:18px}
+#compare68 h4{margin:0}
+#compare68 small{color:#405a73;font-size:13px}
+#compare68 .cmpLine{display:flex;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+#compare68 .cmpLine b{color:#07655f}
+#compare68 .cmpFail b{color:#983e10}
+#compare68 .cmpTrack{height:8px;background:#e4edf2;position:relative;margin:5px 0;border-radius:4px}
+#compare68 .cmpTrack i{display:block;height:100%;border-radius:4px;background:#148279}
+#compare68 .cmpFail+.cmpTrack i{background:#c85d22}
+#compare68 .cmpTrack em{position:absolute;top:-3px;height:14px;width:2px;background:#182d48}
+#compare68 .cmpMesh .cmpTrack i{background:#3c6daa}
+#compare68 .cmpMesh .cmpTrack:last-child i{background:#8150a0}
+#compare68 .cmpTrack u{position:absolute;inset:0 auto 0 0;background:#a3b3c3;border-radius:4px}
+#compare68 .cmpTrack i{position:relative}
 </style><style>.drPanel{margin:12px 0;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
 .drPanel .drItem{--dr:#126752;--bg:#e1f6ef;background:var(--bg);border-left:4px solid var(--dr);color:#193446;padding:12px 14px;border-radius:9px;margin:7px 0}
 .drPanel [data-level=error]{--dr:#a02b26;--bg:#fff0ed}
@@ -28416,6 +28432,63 @@ three/build/three.module.js:
      사용자가 선택한 항목만 초기 탐색 범위로 가져온다.
      현재 38/102·42/114, 목표 기어비, 모듈, P2/P3, FDR, 피니언
      개수는 예시/회귀 기준이며 확정값이 아니다. */
+  // 2nd gear C1+B2. R1 and C2 share a shaft, S2 is stationary.
+  function compare68Mesh(p,G,radius){
+    const output=40/3.6/(2*Math.PI*radius)*G;
+    const common=output*p.ratios[3];
+    return [p.a.zr*(output-common),p.b.zs*common];
+  }
+  function compare68Draw(){
+    const q=quick68State,box=$('compare68');
+    if(!box||!q?.result.picks||checkingDesign68||v24VerifyRunning)return;
+    const x=v24.inp,d=x.drive,v=x.veh,cur=v24CurrentCfg(),fixed=v24.status.fdr==='확정·고정';
+    const G=fixed?cur.G:(d.GMin+d.GMax)/2,gp=fixed?cur.gp:(d.gpMin+d.gpMax)/2;
+    const key=JSON.stringify([x,fixed,G,gp]);
+    if(q.compared===key)return;
+    const missing=v24Missing();
+    if(missing.length||!(v.tireR>0&&v.mass>0&&G>0&&gp>0)||
+      (!fixed&&!(d.GMin>0&&d.gpMin>0&&d.GMax>=d.GMin&&d.gpMax>=d.gpMin))){
+      box.textContent='차량 비교 보류 · '+(missing.slice(0,3).join(', ')||'차량 질량, 타이어 반경과 감속비 범위')+' 확인이 필요합니다.';
+      q.compared=key;return;
+    }
+    const ctx=v24Ctx(x);
+    const rows=q.result.picks.map(p=>({
+      name:p.keys.map(k=>({err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'})[k]).join(' · '),
+      perf:v24Perf(ctx,{i1:p.ratios[0],i4:p.ratios[3],G,gp},true),
+      mesh:compare68Mesh(p,G,v.tireR),gears:[p.a,p.b]
+    }));
+    function chart(title,unit,get,goal,digits,less,raw){
+      const values=rows.map(r=>get(r.perf)),hasGoal=Number.isFinite(goal)&&goal>0;
+      const potential=raw?rows.map(r=>raw(r.perf)):[];
+      const max=Math.max(.001,hasGoal?goal:0,...potential.filter(Number.isFinite),...values.filter(Number.isFinite))*1.04;
+      const pos=n=>Math.max(0,100*n/max);
+      return '<section><h4>'+title+'</h4><small>'+(hasGoal?'기준선 '+fmt(goal,digits)+' '+unit+(less?' 이하':' 이상'):'목표 미설정')+'</small>'+
+        rows.map((r,i)=>{
+          const n=values[i],ok=Number.isFinite(n),fail=!ok||hasGoal&&(less?n>goal:n<goal);
+          const capped=potential[i]>n;
+          return '<div class="cmpLine '+(fail?'cmpFail':'')+'"><span>'+r.name+'</span><b>'+
+            (ok?fmt(n,digits)+' '+unit+(fail?' · 미달':''):'도달 불가')+'</b></div>'+
+            '<div class="cmpTrack">'+
+            (capped?'<u style="width:'+pos(potential[i])+'%"></u>':'')+'<i style="width:'+(ok?pos(n):0)+'%"></i>'+
+            (hasGoal?'<em style="left:'+pos(goal)+'%"></em>':'')+'</div>'+
+            (capped?'<small>접지 제한 전 '+fmt(potential[i],0)+' N · 회색 구간은 타이어가 전달하지 못하는 힘</small>':'');
+        }).join('')+'</section>';
+    }
+    const peak=Math.ceil(Math.max(...rows.flatMap(r=>r.mesh))/100)*100;
+    const mesh=rows.map(r=>'<div class="cmpMesh"><strong>'+r.name+'</strong>'+
+      r.mesh.map((hz,j)=>'<div class="cmpLine"><span>세트 '+(j+1)+' · '+(r.gears[j].harmonics[0]?'동위상':'상쇄 예상')+'</span><b>'+fmt(hz,1)+' Hz</b></div>'+
+        '<div class="cmpTrack"><i style="width:'+100*hz/peak+'%"></i></div>').join('')+'</div>').join('');
+    const checks=rows.map(({name,perf:f})=>'<div class="cmpLine"><strong>'+name+'</strong><span>'+
+      (f.sustained.ok?'등판 충족':'등판 미달')+' · '+(f.cons.find(c=>c.key==='vmax').ok?'최고속 충족':'최고속 미달')+'</span></div>').join('');
+    box.innerHTML='<h3>후보별 차량 성능 · HEV</h3><p>총질량 '+fmt(ctx.mass,0)+' kg · 종감속비 '+fmt(G,3)+' · P3 감속비 '+fmt(gp,3)+' · '+(fixed?'현재 고정값':'탐색 범위 중간값')+'</p>'+
+      '<div class="cmpGrid">'+chart('출발 구동력 · 1단 2 km/h','N',f=>f.launch.fWheel,rows[0].perf.reqLaunch,0,false,f=>f.launch.fWheelRaw)+
+      chart('0 → 100 km/h 가속 시간','초',f=>f.acc.t,v.accel100,2,true)+'</div>'+
+      '<section><h4>지속 등판과 목표 최고속도</h4><small>경사 '+fmt(v.gradePct,1)+'% · '+fmt(v.gradeSpeed,1)+' km/h로 '+fmt(v.gradeTime,1)+'분 유지　|　최고속 '+fmt(v.vmax,0)+' km/h</small>'+checks+'</section>'+
+      '<h3>2단 치합 주파수 · NVH</h3><p>40 km/h에서 1초 동안 톱니가 맞물리는 횟수입니다. 막대가 길수록 주파수가 높습니다.</p>'+
+      '<div class="cmpGrid">'+mesh+'</div><p>두 세트 모두 0~'+peak+' Hz 기준입니다. 상쇄는 하중이 고르게 나뉜 경우의 1차 치합 성분 예측입니다. 실제 진동 크기와 소음은 공진 및 전달 경로에 따라 달라집니다.</p>';
+    q.compared=key;
+  }
+
   // The program version is informational. Migrate by file kind and schema only.
   function design68Message(text){
     for(const id of ['q68msg','handoffStatus'])if($(id))$(id).textContent=text;
@@ -28480,6 +28553,7 @@ three/build/three.module.js:
     if(picks.length){
       quick68State={key:quick68Key(),result:{picks}};
       $('q68result').innerHTML='<p>저장 당시의 후보 · 현재 계산식으로 다시 계산했습니다.</p>'+quick68Cards({picks},o);
+      compare68Draw();
       if(ext.selected!=null)quick68Preview(ext.selected,false);
     }
     window.cxFwd.load(plan.fwd);
@@ -28574,7 +28648,7 @@ three/build/three.module.js:
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
     const labels={err:'목표 우선',outer:'작은 외경',phase:'위상 상쇄'};
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return '<p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return '<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];
@@ -28610,6 +28684,7 @@ three/build/three.module.js:
   function quick68Update(){
     if(checkingDesign68||v24VerifyRunning||!$('q68caption'))return;
     if(quick68State&&quick68State.key!==quick68Key())quick68Reset();
+    compare68Draw();
     const o=quick68Config(),t=v24.inp.target;
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
   }
@@ -28625,7 +28700,7 @@ three/build/three.module.js:
       const result=quick68Search(t,o,v24.status.teeth==='확정·고정'?cst:null,
         (zs,zr,zp,mn,n,j)=>optCandMetrics(zs,zr,zp,mn,n,adv.gstr['set'+j]));
       quick68State={key:quick68Key(),result};
-      $('q68result').innerHTML=quick68Cards(result,o);
+      $('q68result').innerHTML=quick68Cards(result,o);compare68Draw();
     };
     $('q68result').onclick=e=>{
       if(e.target.dataset.save68!==undefined)return design68Save(+e.target.dataset.save68);

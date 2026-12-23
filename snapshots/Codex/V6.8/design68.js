@@ -62,6 +62,7 @@
     if(picks.length){
       quick68State={key:quick68Key(),result:{picks}};
       $('q68result').innerHTML='<p>저장 당시의 후보 · 현재 계산식으로 다시 계산했습니다.</p>'+quick68Cards({picks},o);
+      compare68Draw();
       if(ext.selected!=null)quick68Preview(ext.selected,false);
     }
     window.cxFwd.load(plan.fwd);
