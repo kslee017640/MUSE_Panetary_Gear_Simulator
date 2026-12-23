@@ -19800,9 +19800,9 @@ three/build/three.module.js:
     th.S2=((cst.Zs2+cst.Zr2)*th.X-cst.Zr2*th.O)/cst.Zs2;
   }
 
-  function solveCstWith(c1,c2,b1,b2){
-    var k1=cst.Zr1/cst.Zs1, k2=cst.Zr2/cst.Zs2;
-    var Zp1=(cst.Zr1-cst.Zs1)/2, Zp2=(cst.Zr2-cst.Zs2)/2;
+  function solveCstWith(c1,c2,b1,b2,teeth=cst){
+    var k1=teeth.Zr1/teeth.Zs1, k2=teeth.Zr2/teeth.Zs2;
+    var Zp1=(teeth.Zr1-teeth.Zs1)/2, Zp2=(teeth.Zr2-teeth.Zs2)/2;
     var gear=null;
     for(var g in CST_GEARS){
       var c=CST_GEARS[g];
@@ -19837,8 +19837,8 @@ three/build/three.module.js:
       sol[unk[0]]=(rhs[0]*d-b*rhs[1])/det;
       sol[unk[1]]=(a*rhs[1]-rhs[0]*c2v)/det;
       w.S1=sol[0]; w.X=sol[1]; w.O=sol[2]; w.S2=sol[3];
-      w.p1=w.O-(cst.Zs1/Zp1)*(w.S1-w.O);
-      w.p2=w.X-(cst.Zs2/Zp2)*(w.S2-w.X);
+      w.p1=w.O-(teeth.Zs1/Zp1)*(w.S1-w.O);
+      w.p2=w.X-(teeth.Zs2/Zp2)*(w.S2-w.X);
       ratio=1/w.O;
     }
     return {status:status,gear:gear,w:w,ratio:ratio,k1:k1,k2:k2,Zp1:Zp1,Zp2:Zp2};
@@ -28821,8 +28821,8 @@ three/build/three.module.js:
     ["range","기어비 탐색 범위·목표",[
       ["range.i1Min","i1 최소",":1"],["range.i1Max","i1 최대",":1"],
       ["range.i4Min","i4 최소",":1"],["range.i4Max","i4 최대",":1"],
-      ["target.i1","목표 i1",":1"],["target.i2","목표 i2",":1"],
-      ["target.i4","목표 i4",":1"]]]
+      ["target.i1","1단 목표",":1"],
+      ["target.i4","4단 목표",":1"]]]
   ];
   function v24Get(path){
     var o=v24.inp;
@@ -28844,6 +28844,7 @@ three/build/three.module.js:
     });
     if(!v24ParseCurve(v24.inp.eng.curve).length)
       miss.push("엔진 토크 곡선");
+    if(!validLeverPair(v24.inp.target))miss.push("1단 > 2, 0.5 < 4단 < 1");
     if(v24.inp.drive.atNm<0||v24.inp.drive.p3Nm<0)miss.push("음수 토크 한도");
     return miss;
   }
@@ -28938,8 +28939,7 @@ three/build/three.module.js:
     var statusRows=[
       ["teeth","잇수 S1/R1/S2/R2",cst.Zs1+"/"+cst.Zr1+" · "+
         cst.Zs2+"/"+cst.Zr2+"T","예시·회귀 기준"],
-      ["ratio","목표 기어비 i1/i2/i4",fmt(v24.inp.target.i1,3)+" / "+
-        fmt(v24.inp.target.i2,3)+" / "+fmt(v24.inp.target.i4,3),srcLabel],
+      ["ratio","목표 기어비 1단 / 4단",fmt(v24.inp.target.i1,3)+" / "+fmt(v24.inp.target.i4,3),srcLabel],
       ["module","모듈·치폭·β","mn "+adv.opt.module1Mm+"/"+adv.opt.module2Mm+
         "mm · b "+adv.gstr.set1.b+"mm · β "+adv.gstr.set1.beta+"°","예시값"],
       ["pinions","피니언 개수",pinionCount.cst1+" / "+pinionCount.cst2+"개","예시값"],
@@ -29071,7 +29071,7 @@ three/build/three.module.js:
     var perf=null;
     if(!miss.length) perf=v24Perf(ctx,cfg,true);
     var tgt=v24.inp.target;
-    var predI2=1+(tgt.i1-1)*(1-tgt.i4);
+    leverComparison(tgt,cfg);
     var html="";
     if(miss.length){
       html+='<div class="opt-stale">⚠ 필수 입력 부족: '+miss.join(", ")+
@@ -29080,13 +29080,11 @@ three/build/three.module.js:
     }
     /* 기어비 설계 영역 (자유도 2) */
     var rr=v24Ratios(tgt.i1,tgt.i4);
-    html+=v24Table("기어비 구조 영역 (i1·i4 지정 → i2 즉시 결정)",
+    if(validLeverPair(tgt))html+=v24Table("기어비 구조 영역 (i1·i4 지정 → i2 즉시 결정)",
       ["항목","값"],
       [["목표 i1 / i4",fmt(tgt.i1,3)+" / "+fmt(tgt.i4,3)+
         " → k1 "+fmt(rr.k1,3)+" · k2 "+fmt(rr.k2,3)],
-       ["구조상 i2 = 1+(i1−1)(1−i4)","<b>"+fmt(predI2,3)+"</b>"+
-        " (목표 i2 "+fmt(tgt.i2,3)+", 오차 "+
-        fmt(predI2-tgt.i2,3)+")"],
+       ["2단 자동 계산","<b>"+fmt(rr.ratios[1],3)+"</b> · C1 + B2"],
        ["기어비 1/2/3/4",rr.ratios.map(function(r){
           return fmt(r,3); }).join(" / ")],
        ["단간비 1→2 / 2→3 / 3→4",
@@ -29551,6 +29549,7 @@ three/build/three.module.js:
     var nWheelVmax=60*(inp.veh.vmax/3.6)/(2*Math.PI*inp.veh.tireR);
     var nWheelCruise=60*(inp.veh.cruise/3.6)/(2*Math.PI*inp.veh.tireR);
     function screen(cfg){
+      if(!validLeverPair(cfg))return "유성기어 링 잇수는 선 잇수보다 커야 합니다";
       if(inp.drive.p3Always&&cfg.gp*cfg.G*nWheelVmax>inp.p3.nMax)
         return "P3 과속 (최고속도)";
       var anyMech=[1,2,3,4].some(function(g){

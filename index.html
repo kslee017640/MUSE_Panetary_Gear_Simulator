@@ -2112,6 +2112,14 @@ window.tireRadiusUI=(()=>{
 #lvNumbers b {background:#e8eff5;color:#102d42;border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
 #lvNumbers b:nth-child(2){background:#ffebde;color:#a72f05}
 #lever65 summary{cursor:pointer}
+#ratio67{border:1px solid var(--line);border-radius:14px;padding:clamp(9px,2vw,20px);margin:12px 0}
+#ratio67 h3,#ratio67 p{margin:0 0 8px}
+#ratio67 h3 small{color:inherit;opacity:.72;font-size:13px}
+#ratio67 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(12px,3.3vw,16px);margin:10px 0}
+#ratio67 th,#ratio67 td{padding:9px 2px;text-align:center;border-bottom:1px solid var(--line)}
+#ratio67 th:first-child{text-align:left}
+#ratio67 tr>*:nth-child(3){color:#9b340e;background:#ffe7d6;font-weight:bold}
+#ratio67 small,#ratio67 p{line-height:1.6}
 </style></head>
 <body>
 <script type="application/json" id="handoff-data">
@@ -6388,7 +6396,8 @@ window.tireRadiusUI=(()=>{
         <button type="button" data-v25-nav="v25-sec-integrated">⑦ 통합 최적화</button>
         <button type="button" data-v25-nav="v25-sec-compare">⑧ 설계안 비교</button>
       </nav>
-      <details class="v24-details" id="lever65">
+      <section id="ratio67" aria-label="4단 기어비 비교" aria-live="polite"></section>
+<details class="v24-details" id="lever65">
  <summary>레버선도　·　1단과 4단을 정하면 왜 2단도 정해질까요?</summary>
  <div class="lvControls">
   <label>레버 기준 <select id="lvSource"><option value="actual">현재 잇수</option><option value="target">목표 1단·4단</option><option value="demo">직접 조절</option></select></label>
@@ -20068,9 +20077,9 @@ three/build/three.module.js:
     th.S2=((cst.Zs2+cst.Zr2)*th.X-cst.Zr2*th.O)/cst.Zs2;
   }
 
-  function solveCstWith(c1,c2,b1,b2){
-    var k1=cst.Zr1/cst.Zs1, k2=cst.Zr2/cst.Zs2;
-    var Zp1=(cst.Zr1-cst.Zs1)/2, Zp2=(cst.Zr2-cst.Zs2)/2;
+  function solveCstWith(c1,c2,b1,b2,teeth=cst){
+    var k1=teeth.Zr1/teeth.Zs1, k2=teeth.Zr2/teeth.Zs2;
+    var Zp1=(teeth.Zr1-teeth.Zs1)/2, Zp2=(teeth.Zr2-teeth.Zs2)/2;
     var gear=null;
     for(var g in CST_GEARS){
       var c=CST_GEARS[g];
@@ -20105,8 +20114,8 @@ three/build/three.module.js:
       sol[unk[0]]=(rhs[0]*d-b*rhs[1])/det;
       sol[unk[1]]=(a*rhs[1]-rhs[0]*c2v)/det;
       w.S1=sol[0]; w.X=sol[1]; w.O=sol[2]; w.S2=sol[3];
-      w.p1=w.O-(cst.Zs1/Zp1)*(w.S1-w.O);
-      w.p2=w.X-(cst.Zs2/Zp2)*(w.S2-w.X);
+      w.p1=w.O-(teeth.Zs1/Zp1)*(w.S1-w.O);
+      w.p2=w.X-(teeth.Zs2/Zp2)*(w.S2-w.X);
       ratio=1/w.O;
     }
     return {status:status,gear:gear,w:w,ratio:ratio,k1:k1,k2:k2,Zp1:Zp1,Zp2:Zp2};
@@ -28309,6 +28318,34 @@ three/build/three.module.js:
      사용자가 선택한 항목만 초기 탐색 범위로 가져온다.
      현재 38/102·42/114, 목표 기어비, 모듈, P2/P3, FDR, 피니언
      개수는 예시/회귀 기준이며 확정값이 아니다. */
+  // 두 단순 유성기어 모두 링 잇수가 선 잇수보다 커야 한다.
+  function validLeverPair({i1,i4}){
+    return Number.isFinite(i1)&&i1>2&&i4>.5&&i4<1&&Number.isFinite(i4);
+  }
+  function leverCheck(cfg,actual){
+    if(!validLeverPair(cfg))return null;
+    const rr=v24Ratios(cfg.i1,cfg.i4);
+    // 목표값은 연속비 모델. 현재 모델은 원래 정수 잇수를 그대로 사용한다.
+    const teeth=actual?cst:{Zs1:1,Zr1:rr.k1,Zs2:1,Zr2:rr.k2};
+    const solved=[1,2,3,4].map(g=>{
+      const {c1,c2,b1,b2}=CST_GEARS[g];
+      return solveCstWith(c1,c2,b1,b2,teeth).ratio;
+    });
+    return {solved,ok:solved.every((v,i)=>Math.abs(v-rr.ratios[i])<1e-8)};
+  }
+  function leverComparison(target,model){
+    const box=$("ratio67");
+    if(!box)return;
+    const a=leverCheck(target,false), b=leverCheck(model,true);
+    function row(label,r){
+      return '<tr><th scope="row">'+label+'</th>'+(r?r.solved.map(v=>'<td>'+fmt(v,3)+'</td>').join(""):'<td colspan="4">1단 > 2, 0.5 &lt; 4단 &lt; 1 확인</td>')+'</tr>';
+    }
+    box.innerHTML='<h3>4단 기어비 <small>2C / 2B</small></h3>'+
+      '<table><thead><tr><th>기준</th><th>1단</th><th>2단 자동</th><th>3단</th><th>4단</th></tr></thead><tbody>'+
+      row("목표 조합",a)+row("현재 잇수",b)+'</tbody></table>'+
+      '<p>1단과 4단을 정하면 2단이 결정됩니다. 3단은 직결입니다.</p>'+
+      '<small>'+(!a||!b?'입력 범위를 확인해 주세요.':a.ok&&b.ok?'✓ 두 조합 모두 레버선도와 체결 조건별 계산이 일치합니다.':'⚠ 기어비 불일치 · 체결 조건 확인 필요')+'</small>';
+  }
   function lever65Draw(){
     const host=$("lever65");
     if(!host?.open)return;
@@ -28316,9 +28353,9 @@ three/build/three.module.js:
     $("lvSliders").hidden=!manual;
     const cfg=manual?{i1:+$("lv1").value,i4:+$("lv4").value}:source==="actual"?v24CurrentCfg():v24.inp.target;
     const {i1,i4}=cfg,plot=$("lvPlot"),stats=$("lvNumbers"),note=$("lvNote");
-    $("lvSave").disabled=!(i1>1&&i4>0&&i4<1&&Number.isFinite(i1));
-    if(!(i1>1&&i4>0&&i4<1&&Number.isFinite(i1))){
-      stats.textContent="1단은 1보다 크고 4단은 0과 1 사이여야 합니다.";
+    $("lvSave").disabled=!validLeverPair(cfg);
+    if(!validLeverPair(cfg)){
+      stats.textContent="링기어가 선기어보다 커야 하므로 1단은 2 초과, 4단은 0.5 초과 1 미만이어야 합니다.";
       plot.replaceChildren();note.textContent="";return;
     }
     const {ratios,k1,k2}=v24Ratios(i1,i4);
@@ -28332,7 +28369,8 @@ three/build/three.module.js:
       second:"C1과 B2를 체결합니다. 4단과 같은 선에서 입력점이 X에서 S₁으로 옮겨갑니다. S₁의 가로 위치는 1단에서 이미 정해졌습니다.",
       third:"C1과 C2를 함께 체결하면 S₁과 X의 속도가 같아집니다. 모든 요소가 같은 속도로 회전합니다."
     };
-    note.textContent=messages[view];
+    const check=leverCheck(cfg,source==="actual");
+    note.textContent=messages[view]+(check.ok?"":" ⚠ 체결 조건별 계산과 불일치합니다.");
     const ink="#102d42",green="#008373",blue="#245bca",red="#c44418",gray="#536b7a";
     const L=104,R=967,dx=(R-L)/(i1+k2),X=L+k2*dx,O=X+dx;
     const zero=145+400*i1/(i1+k2),dy=400/(i1+k2),out=zero-dy;
@@ -28365,10 +28403,12 @@ three/build/three.module.js:
         dot(X,y(i4),red,10);
         line(X-8,y(i4)-9,X-36,y(i4)-43,red,3);
         chip(X-93,y(i4)-58,"4단  C2 입력",red);
+        text(X-20,y(i4)+30,fmt(i4,3),red,21,"end");
       }
       if(view!=="fourth"){
         dot(R,y(ratios[1]),red,11);
         chip(R-12,y(ratios[1])-41,"2단  C1 입력",red);
+        text(R,y(ratios[1])+32,fmt(ratios[1],3),red,22);
       }
     }
     if(view==="third"){
@@ -28377,7 +28417,7 @@ three/build/three.module.js:
     }
     dot(O,out,green,11);
     line(O+10,out+10,O+33,out+36,green,3);text(O+39,out+44,"출력",green,18,"start");
-    text(540,607,"가로 위치는 두 세트의 잇수비로 결정됩니다. 각 단의 출력 속도는 같은 높이에 맞췄습니다.",gray,17);
+    text(540,607,ratios.map((v,i)=>(i+1)+"단  "+fmt(v,3)).join("　　·　　"),ink,20);
     plot.innerHTML=svg+'</svg>';
   }
   function lever65Bind(){
@@ -29231,8 +29271,8 @@ three/build/three.module.js:
     ["range","기어비 탐색 범위·목표",[
       ["range.i1Min","i1 최소",":1"],["range.i1Max","i1 최대",":1"],
       ["range.i4Min","i4 최소",":1"],["range.i4Max","i4 최대",":1"],
-      ["target.i1","목표 i1",":1"],["target.i2","목표 i2",":1"],
-      ["target.i4","목표 i4",":1"]]]
+      ["target.i1","1단 목표",":1"],
+      ["target.i4","4단 목표",":1"]]]
   ];
   function v24Get(path){
     var o=v24.inp;
@@ -29254,6 +29294,7 @@ three/build/three.module.js:
     });
     if(!v24ParseCurve(v24.inp.eng.curve).length)
       miss.push("엔진 토크 곡선");
+    if(!validLeverPair(v24.inp.target))miss.push("1단 > 2, 0.5 < 4단 < 1");
     if(v24.inp.drive.atNm<0||v24.inp.drive.p3Nm<0)miss.push("음수 토크 한도");
     return miss;
   }
@@ -29348,8 +29389,7 @@ three/build/three.module.js:
     var statusRows=[
       ["teeth","잇수 S1/R1/S2/R2",cst.Zs1+"/"+cst.Zr1+" · "+
         cst.Zs2+"/"+cst.Zr2+"T","예시·회귀 기준"],
-      ["ratio","목표 기어비 i1/i2/i4",fmt(v24.inp.target.i1,3)+" / "+
-        fmt(v24.inp.target.i2,3)+" / "+fmt(v24.inp.target.i4,3),srcLabel],
+      ["ratio","목표 기어비 1단 / 4단",fmt(v24.inp.target.i1,3)+" / "+fmt(v24.inp.target.i4,3),srcLabel],
       ["module","모듈·치폭·β","mn "+adv.opt.module1Mm+"/"+adv.opt.module2Mm+
         "mm · b "+adv.gstr.set1.b+"mm · β "+adv.gstr.set1.beta+"°","예시값"],
       ["pinions","피니언 개수",pinionCount.cst1+" / "+pinionCount.cst2+"개","예시값"],
@@ -29481,7 +29521,7 @@ three/build/three.module.js:
     var perf=null;
     if(!miss.length) perf=v24Perf(ctx,cfg,true);
     var tgt=v24.inp.target;
-    var predI2=1+(tgt.i1-1)*(1-tgt.i4);
+    leverComparison(tgt,cfg);
     var html="";
     if(miss.length){
       html+='<div class="opt-stale">⚠ 필수 입력 부족: '+miss.join(", ")+
@@ -29490,13 +29530,11 @@ three/build/three.module.js:
     }
     /* 기어비 설계 영역 (자유도 2) */
     var rr=v24Ratios(tgt.i1,tgt.i4);
-    html+=v24Table("기어비 구조 영역 (i1·i4 지정 → i2 즉시 결정)",
+    if(validLeverPair(tgt))html+=v24Table("기어비 구조 영역 (i1·i4 지정 → i2 즉시 결정)",
       ["항목","값"],
       [["목표 i1 / i4",fmt(tgt.i1,3)+" / "+fmt(tgt.i4,3)+
         " → k1 "+fmt(rr.k1,3)+" · k2 "+fmt(rr.k2,3)],
-       ["구조상 i2 = 1+(i1−1)(1−i4)","<b>"+fmt(predI2,3)+"</b>"+
-        " (목표 i2 "+fmt(tgt.i2,3)+", 오차 "+
-        fmt(predI2-tgt.i2,3)+")"],
+       ["2단 자동 계산","<b>"+fmt(rr.ratios[1],3)+"</b> · C1 + B2"],
        ["기어비 1/2/3/4",rr.ratios.map(function(r){
           return fmt(r,3); }).join(" / ")],
        ["단간비 1→2 / 2→3 / 3→4",
@@ -29961,6 +29999,7 @@ three/build/three.module.js:
     var nWheelVmax=60*(inp.veh.vmax/3.6)/(2*Math.PI*inp.veh.tireR);
     var nWheelCruise=60*(inp.veh.cruise/3.6)/(2*Math.PI*inp.veh.tireR);
     function screen(cfg){
+      if(!validLeverPair(cfg))return "유성기어 링 잇수는 선 잇수보다 커야 합니다";
       if(inp.drive.p3Always&&cfg.gp*cfg.G*nWheelVmax>inp.p3.nMax)
         return "P3 과속 (최고속도)";
       var anyMech=[1,2,3,4].some(function(g){

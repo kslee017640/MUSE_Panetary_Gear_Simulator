@@ -52,3 +52,43 @@ for(const mu of [1,.001,0]){
 x.veh.muRoad=1;x.batt.chgKw=.3;near(regen(10).battKw,-.3);
 for(const bad of [0,101,NaN]){x.drive.etaDown=bad;near(regen(10).fRegen,0);near(regen(10).battKw,x.batt.auxKw)}
 console.log('PASS total',checks);
+
+// Compare the actual clutch-constrained two-equation solver with the concept
+// calculator, including free members and signed pinion spin at fixed output.
+const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const four=Function(section('  var CST_GEARS={','  var CST_TEXT=')+
+ section('  function solveCstWith(','  function solveCst()')+
+ section('  function v24Ratios(','  function v24ParseCurve(')+
+ section('  function v25ElementSpeeds(','  function v25MechCheck(')+
+ section('  function validLeverPair(','  function leverComparison(')+
+ 'return {solveCstWith,v24Ratios,v25ElementSpeeds,validLeverPair,leverCheck}')();
+const before=checks;
+const schedule=[[1,0,1,0],[1,0,0,1],[1,1,0,0],[0,1,0,1]];
+for(const [i1,i4] of [[2,.75],[3.6,.5],[3.6,1],[null,.75],[3.6,NaN]]){
+ assert.equal(four.leverCheck({i1,i4},false),null);
+}
+for(const [i1,i4,i2] of [[3.6,.75,1.65],[3.6,.73,1.702],[3.7,.75,1.675]]){
+ const result=four.leverCheck({i1,i4},false);
+ assert(result.ok);near(result.solved[1],i2);
+}
+const teeth=[[30,78],[30,90],[36,96],[40,100],[42,114],[32,104]];
+for(const [Zs1,Zr1] of teeth)for(const [Zs2,Zr2] of teeth){
+ const spec={Zs1,Zr1,Zs2,Zr2};
+ const solved=schedule.map(row=>four.solveCstWith(...row.map(Boolean),spec));
+ const cfg={i1:solved[0].ratio,i4:solved[3].ratio};
+ const rr=four.v24Ratios(cfg.i1,cfg.i4);
+ for(const [i,sol] of solved.entries()){
+   assert.equal(+sol.gear,i+1);near(rr.ratios[i],sol.ratio);
+   for(const rpm of [-900,0,1000]){
+     const el=four.v25ElementSpeeds(cfg,i+1,rpm);
+     near(el.nIn,sol.ratio*rpm);
+     for(const key of ['S1','X','O','S2','p1','p2']){
+       near(el[key.startsWith('p')?key+'Abs':key],sol.w[key]*sol.ratio*rpm);
+     }
+     schedule[i].forEach((active,j)=>{
+       if(active)near(el.fricRel[['C1','C2','B1','B2'][j]],0);
+     });
+   }
+ }
+}
+console.log('PASS 4AT',checks-before,'numeric comparisons across 36 tooth pairs and concept targets');

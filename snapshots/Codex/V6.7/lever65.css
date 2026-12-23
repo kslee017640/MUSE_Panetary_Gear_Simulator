@@ -10,3 +10,11 @@
 #lvNumbers b {background:#e8eff5;color:#102d42;border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
 #lvNumbers b:nth-child(2){background:#ffebde;color:#a72f05}
 #lever65 summary{cursor:pointer}
+#ratio67{border:1px solid var(--line);border-radius:14px;padding:clamp(9px,2vw,20px);margin:12px 0}
+#ratio67 h3,#ratio67 p{margin:0 0 8px}
+#ratio67 h3 small{color:inherit;opacity:.72;font-size:13px}
+#ratio67 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(12px,3.3vw,16px);margin:10px 0}
+#ratio67 th,#ratio67 td{padding:9px 2px;text-align:center;border-bottom:1px solid var(--line)}
+#ratio67 th:first-child{text-align:left}
+#ratio67 tr>*:nth-child(3){color:#9b340e;background:#ffe7d6;font-weight:bold}
+#ratio67 small,#ratio67 p{line-height:1.6}

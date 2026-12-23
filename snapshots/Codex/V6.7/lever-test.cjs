@@ -67,7 +67,16 @@ assert.equal(base.veh.mass,1650);
  const svg=fs.readFileSync(await fig.path(),'utf8');
  assert(svg.includes('2단  C1 입력')&&svg.includes('http://www.w3.org/2000/svg'));
  await p.click('#lvReset');
- assert.equal(await read('drive.atNm'),'460');assert.equal(await read('target.i2'),'2.05');
+ assert.equal(await read('drive.atNm'),'460');assert.equal(await p.locator('[data-v24="target.i2"]').count(),0);
+ const compare = p.locator('#ratio67');
+ assert.match(await compare.innerText(),/일치합니다/);
+ assert.deepEqual(await compare.locator('tr td:nth-child(3)').allTextContents(),['1.650','1.723']);
+ await p.locator('[data-v24="target.i1"]').evaluate(el=>el.closest('details').open=true);
+ const fourth=p.locator('[data-v24="target.i4"]');
+ for(const [value,expected] of [['0.5','확인'],['0.73','1.702'],['0.75','1.650']]){
+   await fourth.fill(value); await fourth.blur();
+   assert((await compare.innerText()).includes(expected));
+ }
  await act('hev3510');assert.equal(await read('drive.GMin'),'3.4749');
  await act('hevTow');assert(Math.abs(+(await read('veh.towMass'))-2267.96)<.01);
  await act('hevSolo');assert.equal(await read('veh.towMass'),'0');

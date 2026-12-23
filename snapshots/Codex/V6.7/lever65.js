@@ -1,3 +1,31 @@
+  // 두 단순 유성기어 모두 링 잇수가 선 잇수보다 커야 한다.
+  function validLeverPair({i1,i4}){
+    return Number.isFinite(i1)&&i1>2&&i4>.5&&i4<1&&Number.isFinite(i4);
+  }
+  function leverCheck(cfg,actual){
+    if(!validLeverPair(cfg))return null;
+    const rr=v24Ratios(cfg.i1,cfg.i4);
+    // 목표값은 연속비 모델. 현재 모델은 원래 정수 잇수를 그대로 사용한다.
+    const teeth=actual?cst:{Zs1:1,Zr1:rr.k1,Zs2:1,Zr2:rr.k2};
+    const solved=[1,2,3,4].map(g=>{
+      const {c1,c2,b1,b2}=CST_GEARS[g];
+      return solveCstWith(c1,c2,b1,b2,teeth).ratio;
+    });
+    return {solved,ok:solved.every((v,i)=>Math.abs(v-rr.ratios[i])<1e-8)};
+  }
+  function leverComparison(target,model){
+    const box=$("ratio67");
+    if(!box)return;
+    const a=leverCheck(target,false), b=leverCheck(model,true);
+    function row(label,r){
+      return '<tr><th scope="row">'+label+'</th>'+(r?r.solved.map(v=>'<td>'+fmt(v,3)+'</td>').join(""):'<td colspan="4">1단 > 2, 0.5 &lt; 4단 &lt; 1 확인</td>')+'</tr>';
+    }
+    box.innerHTML='<h3>4단 기어비 <small>2C / 2B</small></h3>'+
+      '<table><thead><tr><th>기준</th><th>1단</th><th>2단 자동</th><th>3단</th><th>4단</th></tr></thead><tbody>'+
+      row("목표 조합",a)+row("현재 잇수",b)+'</tbody></table>'+
+      '<p>1단과 4단을 정하면 2단이 결정됩니다. 3단은 직결입니다.</p>'+
+      '<small>'+(!a||!b?'입력 범위를 확인해 주세요.':a.ok&&b.ok?'✓ 두 조합 모두 레버선도와 체결 조건별 계산이 일치합니다.':'⚠ 기어비 불일치 · 체결 조건 확인 필요')+'</small>';
+  }
   function lever65Draw(){
     const host=$("lever65");
     if(!host?.open)return;
@@ -5,9 +33,9 @@
     $("lvSliders").hidden=!manual;
     const cfg=manual?{i1:+$("lv1").value,i4:+$("lv4").value}:source==="actual"?v24CurrentCfg():v24.inp.target;
     const {i1,i4}=cfg,plot=$("lvPlot"),stats=$("lvNumbers"),note=$("lvNote");
-    $("lvSave").disabled=!(i1>1&&i4>0&&i4<1&&Number.isFinite(i1));
-    if(!(i1>1&&i4>0&&i4<1&&Number.isFinite(i1))){
-      stats.textContent="1단은 1보다 크고 4단은 0과 1 사이여야 합니다.";
+    $("lvSave").disabled=!validLeverPair(cfg);
+    if(!validLeverPair(cfg)){
+      stats.textContent="링기어가 선기어보다 커야 하므로 1단은 2 초과, 4단은 0.5 초과 1 미만이어야 합니다.";
       plot.replaceChildren();note.textContent="";return;
     }
     const {ratios,k1,k2}=v24Ratios(i1,i4);
@@ -21,7 +49,8 @@
       second:"C1과 B2를 체결합니다. 4단과 같은 선에서 입력점이 X에서 S₁으로 옮겨갑니다. S₁의 가로 위치는 1단에서 이미 정해졌습니다.",
       third:"C1과 C2를 함께 체결하면 S₁과 X의 속도가 같아집니다. 모든 요소가 같은 속도로 회전합니다."
     };
-    note.textContent=messages[view];
+    const check=leverCheck(cfg,source==="actual");
+    note.textContent=messages[view]+(check.ok?"":" ⚠ 체결 조건별 계산과 불일치합니다.");
     const ink="#102d42",green="#008373",blue="#245bca",red="#c44418",gray="#536b7a";
     const L=104,R=967,dx=(R-L)/(i1+k2),X=L+k2*dx,O=X+dx;
     const zero=145+400*i1/(i1+k2),dy=400/(i1+k2),out=zero-dy;
@@ -54,10 +83,12 @@
         dot(X,y(i4),red,10);
         line(X-8,y(i4)-9,X-36,y(i4)-43,red,3);
         chip(X-93,y(i4)-58,"4단  C2 입력",red);
+        text(X-20,y(i4)+30,fmt(i4,3),red,21,"end");
       }
       if(view!=="fourth"){
         dot(R,y(ratios[1]),red,11);
         chip(R-12,y(ratios[1])-41,"2단  C1 입력",red);
+        text(R,y(ratios[1])+32,fmt(ratios[1],3),red,22);
       }
     }
     if(view==="third"){
@@ -66,7 +97,7 @@
     }
     dot(O,out,green,11);
     line(O+10,out+10,O+33,out+36,green,3);text(O+39,out+44,"출력",green,18,"start");
-    text(540,607,"가로 위치는 두 세트의 잇수비로 결정됩니다. 각 단의 출력 속도는 같은 높이에 맞췄습니다.",gray,17);
+    text(540,607,ratios.map((v,i)=>(i+1)+"단  "+fmt(v,3)).join("　　·　　"),ink,20);
     plot.innerHTML=svg+'</svg>';
   }
   function lever65Bind(){
