@@ -107,7 +107,7 @@ const input=(key,title,v=s[key])=>'<label>'+title+'<input type="number" step="an
 const bar=x=>'<div class="nvBar">'+x+'</div>',note=x=>'<p>'+x+'</p>';
 const card=(t,x)=>'<section><h3>'+t+'</h3>'+x+'</section>';
 const dot=(g,i)=>'<i style="background:'+colors[i]+'"></i>'+g.name;
-const title=['Zs','Zp','Zr','N'], double=['Zs','IP','OP','Zr','N'];
+const title=['Zs','Zp','Zr','N'], double=['선기어','안쪽 IP','바깥쪽 OP','링기어','피니언 쌍 수'];
 let src,all,row,pg,frequency,ratio,choice,output,scope;
 // Independent set only. Velocities are affine in the Willis lever coordinate.
 const nodesNV=['선','링','캐리어'], combos=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
@@ -144,19 +144,105 @@ function toothWindow(z,r,p){
  for(let j=1;j<=p;j++)if(shape(z,r,p,j).betaOK)op.push(j);
  return {ip,op};
 }
-function clearances(g,angles,sign){
- const [p,q]=g.p,{A,B,C,alpha,valid}=shape(g.z,g.r,p,q);
- if(!valid)return [];
- const points=angles.flatMap((d,j)=>[0,1].map(i=>{
- const t=d*pi/180+i*sign*alpha,R=i?B:A;
- return {j,i,x:R*Math.sin(t),y:-R*Math.cos(t),r:g.p[i]/2+1};
+function layoutDouble(g,angles,sign){
+ const [p,q]=g.p,d=shape(g.z,g.r,p,q);
+ if(!d.valid)return {d};
+ const points=angles.flatMap((deg,j)=>[0,1].map(i=>{
+   const t=deg*pi/180+i*sign*d.alpha,R=i?d.B:d.A;
+   return {j,i,x:R*Math.sin(t),y:-R*Math.cos(t),r:g.p[i]/2+1,name:(i?'OP':'IP')+(j+1)};
  }));
- let mins=[Infinity,Infinity,Infinity];
+ const mins=[Infinity,Infinity,Infinity,(g.r-g.z)/2-p-2,(g.r-g.z)/2-q-2];
+ const sun={x:0,y:0,r:g.z/2+1,name:'선기어'},ring={x:0,y:0,r:g.r/2-1,name:'링기어'};
+ const pairs=[null,null,null,[points[0],ring],[points[1],sun]];
  for(const a of points)for(const b of points)if(a.j<b.j){
- const k=a.i+b.i;
- mins[k]=Math.min(mins[k],Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r);
+   const k=a.i+b.i,v=Math.hypot(a.x-b.x,a.y-b.y)-a.r-b.r;
+   if(v<mins[k]-1e-12){mins[k]=v;pairs[k]=[a,b]}
  }
- return [...mins,(g.r-g.z)/2-p-2,(g.r-g.z)/2-q-2];
+ const gap=Math.min(...mins),pair=pairs[mins.indexOf(gap)];
+ return {d,points,mins,gap,pair,sun,ring};
+}
+function clearances(g,angles,sign){return layoutDouble(g,angles,sign).mins||[]}
+function doubleGuide(g,pos,sign){
+ const {d,points,ring,sun,gap,pair}=layoutDouble(g,pos.a,sign);
+ const ink='#183852',teal='#007567',blue='#2456ad',gold='#945609',red='#bf3026',slate='#677d92';
+ const point=(r,a)=>[150+r*Math.sin(a),150-r*Math.cos(a)];
+ const circle=([x,y],r,c,f='none',w=2,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+ const line=([x,y],[u,v],c,w=2,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'"/>';
+ const label=([x,y],t,c=ink,n=14)=>'<text x="'+x+'" y="'+(y+5)+'" font-size="'+n+'" font-weight="750" text-anchor="middle" fill="'+c+'">'+t+'</text>';
+ const center=[150,150],badge=(pt,t,c)=>circle(pt,12,'white',c,2)+label(pt,t,'white',13);
+ const panel=(num,title,art,status,caption,ok)=>'<figure><h4><span>'+num+'</span>'+title+'</h4><svg viewBox="0 0 300 300" role="img" aria-label="'+title+' · '+status+'">'+art+'</svg><figcaption><strong style="color:'+(ok?teal:red)+'">'+status+'</strong>'+caption+'</figcaption></figure>';
+ const shell='<div class="dg67"><div class="dgTitle"><b>더블 피니언 조립 가이드</b><span>선 '+g.z+'　·　안쪽 '+g.p[0]+'　·　바깥쪽 '+g.p[1]+'　·　링 '+g.r+'　 /　'+g.n+'쌍</span></div>';
+ if(!d.valid){
+   const A=(g.z+g.p[0])/2,B=(g.r-g.p[1])/2,C=(g.p[0]+g.p[1])/2;
+   const parts=[['선 중심 ↔ 안쪽',A],['선 중심 ↔ 바깥쪽',B],['피니언 사이',C]].sort((a,b)=>b[1]-a[1]);
+   const k=245/parts[0][1],mid=25+k*parts[1][1];
+   const bars=line([25,98],[270,98],red,8)+label([150,70],parts[0][0]+'  '+fmt(parts[0][1],1))+
+    line([25,177],[mid,177],teal,8)+line([mid,177],[mid+k*parts[2][1],177],blue,8)+label([150,150],'나머지 두 거리의 합  '+fmt(parts[1][1]+parts[2][1],1))+
+    label([150,224],'중심거리 비교 · 모듈 배수',slate);
+   return shell+panel('01','중심거리 확인',bars,'삼각형 배치 불가','가장 긴 거리가 나머지 두 거리의 합보다 짧아야 합니다. 일직선 배치는 이 모델의 검토 범위에서 제외합니다.',false)+'</div>';
+ }
+ const scale=124/(g.r/2),at=a=>[150+a.x*scale,150+a.y*scale];
+ const node=(a,pitch)=>circle(at(a),scale*(a.r-(pitch?1:0)),a.i?blue:teal,a.i?'#dbe8ff':'#c7f1e7',2);
+ const rim=r=>circle(center,r+6,ink,'none',10)+circle(center,r,slate,'none',1);
+ const single=layoutDouble(g,[0],sign),[ip,op]=single.points;
+ const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f);
+ // 20° involute flanks for the introductory sketch. Roots are schematic.
+ const geared=Math.min(g.z,...g.p)>=17&&g.r<=180&&g.r>=40;
+ function outline(o,z,theta,c,fill,inward=false){
+   const R=z/2,base=R*Math.cos(pi/9),step=2*pi/z;
+   const rootR=R+(inward?1.25:-1.25),tip=R+(inward?-1:1);
+   const inv=r=>{const t=Math.acos(Math.min(1,base/r));return Math.tan(t)-t};
+   const half=r=>step/4+(inward?-1:1)*(inv(R)-inv(r));
+   const pts=[];
+   function pt(r,t){pts.push((o[0]+r*scale*Math.cos(t)).toFixed(2)+','+(o[1]+r*scale*Math.sin(t)).toFixed(2))}
+   for(let j=0;j<z;j++){
+     const t=theta+j*step;
+     for(const side of [-1,1])for(let k=0;k<=6;k++){
+       const r=rootR+(tip-rootR)*(side===1?6-k:k)/6;
+       pt(r,t+side*half(r));
+     }
+   }
+   return '<path d="M'+pts.join('L')+'Z'+(inward?'M12 150a138 138 0 1 0 276 0a138 138 0 1 0 -276 0Z':'')+'" fill-rule="evenodd" stroke-linejoin="round" stroke-width="1" stroke="'+c+'" fill="'+fill+'"/>';
+ }
+ const [P,Q]=g.p,axis=Math.atan2(op.y-ip.y,op.x-ip.x),radial=Math.atan2(op.y,op.x);
+ const opPhase=axis+pi+((axis-pi/2)*P-pi)/Q;
+ const ringPhase=radial-((radial-opPhase)*Q+pi)/g.r;
+ let mesh=geared?outline(center,g.r,ringPhase,ink,'#35526b',true)+
+   outline(center,g.z,-pi/2+pi/g.z,gold,'#ffe3a6')+
+   outline(at(ip),P,pi/2,teal,'#c7f1e7')+outline(at(op),Q,opPhase,blue,'#dbe8ff')+
+   [[ip,P],[op,Q],[sun,g.z],[ring,g.r]].map(([m,z])=>circle(at(m),z*scale/2,slate,'none',.85,'stroke-dasharray="3 3"')).join(''):
+   rim(124)+circle(center,g.z*scale/2,gold,'#ffe3a6')+node(ip,true)+node(op,true);
+ mesh+=label(center,'선',gold)+label(at(ip),'IP',teal)+label(at(op),'OP',blue)+label([150,254],'링',ink);
+ mesh+=badge(mix(center,at(ip),g.z/(g.z+g.p[0])),1,ink)+badge(mix(at(ip),at(op),g.p[0]/(g.p[0]+g.p[1])),2,ink)+badge(point(124,sign*d.alpha),3,ink);
+ const color=gap<=1e-9?red:teal;
+ let plan=rim(ring.r*scale)+circle(center,sun.r*scale,gold,'#ffe3a6');
+ for(const a of points)plan+=node(a,false);
+ const [a,b]=pair;
+ const ends=(a,b,dir=1)=>{
+   const A=at(a),B=at(b),dist=Math.hypot(B[0]-A[0],B[1]-A[1]);
+   return dist>1e-8?mix(A,B,dir*a.r*scale/dist):A;
+ };
+ const u=ends(a,b,b===ring?-1:1),v=ends(b,a);
+ for(const m of pair)plan+=circle(at(m),m.r*scale,color,'none',3);
+ plan+=line(u,v,color,5)+circle(mix(u,v,.5),10,color,'none',3)+circle(mix(u,v,.5),3,'white',color);
+ for(const m of points)if(m.r*scale>16&&g.n<7)plan+=label(at(m),m.name,m.i?blue:teal,12);
+ const K=pos.K,angles=pos.a.map(x=>(x-pos.a[0])*pi/180);
+ const match=t=>abs(t*K/(2*pi)-Math.round(t*K/(2*pi)))<1e-6;
+ const fit=angles.every(match);
+ let dial=circle(center,108,'#dde6ef','#f4f8fc',1);
+ for(let j=0;j<K;j++)dial+=line(point(110,j*2*pi/K),point(119,j*2*pi/K),slate,K>180?1:2);
+ angles.forEach((t,i)=>{
+   const c=match(t)?teal:red;
+   dial+=line(point(74,t),point(123,t),c,3)+badge(point(129,t),i+1,c);
+ });
+ dial+=label([150,130],'조립 가능 위치',slate,14)+label([150,158],K+'곳',ink,25)+label([150,182],fmt(360/K,2)+'° 간격',ink,14);
+ const missed=angles.map((t,i)=>match(t)?null:(i+1)+'번').filter(Boolean);
+ const message=gap< -1e-9?'겹침':gap<=1e-9?'접촉':'여유';
+ return shell+'<div class="dgGrid">'+
+ panel('01','한 쌍은 어디서 맞물릴까요?',mesh,'① 선 → IP　② IP → OP　③ OP → 링','안쪽 피니언(IP)은 선기어와, 바깥쪽 피니언(OP)은 링기어와 맞물립니다. 번호는 피치원이 닿는 세 지점입니다.',true)+
+ panel('02','옆 기어와 부딪힐까요?',plan,a.name+' ↔ '+b.name+' · '+message+' '+fmt(abs(gap),3)+' mₜ','작은 원은 서로 맞물리지 않는 기어가 가장 가까운 곳입니다. '+(gap<=1e-9?'이끝원 여유가 없습니다. 잇수나 쌍 수를 검토하세요.':'이끝원 사이에 공간이 있습니다.'),gap>1e-9)+
+ panel('03','잇니가 제자리에 들어갈까요?',dial,fit?'모든 쌍의 조립 각도 일치':'조립 각도 불일치', (fit?'각 쌍의 위치가 모두 눈금에 맞습니다.':missed.join('·')+' 쌍이 눈금을 벗어납니다.')+' 1번 쌍을 기준으로 숫자는 각 쌍의 위치, 눈금은 조립 가능한 각도입니다.',fit)+'</div>'+
+ '<div class="dgFoot">첫 그림은 피치원 기준의 설명용 모식도입니다. 둘째 그림은 이끝원으로 비교합니다. mₜ는 횡모듈 한 단위입니다. 공통 모듈·무전위·같은 평면을 가정하며 실제 치형 간섭과 축방향 단차는 별도 확인이 필요합니다.</div></div>';
 }
 function pinMoment(g,tin,phi,sign){
  // Positive tangential direction CCW. IP reference radial axis. OP clockwise for sign +1.
@@ -898,7 +984,7 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V6.7</h1>'+setup+stats()+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V6.7</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
@@ -925,6 +1011,7 @@ function draw(){
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
  if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　P3 '+fmt(p3*s.rpm,1)+' rpm'+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+['P–M','M–T','O–D'].filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
+ if(s.mode===3&&[0,1].includes(s.tab))html+=doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1);
  html+='<div class="nvWorkspace'+(s.tab===0?'':' nvCompact')+'">'+rail()+'<div class="nvResults">'+stats();
  root.innerHTML=html+[kine,geometry,phase,side,spectrum,camp,tracking,compare,modal][s.tab]()+note('이론 계산 · 출력축은 변속기 출력 기준입니다. CSV에는 현 모델의 전 단수 계산값을 저장합니다.')+'</div></div>';
  if(s.tab===8)animateModes();

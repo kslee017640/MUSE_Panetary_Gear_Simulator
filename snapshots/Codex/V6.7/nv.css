@@ -198,3 +198,15 @@
 @container (min-width: 780px){#nvLab .nvModes{grid-template-columns:repeat(var(--count),minmax(0,1fr))}#nvLab .nvModes article{padding:8px 3px}#nvLab .nvModes strong{font-size:14px}}
 @container (min-width: 500px) and (max-width: 779px){#nvLab .nvModes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #nvLab .nvWater>svg{touch-action:none;cursor:grab;user-select:none} #nvLab .nvWater>svg:active{cursor:grabbing}
+#nvLab .dg67{background:#e8eff5;color:#183852;border-radius:18px;padding:15px;margin:16px 0;container-type:inline-size}
+#nvLab .dgTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 3px 12px}
+#nvLab .dgTitle b{font-size:19px}
+#nvLab .dgGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#nvLab .dg67 figure{background:white;border-radius:13px;margin:0;padding:14px;min-width:0;overflow-wrap:anywhere}
+#nvLab .dg67 h4{color:#183852;margin:0;font-size:16px}
+#nvLab .dg67 h4 span{color:#007567;margin-right:8px;font-size:14px}
+#nvLab .dg67 svg{display:block;width:100%;max-width:330px;height:auto;margin:6px auto}
+#nvLab .dg67 figcaption{color:#3f566a;border-top:1px solid #dce6ef;padding-top:9px;line-height:1.65;word-break:keep-all}
+#nvLab .dg67 strong{font-size:16px;display:block;margin-bottom:5px}
+#nvLab .dgFoot{margin:12px 3px 0;color:#41596d;font-size:13px}
+@container(max-width:870px){#nvLab .dgGrid{grid-template-columns:1fr}}
