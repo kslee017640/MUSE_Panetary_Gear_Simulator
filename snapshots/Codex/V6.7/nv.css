@@ -210,3 +210,9 @@
 #nvLab .dg67 strong{font-size:16px;display:block;margin-bottom:5px}
 #nvLab .dgFoot{margin:12px 3px 0;color:#41596d;font-size:13px}
 @container(max-width:870px){#nvLab .dgGrid{grid-template-columns:1fr}}
+#nvLab .ph67 .nvBar button{background:white;color:#173750;border-color:#a9bdce}
+#nvLab .ph67 .nvBar button[aria-pressed=true]{background:#104970;color:white}
+#nvLab .ph67 details{color:#173750;background:white;padding:10px;border-radius:10px;margin-top:12px}
+#nvLab .ph67 summary{font-weight:700;cursor:pointer}
+#nvLab .ph67 table *{color:#173750;background:white}
+#nvLab .ph67 p{color:#173750}

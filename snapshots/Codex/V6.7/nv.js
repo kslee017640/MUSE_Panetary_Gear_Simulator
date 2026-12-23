@@ -80,8 +80,8 @@ function model(src){
  if(!arr.every(x=>Number.isInteger(x)&&x>0&&x<=500)||n>12||r<=z||r<=p.at(-1))return [];
  return [standalone(z,p,r,n,s.op)];
 }
-function positions(g,i){
- const key=[s.mode,i,g.n].join('-'),p=s.edits[key]||{a:seq(g.n).map(j=>360*j/g.n),w:seq(g.n).map(()=>1)};
+function positions(g,i,edits=s.edits){
+ const key=[s.mode,i,g.n].join('-'),p=edits[key]||{a:seq(g.n).map(j=>360*j/g.n),w:seq(g.n).map(()=>1)};
  const sum=p.w.reduce((a,b)=>a+b,0),K=g.r+(g.p.length===1?g.z:-g.z);
  const ok=p.a.length===g.n&&p.w.length===g.n&&!angleIssue(p.a)&&p.w.every(x=>x>=0)&&sum>0;
  const fits=k=>p.a.every(x=>abs(k*(x-p.a[0])/360-Math.round(k*(x-p.a[0])/360))<1e-6);
@@ -315,18 +315,92 @@ function kine(){
 function picker(){
  return bar(pg.map((g,i)=>button('q',i,g.name,i===s.q)).join(''));
 }
+// Reference cases use independent inputs. They must never overwrite a design.
+const photo67=[
+ {z:29,n:3,hz:[991.71,1638.34,2446.02,2837.69,3562]},
+ {z:30,n:3,hz:[1002,1638.34,2462.08,2837.69,3623.08]},
+ {z:30,n:4,hz:[1064,1638.34,2519.70,2837.69,3968.46]}
+];
+let photoIndex=-1;
+function guideData(index){
+ const ref=photo67[index];
+ const g=ref?standalone(ref.z,[23,23],ref.z+60,ref.n,0).sets[0]:choice;
+ const pos=positions(g,s.q,ref?{}:s.edits);
+ const hold=ref?1:combos[s.op][1];
+ const params=ref?{...Object.fromEntries(Object.entries(modalFields).map(([k,v])=>[k,v[1]])),ref:true}:modalParams();
+ let modes=[];
+ try{modes=modalSolve(g,params,hold,!ref&&scaledRadius()).groups.filter(o=>o.hz>0)}catch{}
+ const m=abs(g.m),rpm=ref?600:s.rpm;
+ const sb=bands(g,s.q,pos).filter(a=>a[3]==='통과 변조');
+ const near=sign=>sb.filter(a=>(a[2]-m)*sign>1e-7).sort((a,b)=>abs(a[2]-m)-abs(b[2]-m))[0];
+ return {ref,g,pos,modes,m,rpm,low:near(-1),high:near(1)};
+}
+function phaseGuide(index){
+ const {ref,g,pos,modes,m,rpm,low,high}=guideData(index);
+ const controls=bar(button('photo',-1,'현재 설계',!ref)+photo67.map(({z,n},i)=>button('photo',i,z+' / '+(z+60)+'T · '+n+'쌍',i===index)).join(''));
+ const header='<div class="dg67 ph67"><div class="dgTitle"><b>그림으로 보는 기어 진동</b><span>'+(ref?'사진 예시 · 선 입력 · 링 고정 · IP / OP 각 23T':'현재 설계 · '+teeth(g)+' · '+g.n+'쌍')+'</span></div>'+controls;
+ const message=ref?'예시만 전환합니다. 아래 설계 입력과 계산 결과는 유지됩니다.':'현재 잇수와 위상·분담 설정을 반영합니다.';
+ if(!pos.fit||!m)return header+note(!pos.fit?'조립 각도가 맞지 않아 위상 합산을 보류합니다. 각도와 잇수를 확인하세요.':'상대 회전이 없어 치합 주파수가 0입니다.')+'</div>';
+ const ink='#173750',green='#007566',blue='#245bb7',red='#b6491d',gray='#667b90';
+ const text=(x,y,t,c=ink,n=13,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" fill="'+c+'" font-weight="650" text-anchor="'+anchor+'">'+t+'</text>';
+ const seg=(x,y,a,b,c,w=1,d='none')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" stroke-linecap="round"/>';
+ const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="white" stroke-width="1.5" fill="'+c+'"/>';
+ const fig=(n,t,a,b,c)=>'<figure><h4><span>0'+n+'</span>'+t+'</h4><svg viewBox="0 0 320 235" role="img" aria-label="'+t+' · '+b+'">'+a+'</svg><figcaption><strong style="color:'+green+'">'+b+'</strong>'+c+'</figcaption></figure>';
+ const H=pos.H(g.z,1),off=H<1e-8,co=H>1-1e-8;
+ const arrow=(x,y,deg,len,c)=>'<g transform="translate('+x+' '+y+') rotate('+(-deg)+')">'+seg(-len/2,0,len/2-5,0,c,3)+'<path d="M'+len/2+' 0l-10 -6v12Z" fill="'+c+'"/></g>';
+ let ph='';
+ const cols=Math.min(4,g.n),nr=Math.ceil(g.n/cols),height=142/nr;
+ pos.a.forEach((a,i)=>{
+  const x=160+(i%cols-(cols-1)/2)*76,y=height*(Math.floor(i/cols)+.5)-3;
+  const ang=((a-pos.a[0])*g.z%360+360)%360;
+  const r=Math.min(29,height*.31);
+  ph+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#edf4fb" stroke="#bed2e3"/>';
+  ph+=arrow(x,y,ang,r*1.52,blue)+text(x,y+r+14,'P'+(i+1)+' · '+fmt(ang,0)+'°',ink,11);
+ });
+ ph+=seg(18,147,302,147,'#d8e5ee')+text(160,169,'선기어 위상 합성계수 |H|',gray);
+ for(let i=1;i<=3;i++){
+  const v=pos.H(g.z,i),x=60+100*(i-1);
+  ph+=text(x,191,i+'×',ink)+text(x,214,fmt(v,2),i===1?blue:green,18);
+ }
+ const left=fig(1,'왜 더해지거나 사라질까요?',ph,off?'1배 성분이 상쇄됩니다':co?'1배 성분이 더해집니다':'1배 성분이 일부 남습니다',
+ '화살표는 첫 번째 쌍 기준의 치합 위상입니다. 같은 방향은 더해지고, 균등한 세 화살표가 120°씩 벌어지거나 크기가 같은 두 화살표가 반대면 상쇄됩니다. 0은 상쇄, 1은 동위상입니다.');
+ const center=text(160,23,'입력축 기준 · '+fmt(rpm,0)+' rpm',gray);
+ let sp=center+seg(15,158,305,158,gray)+seg(160,45,160,158,'#b5c9da',2,'4 5');
+ const span=Math.max(low?m-low[2]:0,high?high[2]-m:0,.000001);
+ for(const [v,h,c,name] of [[low?.[2],low?.[4],blue,'하측'],[m,pos.H(g.r,1),green,'치합'],[high?.[2],high?.[4],blue,'상측']]){
+  if(!finite(v))continue;
+  const x=160+122*(v-m)/span,y=158-95*h;
+  sp+=seg(x,158,x,y,c,4)+dot(x,y,c,6)+text(x,y-13,fmt(h,2),c)+text(x,180,fmt(v,2)+'차',c,12)+text(x,200,fmt(v*rpm/60,1)+' Hz',ink,11)+text(x,221,name,gray);
+ }
+ const middle=fig(2,'어느 차수에 나타날까요?',sp,'기어 맞물림 주파수 '+fmt(m*rpm/60,1)+' Hz',
+ '중앙이 기본 치합 성분입니다. 양옆은 캐리어 회전으로 생길 수 있는 가장 가까운 측대역입니다. 높이는 링 기준 위상계수이며 실제 진폭과 다릅니다.');
+ const xmax=ref?4000:Math.max(1,s.max),ymax=Math.max(100,m*xmax/60,...modes.map(o=>o.hz))*1.13;
+ const X=x=>36+260*x/xmax,Y=y=>188-151*y/ymax;
+ let cp=text(160,20,'1× 치합 주파수와 고유진동수',gray)+seg(36,31,36,188,gray)+seg(36,188,298,188,gray)+text(13,33,'Hz',gray,11)+text(36,207,'0')+text(298,207,fmt(xmax,0),ink,12,'end')+text(160,225,'입력 회전수 (rpm)',gray);
+ let hits=[];
+ for(const o of modes){
+  const r=o.hz*60/m,y=Y(o.hz);
+  cp+=seg(36,y,296,y,'#a9bdce',1,'4 4')+text(32,y+4,fmt(o.hz,0),gray,10,'end');
+  if(r<=xmax)hits.push([r,y]);
+ }
+ cp+=seg(36,188,296,Y(xmax*m/60),green,3);
+ hits.forEach(([r,y])=>{cp+=dot(X(r),y,red)+text(X(r)-8,y-7,fmt(r,0),red,12,'end')});
+ const right=fig(3,'어떤 회전수를 확인할까요?',cp,modes.length?'교차 후보 '+hits.length+'곳':'모드 계산 보류',
+ '초록선이 가로 점선과 만나는 지점입니다. 주황색 숫자는 입력 rpm입니다. 실제 공진 크기는 가진력과 감쇠, 모드에 따라 달라집니다.');
+ const compare=ref&&modes.length===ref.hz.length?'<details><summary>사진과 고유진동수 비교 · 5개 모드</summary>'+tb(['모드','사진 (Hz)','계산 (Hz)','차이 (Hz)'],modes.map((o,i)=>[o.title,ref.hz[i],fmt(o.hz,2),fmt(o.hz-ref.hz[i],2)]))+'사진에 표시된 자릿수로 대조했습니다. 동일 자료에 맞춘 모델이므로 실측 검증은 별도로 필요합니다.</details>':'';
+ return header+'<div class="dgGrid">'+left+middle+right+'</div><div class="dgFoot">'+message+' 위상 상쇄는 이상적인 합성 결과이며 개별 기어 진동은 남을 수 있습니다.'+(ref&&index===2?' 이 4쌍 예시는 동일 평면 가정에서 이끝원이 중첩됩니다.':'')+'</div>'+compare+'</div>';
+}
 function phase(){
  const g=choice,p=positions(g,s.q);
  return phaseStrip()+card('피니언 그룹 배치 · 시계 방향',bar('<div>'+p.a.map((v,i)=>bar(input('a'+i,'P'+(i+1)+' 각도 °',v)+input('w'+i,'하중 비중',p.w[i])+(p.ok?fmt(p.w[i]*100/p.sum,1)+'%':''))).join('')+'</div>')+button('reset',0,'등간격 · 균등 분담 복원')+note('NVH 전용 가정입니다. 위치각은 0° 이상 360° 미만이고 최소 간격은 0.000001° 초과입니다. 하중 비중은 합계로 정규화합니다. 메인 설계는 변경하지 않습니다.'))+
  (!p.fit?note('배치 위상 또는 입력값을 확인하십시오. 위상 합산은 보류합니다.'):card('정규화 위상 합성계수 |H|',tb(['기준','1×','2×','3×','4×','5×'],[g.z,g.r,...(g.large?[g.large]:[])].map(z=>[z+'T',...seq(5).map(k=>fmt(p.H(z,k+1)))]))+note('0은 이상적인 스칼라 상쇄, 1은 동위상 합산입니다. 실제 방사소음은 전달경로와 구조 응답에 따라 달라집니다.')+tb(['그룹','선 1×','링 1×'],p.a.map((x,i)=>['P'+(i+1),fmt(x*g.z%360,2)+'°',fmt(x*g.r%360,2)+'°']))));
 }
 // All frequencies here are normalized to the input shaft.
-function bands(g,i){
+function bands(g,i,p=positions(g,i)){
  const rows=[],m=abs(g.m),c=abs(g.c);
  if(!m||g.ext)return rows;
  const push=(name,u,type,h)=>{if(abs(u)>1e-9)rows.push([i,name,abs(u),type,h])};
  const signed=n=>(n>0?'+':'−')+abs(n);
- const p=positions(g,i);
  if(c>1e-9){
  // Fixed observer, rotating carrier. Ring mesh phase advances by Zr*(C-R).
  if(p.fit&&abs(g.c-g.v)>1e-9){
@@ -1011,6 +1085,7 @@ function draw(){
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
  if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　P3 '+fmt(p3*s.rpm,1)+' rpm'+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+['P–M','M–T','O–D'].filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
+ if(s.mode===3&&s.tab===2)html+=phaseGuide(photoIndex);
  if(s.mode===3&&[0,1].includes(s.tab))html+=doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1);
  html+='<div class="nvWorkspace'+(s.tab===0?'':' nvCompact')+'">'+rail()+'<div class="nvResults">'+stats();
  root.innerHTML=html+[kine,geometry,phase,side,spectrum,camp,tracking,compare,modal][s.tab]()+note('이론 계산 · 출력축은 변속기 출력 기준입니다. CSV에는 현 모델의 전 단수 계산값을 저장합니다.')+'</div></div>';
@@ -1019,6 +1094,7 @@ function draw(){
 root.addEventListener('click',e=>{
  const {key,v}=e.target.dataset;if(!key)return;
  if(['phaseFit','calibrated','relative','resOn','hideA','hideB','hideC'].includes(key)){s[key]=+v;draw();return}
+ if(key==='photo'){photoIndex=+v;draw();return}
  if(key==='report'){exportReport();return}
  if(key==='toCompare'){s.tab=6;draw();return}
  if(key==='orbit'){rotateWater(...[[-.22,0],[.22,0],[0,.14],[0,-.14],[0,0,true]][+v]);return}
@@ -1079,7 +1155,7 @@ root.addEventListener('change',e=>{
  draw();
 });
 window.nvLabApp={draw,save:()=>state,read:()=>all,reset(){
- restoreWarning=false;Object.assign(s,JSON.parse(defaults));for(const k of Object.keys(base))delete base[k];
+ photoIndex=-1;restoreWarning=false;Object.assign(s,JSON.parse(defaults));for(const k of Object.keys(base))delete base[k];
  if(!root.parentElement.hidden)requestAnimationFrame(draw);
 }};
 if(!root.parentElement.hidden)draw();
