@@ -46,3 +46,25 @@
     html+='<p class="hint">4AT 입력은 엔진과 P2 합계 460 N·m, P3 감속부는 모터축 350 N·m를 상한으로 둡니다. P3는 변속부 뒤에서 합류합니다. 회전수 충족만으로 최고속과 견인 성능을 보장할 수 없습니다. 0→100 km/h는 상대 비교 대상입니다.</p>';
     box.innerHTML=html;
   }
+  function reviewHEV(perf,miss){
+    if(miss.length)return designReview([['check','차량 성능 계산 보류',miss.join(' · '),'표시된 항목만 확인하세요. 나머지 제원은 기존 가정값을 유지할 수 있습니다.']]);
+    const hints={
+      launch:'1단 총감속비와 타이어 접지 한도를 확인하세요.',
+      grade:'등판 시간 동안 모터 연속 출력과 배터리 잔량을 확인하세요.',
+      accel:'출발 구동력과 변속 중 토크 보상, 배터리 방전 한도를 확인하세요.',
+      overtake:'추월 속도 구간의 사용 단수와 모터 출력 한도를 확인하세요.',
+      vmax:'회전수 제한을 먼저 확인하고 최고속에서 구동력과 주행저항을 비교하세요.',
+      cruise:'순항 기어비와 주행저항을 확인하세요. 목표 회전수 허용 범위는 ±30%입니다.',
+      ev:'EV 목표 속도에서 모터 회전수와 구동력을 확인하세요.',
+      rev:'후진은 엔진 분리 조건입니다. P2·P3 역구동 토크와 접지 한도를 확인하세요.',
+      p2over:'최고속에서 4단 기어비와 최종감속비를 함께 확인하세요.',
+      p3over:'P3 감속비와 최종감속비의 곱을 낮추고 등판 성능을 다시 확인하세요.',
+      nop3launch:'P3 없이 출발 가능한 1단비와 P2 토크를 확인하세요.',
+      nop3grade:'P3 없이 지속 가능한 엔진·P2 연속 출력을 확인하세요.'
+    };
+    const rows=perf.cons.filter(c=>!c.ok).map(c=>[
+      c.key==='p2over'||c.key==='p3over'?'error':'warn','현재 사양 · '+c.label,c.detail,hints[c.key]]);
+    if(!rows.length)rows.push(['pass','현재 사양 · 평가한 성능 조건 충족','현재 입력과 가정값 기준입니다.']);
+    if(!perf.inp.veh.accel100)rows.push(['na','0→100 km/h 목표 시간','목표 시간이 0이므로 필수 판정에서 제외했습니다.']);
+    return designReview(rows);
+  }

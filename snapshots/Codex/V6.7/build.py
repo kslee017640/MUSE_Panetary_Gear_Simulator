@@ -1,6 +1,7 @@
 from pathlib import Path
 html=Path('template.html').read_text()
 import base64
+html=html.replace('</head>','<style>'+Path('diagnostic.css').read_text()+'</style><script>'+Path('diagnostic.js').read_text()+'</script></head>',1)
 html=html.replace('</head>','''<style>
 .radiusHint{font-size:13px;line-height:1.55;display:block;margin:4px 0;overflow-wrap:anywhere}
 .radiusAlert{color:#81300a;background:#ffebd2;padding:9px;border-radius:9px}

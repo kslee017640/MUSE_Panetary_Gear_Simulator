@@ -163,23 +163,28 @@ const hints=[
  '표준 무전위 인벌류트 가정입니다. 미끄럼속도와 치근 하중 지표로 후보를 비교하세요.',
  '같은 운전조건에서 비교하세요. 빈칸은 미정이며 계산 가능한 항목만 표시합니다.'
 ];
-function risks(v,z){
- let list=issues(v).concat(z.axial.fail);
- if(z.axisCross)list.push('디프축과 M 또는 P 축의 중심 거리 부족');
- for(const k of bounds)if(!fits(v,k,z[k]))list.push(k+' 축간거리 범위 이탈');
- if(z.wall < -tol)list.push('하우징 내벽 침범 '+fmt(-z.wall,3)+' mm');
- else if(z.reserve < -tol)list.push('간극 부족 '+fmt(-z.reserve,3)+' mm');
- if(tireRadiusUI.pending(v.r))list.push('동반경 단위를 확인할 때까지 회전수 계산을 보류합니다.');
- if(z.need>v.max)list.push('실제 잇수 기준 P3 '+fmt(z.need)+' rpm이 상한 '+fmt(v.max)+' rpm을 초과합니다. 잇수와 총감속비를 확인하십시오.');
- if(v.g>z.ceiling)list.push('목표비 적용 시 P3 '+fmt(v.g*z.wheel)+' rpm이 상한 '+fmt(v.max)+' rpm을 초과합니다. 현재 최고속에서 총감속비를 '+fmt(Math.floor(z.ceiling*10000)/10000,4)+' 이하로 낮추십시오.');
- 
- if(z.width>v.w+tol||z.height>v.y+tol)list.push('기어 투영 외곽 초과');
- if(v.n>v.max)list.push('검토 rpm이 모터 상한 초과');
- if(v.do<=v.di)list.push('베어링 내·외경 확인');
- if(Math.max(v.n??0,ok(z.need)?z.need:0)>v.lim)list.push('베어링 허용속도 초과');
- if(z.slip.some(t=>t[2]>0))list.push('기초원 이하 물림 가능성');
+function notices(v,z){
+ const list=[];
+ const warn=(t,a)=>list.push(['warn',t,'',a]);
+ for(const t of issues(v))warn(t,'기어 배치에서 최소·최대 거리와 하우징 중심을 확인하세요.');
+ for(const t of z.axial.fail)warn(t,t.includes('포켓')?'포켓 지름과 기어 외경을 비교하세요.':t.includes('치폭')?'맞물리는 두 기어의 축방향 위치를 맞추세요.':'기어의 축방향 위치와 치폭, 하우징 폭을 확인하세요.');
+ if(z.axisCross)warn('디프축과 M 또는 P 축의 중심 거리 부족','배치각을 조절해 축 사이 거리를 늘리세요.');
+ for(const k of bounds)if(!fits(v,k,z[k]))warn(k+' 축간거리 범위 이탈','현재 '+fmt(z[k])+' mm입니다. 해당 기어의 잇수와 모듈을 확인하세요.');
+ if(z.wall < -tol)warn('하우징 내벽 침범 '+fmt(-z.wall,3)+' mm','기어 외경 또는 배치각을 조정하세요.');
+ else if(z.reserve < -tol)warn('간극 부족 '+fmt(-z.reserve,3)+' mm','하우징 내경과 배치 중심을 확인하세요.');
+ if(tireRadiusUI.pending(v.r))list.push(['error','동반경 단위 확인','회전수 계산을 보류합니다.','미터값은 1,000을 곱해 mm로 입력하세요.']);
+ const limit=Math.floor(z.ceiling*10000)/10000;
+ for(const [title,speed,method] of [['목표비 적용 시 P3',v.g*z.wheel,'목표 총감속비를'],['실제 잇수 기준 P3',z.need,'P·T·O·D 잇수를 조정해 총감속비를']]){
+  if(speed>v.max+tol)list.unshift(['warn',title+' 상한 초과',fmt(speed)+' rpm / 상한 '+fmt(v.max)+' rpm (+'+fmt(speed-v.max)+')',method+' '+fmt(limit,4)+' 이하로 낮추세요.',[speed,v.max]]);
+ }
+ if(z.width>v.w+tol||z.height>v.y+tol)warn('기어 투영 외곽 초과','기어 배치의 폭과 높이를 가용 공간과 비교하세요.');
+ if(v.n>v.max)warn('검토 rpm이 모터 상한 초과','고속 회전에서 검토점을 '+fmt(v.max)+' rpm 이하로 설정하세요.');
+ if(v.do<=v.di)list.push(['error','베어링 내·외경 확인','','고속 회전에서 외경을 내경보다 크게 입력하세요.']);
+ if(Math.max(v.n??0,ok(z.need)?z.need:0)>v.lim)warn('베어링 허용속도 초과','허용값 '+fmt(v.lim)+' rpm과 최고속 필요 회전수 및 검토점을 비교하세요.');
+ if(z.slip.some(t=>t[2]>0))warn('기초원 이하 물림 가능성','치면 검토에서 압력각과 잇수 조합을 확인하세요.');
  return list;
 }
+function risks(v,z){return notices(v,z).map(item=>item.slice(1,4).filter(Boolean).join(' · '))}
 const geoKeys=[...names,'m','u','b','j','a','c','e'];
 const gateKeys=['lim','max','bore','cl','zMax','zGap','zStart','w','y','minAxis','bp','bt','bo',...bounds.flatMap(k=>[k+'lo',k+'hi']),...[...names].map(k=>'pk'+k)];
 function metadata(p){
@@ -344,7 +349,7 @@ function results(){
  }
  candidates=[];
  const v=active().values,z=solve(v),s=state.step;
- const bad=risks(v,z);
+ const bad=notices(v,z);
  let out='';
  if(s===0)out=metric([['휠 회전수',z.wheel,'rpm'],['P3 총감속비 상한',z.ceiling,'배',4],['목표비 적용 시',v.g*z.wheel,'rpm'],['필요 P–M 감속비',v.g/v.h,'배',4]])+'<p>먼저 회전수 한계를 확인하세요. 등판·가속 요구와 모터 토크 맵이 있어야 감속비 하한을 정할 수 있습니다.</p>';
  if(s===1)out=layout(v,z);
@@ -360,8 +365,12 @@ function results(){
  out+='<details><summary>세 설계안 입력 비교</summary>'+table(['입력','A','B','C'],Object.entries(defs).map(([k,f])=>[f[1]+' '+f[2],...state.plans.map(p=>p.status[k]?p.values[k]+' '+labels[p.status[k]]:'—')]))+'</details>';
  }
  const deps=[['v','r','max'],[...names,'m','u','b','j','a','c','e','bore','cl','Alo','Ahi','Blo','Bhi','Clo','Chi'],[...names,'n','m','b','u','j','di','do','lim'],['tp','tm','P','M','b','m','al','a','c'],['tp','tm','P','M','b','m','al','a','c','L','x','d','E','ka','kb'],[...names,'m','u','b','j','al','ao','n','tp','tm','bp','bt','bo'],[]][s];
+ if(s===0&&ok(z.ceiling)&&ok(v.g)&&v.g*z.wheel<=v.max+tol){
+  const speed=v.g*z.wheel;
+  bad.push(['pass','목표비 기준 P3 회전수',fmt(speed)+' rpm / 상한 '+fmt(v.max)+' rpm · 여유 '+fmt(Math.max(0,v.max-speed))+' rpm','현재 입력 기준입니다. 실제 잇수와 구동력은 별도로 확인하세요.',[speed,v.max]]);
+ }
  const missing=deps.filter(k=>!ok(v[k])).map(k=>defs[k][1]);
- $('Result').innerHTML=([1,2,6].includes(s)?badge(judge(active(),v,z)):'')+(bad.length?'<p class="cxWarn">'+bad.join(' · ')+'</p>':'')+out+(missing.length?'<p class="cxNeed">추가 입력 · '+missing.join(', ')+'</p>':'')+'<details><summary>계산 근거와 한계</summary>'+guide[s]+'</details>';
+ $('Result').innerHTML=([1,2,6].includes(s)?badge(judge(active(),v,z)):'')+designReview(bad)+out+(missing.length?'<p class="cxNeed">추가 입력 · '+missing.join(', ')+'</p>':'')+'<details><summary>계산 근거와 한계</summary>'+guide[s]+'</details>';
  $('Count').textContent=Object.keys(v).length+' / '+Object.keys(defs).length+' 입력 · 확정 '+Object.values(active().status).filter(x=>x===3).length;
 }
 // Fixed P/O and M→T datum. Explore mounting angles and gear counts jointly.
@@ -514,7 +523,7 @@ root.addEventListener('input',({target:t})=>{
  if(t===$('Note')){active().note=t.value;say('메모 변경 · 저장 전');return}
  if(t.dataset.source){active().sources[t.dataset.source]=t.value;return}const k=t.dataset.k;if(!k)return;
  if(k==='r'&&!tireRadiusUI.show(t,$('Radius'))){
-  $('Result').innerHTML='<p class="cxWarn">타이어 동반경을 mm로 확인할 때까지 회전수 계산을 보류합니다.</p>';
+  $('Result').innerHTML=designReview([['error','동반경 단위 확인','회전수 계산을 보류합니다.','0.370 m라면 370 mm로 변환하세요.']]);
   recent=null;return;
  }
  const p=active(),sel=root.querySelector('[data-st="'+k+'"]');

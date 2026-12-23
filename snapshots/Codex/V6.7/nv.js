@@ -162,6 +162,20 @@ function layoutDouble(g,angles,sign){
  return {d,points,mins,gap,pair,sun,ring};
 }
 function clearances(g,angles,sign){return layoutDouble(g,angles,sign).mins||[]}
+function assemblyReview(g,pos,sign){
+ const {d,gap,pair}=layoutDouble(g,pos.a,sign);
+ if(!d.valid)return designReview([['error','세 중심을 삼각형으로 배치할 수 없습니다.','현재 잇수에서는 중심거리 조건이 맞지 않습니다.','조립·헌팅에서 IP와 OP 잇수 후보를 확인하세요. 일직선 배치는 별도 검토가 필요합니다.']]);
+ const rows=[];
+ if(!pos.fit||gap<=1e-9){
+   // Test only the two named conditions. Custom positions and weights stay intact.
+   const counts=seq(11).map(i=>i+2).filter(n=>pos.K%n===0&&layoutDouble(g,seq(n).map(i=>360*i/n),sign).gap>1e-9);
+   const suggestion=counts.length?'같은 잇수의 등간격 후보 · '+counts.map(n=>n+'쌍').join(' / ')+' (각도·간극 기준)':'2~12쌍에서 두 조건을 만족하는 등간격 후보가 없습니다. 잇수 조합을 바꿔 보세요.';
+   if(!pos.fit)rows.push(['error','현재 위치각으로 조립 불가','첫 쌍 기준 '+fmt(360/pos.K,3)+'°의 정수배 위치가 필요합니다.','위상·분담에서 각도를 확인하세요. '+suggestion]);
+   if(gap<=1e-9)rows.push(['warn',pair.map(m=>m.name).join(' ↔ ')+' 이끝원 '+(gap< -1e-9?'중첩':'접촉'),'동일 평면 가정 · 최소 간극 '+fmt(gap,3)+' mₜ',pos.fit?suggestion:'축방향 단차와 실제 치형도 확인하세요.']);
+ }else rows.push(['pass','조립 각도와 이끝원 간극 충족','최소 간극 '+fmt(gap,3)+' mₜ · 동일 평면 기준']);
+ if(!d.betaOK)rows.push(['warn','안쪽 피니언의 중심각이 90°를 넘습니다.','β = '+fmt(d.beta*180/pi,1)+'°','조립·헌팅에서 배치 선별 조건을 확인하세요.']);
+ return designReview(rows);
+}
 function doubleGuide(g,pos,sign){
  const {d,points,ring,sun,gap,pair}=layoutDouble(g,pos.a,sign);
  const ink='#183852',teal='#007567',blue='#2456ad',gold='#945609',red='#bf3026',slate='#677d92';
@@ -1086,7 +1100,11 @@ function draw(){
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
  if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　P3 '+fmt(p3*s.rpm,1)+' rpm'+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+['P–M','M–T','O–D'].filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
  if(s.mode===3&&s.tab===2)html+=phaseGuide(photoIndex);
- if(s.mode===3&&[0,1].includes(s.tab))html+=doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1);
+ if(s.mode===3&&[0,1,2].includes(s.tab)){
+   const pos=positions(choice,s.q),sign=s.mirror?-1:1;
+   html+=assemblyReview(choice,pos,sign);
+   if(s.tab!==2)html+=doubleGuide(choice,pos,sign);
+ }
  html+='<div class="nvWorkspace'+(s.tab===0?'':' nvCompact')+'">'+rail()+'<div class="nvResults">'+stats();
  root.innerHTML=html+[kine,geometry,phase,side,spectrum,camp,tracking,compare,modal][s.tab]()+note('이론 계산 · 출력축은 변속기 출력 기준입니다. CSV에는 현 모델의 전 단수 계산값을 저장합니다.')+'</div></div>';
  if(s.tab===8)animateModes();

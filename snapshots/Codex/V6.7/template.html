@@ -6141,6 +6141,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
       <!-- LEVER65 -->
       <div id="hev64" class="v24-details"></div>
       <div id="conceptInputs"></div>
+      <div id="reviewHEV67"></div>
       <div id="conceptResults"></div>
       <div id="conceptV25"></div>
       <p class="hint">연결 구조(기본안): C1→S1, C2→X, B1→X 고정, B2→S2 고정, X=R1=Car2, 출력 O=Car1=R2. 1단 C1+B1 · 2단 C1+B2 · 3단 C1+C2 · 4단 C2+B2. k1=Zr1/Zs1, k2=Zr2/Zs2, i1=1+k1, i2=1+k1/(1+k2), i3=1, i4=k2/(1+k2), i2=1+(i1−1)(1−i4) — 자유도는 2개예요. G=합류축→휠 총 감속비, gp=P3→합류축 감속비(입력속도/출력속도). 전륜은 트랜스퍼×종감속=G로 한 번만 곱하고, 후륜 합류 유성기어 연결이 미정인 동안은 고정 감속비 간략 모델로 표시해요. 7단 지지계수·토크 분배·후진 계수는 4단에 복사하지 않으며, 4단 지지구조가 미정이면 치합 축력까지만 계산하고 지지반력은 미판정으로 남깁니다.</p>
@@ -28844,6 +28845,9 @@ three/build/three.module.js:
     });
     if(!v24ParseCurve(v24.inp.eng.curve).length)
       miss.push("엔진 토크 곡선");
+    for(const [key,label] of [["veh.vmax","최고속도"],["p2.nMax","P2 최고 RPM"],["p3.nMax","P3 최고 RPM"]]){
+      if(Number.isFinite(v24Get(key))&&v24Get(key)<=0)miss.push(label+" 양수 입력");
+    }
     if(!validLeverPair(v24.inp.target))miss.push("1단 > 2, 0.5 < 4단 < 1");
     if(v24.inp.drive.atNm<0||v24.inp.drive.p3Nm<0)miss.push("음수 토크 한도");
     return miss;
@@ -29072,6 +29076,7 @@ three/build/three.module.js:
     if(!miss.length) perf=v24Perf(ctx,cfg,true);
     var tgt=v24.inp.target;
     leverComparison(tgt,cfg);
+    $("reviewHEV67").innerHTML=reviewHEV(perf,miss);
     var html="";
     if(miss.length){
       html+='<div class="opt-stale">⚠ 필수 입력 부족: '+miss.join(", ")+
