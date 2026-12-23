@@ -1,0 +1,21 @@
+#quick68{margin:14px 0;padding:16px;background:#edf4fa;color:#183852;border:1px solid #c9dbe7;border-radius:15px;container-type:inline-size;font-size:14px;line-height:1.6}
+#quick68 h3,#quick68 h4{color:#123956;margin:0 0 6px}
+#quick68 p{color:#375069;margin:8px 0}
+#quick68 button{background:#105d60;color:white;border:none;padding:10px 14px;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}
+#quick68 #q68edit{background:transparent;color:#175487}
+#quick68 .q68cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin-top:14px}
+#quick68 article{padding:14px;background:#fff;border-radius:12px;min-width:0}
+#quick68 h4{font-size:17px}
+#quick68 .q68pair,#quick68 .q68ratios,#quick68 .q68phase{display:flex;text-align:center;justify-content:space-around;gap:3px;align-items:center}
+#quick68 .q68pair>div{width:49%;font-size:13px}
+#quick68 svg{display:block;width:100%;max-width:170px;margin:auto}
+#quick68 .q68ratios{background:#eef3f8;padding:7px;border-radius:8px;font-variant-numeric:tabular-nums}
+#quick68 .q68ratios span:nth-child(2){color:#ac400d}
+#quick68 .q68phase{font-size:12px;margin:5px 0;flex-wrap:wrap}
+#quick68 .q68phase span{padding:2px 5px;border-radius:5px}
+#quick68 .sum{background:#ffebd8;color:#833508}
+#quick68 .cancel{background:#d5f5eb;color:#07584c}
+#quick68 article button{width:100%;margin-top:10px}
+#quick68 summary{cursor:pointer;color:#1e455c;font-weight:bold}
+#quick68 details{background:white;padding:10px;border-radius:8px}
+#quick68 [role=alert]{color:#99380e}

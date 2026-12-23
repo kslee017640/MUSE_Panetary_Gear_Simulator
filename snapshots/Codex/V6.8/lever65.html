@@ -1,0 +1,27 @@
+<section id="ratio67" aria-label="4단 기어비 비교" aria-live="polite"></section>
+<section id="quick68">
+ <h3>4단 잇수 자동 추천</h3>
+ <div id="q68caption"></div>
+ <p>현재 피니언 개수를 유지하고 등간격 배치가 가능한 조합을 비교합니다. 설계값은 바뀌지 않습니다.</p>
+ <button type="button" id="q68run">후보 찾기</button>
+ <button type="button" id="q68edit">목표 조정</button>
+ <div id="q68result" aria-live="polite"></div>
+</section>
+<details class="v24-details" id="lever65">
+ <summary>레버선도　·　1단과 4단을 정하면 왜 2단도 정해질까요?</summary>
+ <div class="lvControls">
+  <label>레버 기준 <select id="lvSource"><option value="actual">현재 잇수</option><option value="target">목표 1단·4단</option><option id="lvPick" value="pick" hidden>추천안</option><option value="demo">직접 조절</option></select></label>
+  <label>표시 <select id="lvView"><option value="both">전체 비교</option><option value="first">1단 · X 고정</option><option value="fourth">4단 · X 입력</option><option value="second">2단 · S₁ 입력</option><option value="third">3단 · 직결</option></select></label>
+  <button type="button" id="lvReset">처음으로</button>
+  <button type="button" id="lvSave">현재 선도 저장 ↓</button>
+ </div>
+ <div class="lvControls" id="lvSliders" hidden>
+  <label>세트 1 · S₁ 위치 <input type="range" id="lv1" min="2.5" max="4.8" step="0.01" value="3.6"></label>
+  <label>세트 2 · S₂ 위치 <input type="range" id="lv4" min="0.58" max="0.83" step="0.001" value="0.75" dir="rtl"></label>
+  <small>설명용 조절이며 설계 입력은 유지됩니다.</small>
+ </div>
+ <div id="lvNumbers" aria-live="polite"></div>
+ <div class="lvPaper"><div id="lvPlot"></div></div>
+ <p class="hint" id="lvNote"></p>
+ <details><summary>공통 레버선도 원본 보기</summary><button type="button" id="lvFile">원본 그림 저장 ↓</button><img id="lvOriginal" alt="1단과 4단의 레버 위치로 결정되는 2단 입력점" src="data:image/svg+xml;base64,INSERT_LEVER_SVG"></details>
+</details>

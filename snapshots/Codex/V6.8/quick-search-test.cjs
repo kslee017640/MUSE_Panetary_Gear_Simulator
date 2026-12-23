@@ -1,0 +1,29 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync('Codex_FWD_V6.8.html','utf8');
+const part=(a,b)=>html.slice(html.indexOf('  function '+a+'('),html.indexOf('  function '+b+'('));
+const search=Function(part('validLeverPair','leverCheck')+part('v24Ratios','v24ParseCurve')+part('quick68Search','quick68Disc')+'return quick68Search')();
+const o={zsMin:24,zsMax:40,zrMin:65,zrMax:120,zpMin:12,n1:4,n2:4,module1Mm:2,module2Mm:2,maxOuterMm:260,minClearM:.1,minBearingSpaceMm:5};
+const t={i1:3.6,i4:.75},fixed={Zs1:30,Zr1:78,Zs2:24,Zr2:72};
+const metric=(s,r)=>({geo:{coaxialOk:true},outer:r*2+10,clrMm:.2,space:6,beta:0});
+const run=(opts={},lock=null)=>search(t,{...o,...opts},lock,metric);
+const res=run();
+assert.equal(res.picks[0].error,0);
+for(const p of res.picks){
+ for(const g of [p.a,p.b]){
+  assert.equal(g.zs+2*g.zp,g.zr);
+  assert.equal((g.zs+g.zr)%g.n,0);
+  assert.ok(g.err<=.020000001);
+ }
+ assert.ok(Math.abs(p.ratios[1]-1-p.a.zr/p.a.zs*p.b.zs/(p.b.zs+p.b.zr))<1e-10);
+}
+const lock=run({},fixed);
+assert.equal(lock.picks.length,1);
+assert.deepEqual(lock.picks[0].a.harmonics,[0,1,0]);
+assert.deepEqual(lock.picks[0].b.harmonics,[1,1,1]);
+assert.ok(run({minClearM:.11}).error);
+assert.ok(run({maxOuterMm:100}).error);
+assert.ok(run({n1:5},fixed).error);
+assert.ok(run({},{...fixed,Zr2:73}).error);
+assert.ok(run({zrMax:1e6}).error);
+assert.ok(search({...t,i4:.5},o,null,metric).error);
+console.log('PASS quick search');
