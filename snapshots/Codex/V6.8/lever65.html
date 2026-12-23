@@ -5,7 +5,15 @@
  <p>현재 피니언 개수를 유지하고 등간격 배치가 가능한 조합을 비교합니다. 설계값은 바뀌지 않습니다.</p>
  <button type="button" id="q68run">후보 찾기</button>
  <button type="button" id="q68edit">목표 조정</button>
- <div id="q68result" aria-live="polite"></div>
+ <details open class="q68files">
+  <summary>설계안 저장 · 불러오기</summary>
+  <input id="q68name" type="text" maxlength="80" placeholder="설계안 이름 (선택)" aria-label="설계안 이름">
+  <button type="button" id="q68save">JSON 저장</button>
+  <button type="button" id="q68load">JSON 불러오기</button>
+  <p>제원, 전륜 A/B/C, 4단 후보와 선택한 안을 한 파일에 저장합니다. 업데이트 전에 저장해 두세요. JSON은 암호화되지 않습니다.</p>
+ </details>
+ <p id="q68msg" role="status"></p>
+ <div id="q68result"  aria-live="polite"></div>
 </section>
 <details class="v24-details" id="lever65">
  <summary>레버선도　·　1단과 4단을 정하면 왜 2단도 정해질까요?</summary>

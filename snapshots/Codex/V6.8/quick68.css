@@ -19,3 +19,8 @@
 #quick68 summary{cursor:pointer;color:#1e455c;font-weight:bold}
 #quick68 details{background:white;padding:10px;border-radius:8px}
 #quick68 [role=alert]{color:#99380e}
+#quick68 .q68files{margin-top:10px}
+#quick68 .q68files input{background:white;color:#17334a;border:1px solid #9aaebb;border-radius:7px;max-width:100%;box-sizing:border-box;padding:10px;font:inherit}
+#quick68 .q68files button,#quick68 .q68files input{margin-top:8px}
+#quick68 [data-save68],#quick68 #q68load{color:#154b75;background:#e5eff9}
+#quick68 #q68msg{overflow-wrap:anywhere;font-weight:bold}

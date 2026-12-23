@@ -546,7 +546,7 @@ root.addEventListener('change',async({target:t})=>{
  say('변경됨 · 저장 전');if(permit())results()
  }
  if(t===$('File')&&t.files.length){
- try{const next=restore(JSON.parse(await t.files[0].text()));if(confirm('현재 A/B/C를 파일의 세 설계안으로 교체할까요?')){state=next;msg='복원 완료 · 결과 재계산';draw()}}
+ try{const next=restore(JSON.parse(await t.files[0].text()));if(confirm('현재 A/B/C를 파일의 세 설계안으로 교체할까요?')){window.cxFwd.load(next)}}
  catch{say('호환되지 않는 파일입니다. 기존 설계안을 유지합니다.')}t.value=''
  }
 });
@@ -578,6 +578,9 @@ root.addEventListener('click',ev=>{
  draw();if(step!=null)root.scrollIntoView({block:'start'})
 });
 try{const o=JSON.parse(document.getElementById('handoff-data').textContent).codex_fwd;if(o?.plans)state=restore(o)}catch{msg='저장본 형식을 확인하세요. 기본 상태로 열었습니다.'}
-window.cxFwd={pack,permit,reset(){state=fresh();msg='';draw()}};
+window.cxFwd={pack,permit,validate:restore,
+ snapshot:()=>({kind:'Codex-FWD',schema:1,...state}),
+ load(next){state=next;recent=null;candidates=[];msg='JSON 복원 완료 · 결과 재계산';draw()},
+ reset(){state=fresh();msg='';draw()}};
 draw()
 })();

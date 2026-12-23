@@ -73,7 +73,7 @@
         '<p class="q68ratios">'+p.ratios.map((v,j)=>'<span>'+(j+1)+'단<br><b>'+fmt(v,3)+'</b></span>').join('')+'</p>'+
         '<p>1·4단 최대 오차 <b>'+fmt(p.error,2)+'%</b><br>최대 링 외경 <b>'+fmt(p.outer,1)+' mm</b><br>최소 간극 <b>'+fmt(Math.min(p.a.gap,p.b.gap),2)+' mm</b></p>'+
         gears.map((g,j)=>'<div class="q68phase">세트 '+(j+1)+g.harmonics.map((v,h)=>'<span class="'+(v?'sum':'cancel')+'">'+(h+1)+'× '+(v?'합산':'상쇄')+'</span>').join('')+'</div>').join('')+
-        '<button type="button" data-preview68="'+i+'">레버선도로 보기</button></article>';
+        '<button type="button" data-preview68="'+i+'">레버선도로 보기</button><button type="button" data-save68="'+i+'">이 안을 선택해 JSON 저장</button></article>';
     }).join('')+'</div><p>그림은 기준원과 링 외경을 같은 축척으로 표시합니다. 합산·상쇄는 균등 하중을 가정한 위상 예측입니다. 잇수는 선 / 피니언 / 링 순서입니다. 같은 후보는 한 장에 묶었습니다.</p>'+info;
   }
   var quick68State=null;
@@ -98,7 +98,7 @@
     $('lvPick').hidden=true;
   }
   function quick68Update(){
-    if(v24VerifyRunning||!$('q68caption'))return;
+    if(checkingDesign68||v24VerifyRunning||!$('q68caption'))return;
     if(quick68State&&quick68State.key!==quick68Key())quick68Reset();
     const o=quick68Config(),t=v24.inp.target;
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
@@ -118,12 +118,17 @@
       $('q68result').innerHTML=quick68Cards(result,o);
     };
     $('q68result').onclick=e=>{
+      if(e.target.dataset.save68!==undefined)return design68Save(+e.target.dataset.save68);
       const idx=e.target.dataset.preview68;if(idx===undefined)return;
       if(!quick68State||quick68State.key!==quick68Key()){quick68Reset();lever65Draw();return}
+      quick68Preview(+idx,true);
+    };
+  }
+  function quick68Preview(idx,scroll){
+      quick68State.selected=idx;
       const p=quick68State.result.picks[idx];
       quick68State.preview={i1:p.ratios[0],i4:p.ratios[3]};
       $('lvPick').hidden=false;$('lvPick').textContent='추천안 · '+p.a.zs+'/'+p.a.zr+' · '+p.b.zs+'/'+p.b.zr;
       $('lvSource').value='pick';$('lvView').value='both';$('lever65').open=true;
-      lever65Draw();$('lever65').scrollIntoView({block:'start'});
-    };
+      lever65Draw();if(scroll)$('lever65').scrollIntoView({block:'start'});
   }
