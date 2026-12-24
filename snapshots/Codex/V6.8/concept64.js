@@ -24,7 +24,7 @@
     var box=$('hev64'); if(!box)return;
     var b=v24.inp,v=Math.abs(v24.chartSpeed);
     var html='<h3 class="sheet-h">P2 + P3　4단 HEV · 제안 사양 비교</h3>'+
-      '<p class="hint">GVW 3,000 kg · 동반경 0.37 m · 210 km/h · P3 → 합류축 3.14 · 견인 시에만 5,000 lb 추가<br>'+
+      '<p class="hint">GVW 3,000 kg · 동반경 0.37 m · 210 km/h · 전륜 P3 → 아이들 I → M 합성 3.14 · 견인 시에만 5,000 lb 추가<br>'+
       'P2 264 N·m / 54 kW / 6,600 rpm　·　P3 350 N·m / 80 kW / 19,000 rpm</p>'+
       '<div class="v24-actions"><button type="button" data-v24-act="hev3759">FGR 3.759 적용</button>'+
       '<button type="button" data-v24-act="hev3510">FGR 3.510 적용</button>'+

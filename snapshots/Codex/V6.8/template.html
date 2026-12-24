@@ -5231,7 +5231,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
     <p class="hint" style="margin-top:0" id="hybFlow"></p>
     <div class="hyb-type" id="hybType" role="group" aria-label="구동 타입 선택">
       <button type="button" data-drive="rwd" aria-pressed="false">후륜 타입 (RWD · P3 유성감속)<span>4단 출력축이 P3를 관통해 합류 유성기어에서 만남</span></button>
-      <button type="button" data-drive="fwd" aria-pressed="true">전륜 타입 (FWD · 트랜스퍼 외접감속)<span>P3 외접기어가 트랜스퍼 드라이브에 물려 합류</span></button>
+      <button type="button" data-drive="fwd" aria-pressed="true">전륜 직결 참고 모델 (아이들 제외)<span>P3 외접기어가 트랜스퍼 드라이브에 물려 합류</span></button>
     </div>
 
     <p class="hint" style="margin-top:10px">운전 조건은 표에 숫자로 직접 입력 — 상·하한 없음 · 입력 즉시 구성도·결과 표·반력·스트레스 연동</p>
@@ -5514,7 +5514,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
                JS(renderForce)가 표의 부호와 일치하게 그린다. -->
           <g id="fwdForceLayer"></g>
         </svg>
-        <figcaption><b>전륜 타입 — 평행축 3축 배치</b><p id="capFwd">P3 피니언이 3.00:1로 감속해 트랜스퍼 드라이브에 합류 · 트랜스퍼 1.20:1 → 드리븐=아웃풋 동축 → 디프기어 3.00:1.</p></figcaption>
+        <figcaption><b>전륜 직결 참고 모델 · 아이들 제외</b><p id="capFwd">P3 피니언이 3.00:1로 감속해 트랜스퍼 드라이브에 합류 · 트랜스퍼 1.20:1 → 드리븐=아웃풋 동축 → 디프기어 3.00:1.</p></figcaption>
       </figure>
     </div>
 
@@ -5528,7 +5528,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
     <p class="detail-summary" id="forceSummary">축별 반력 Fx·Fy·Fz와 합력 — 펼치면 기어별 헬릭스 각 입력 표와 맞물림별 Ft·Fr·Fa 표</p>
     <div class="detail-body" id="forceBody" hidden>
     <div class="chip-row" aria-label="반력 범례">
-      <span class="legend-chip">전륜 외접 3개 맞물림 기준</span>
+      <span class="legend-chip">아이들 제외 · 전륜 외접 3개 맞물림 기준</span>
       <span class="legend-chip">좌표계 X → 가로 · Y ↑ 세로 · Z ⊙ 축방향 화면 밖 (기본 배치에서는 X=접선 · Y=중심선)</span>
       <span class="legend-chip"><i class="sw" style="background:var(--fx)"></i>Fx 파랑 가로 화살표</span>
       <span class="legend-chip"><i class="sw" style="background:var(--fy)"></i>Fy 초록 세로 화살표</span>
@@ -5633,7 +5633,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
     <p class="detail-summary" id="stressSummary">기어별 벤딩응력·맞물림별 면압과 안전율 — 펼치면 기어별 치제원 입력 표와 결과</p>
     <div class="detail-body" id="stressBodyWrap" hidden>
     <div class="chip-row" aria-label="스트레스 범례">
-      <span class="legend-chip">전륜 외접 3개 맞물림 · 현재 단수·동시 토크 기준</span>
+      <span class="legend-chip">아이들 제외 · 전륜 외접 3개 맞물림 · 현재 단수·동시 토크 기준</span>
       <span class="legend-chip">β는 기어별 입력 (반력 패널 표와 동기화) · LH/RH는 반력 패널 방향 토글</span>
       <span class="legend-chip" id="stressAllowChip">벤딩 허용 500 MPa · 면압 허용 1,500 MPa</span>
       <span class="legend-chip"><span class="sf-badge sf-bad">SF &lt; 1.00</span> 부족</span>
@@ -5703,7 +5703,7 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
     <p class="detail-summary" id="microSummary">맞물림별 KHβ와 접촉 치폭 — 펼치면 크라우닝·릴리프·오정렬 입력과 하중분포 그래프</p>
     <div class="detail-body" id="microBodyWrap" hidden>
     <div class="chip-row" aria-label="하중분포 범례">
-      <span class="legend-chip">전륜 외접 3개 맞물림 · 현재 토크·치폭·기어별 β 연동</span>
+      <span class="legend-chip">아이들 제외 · 전륜 외접 3개 맞물림 · 현재 토크·치폭·기어별 β 연동</span>
       <span class="legend-chip">오정렬 + = 오른쪽 끝 먼저 접촉 · − = 왼쪽 끝</span>
       <span class="legend-chip" id="microWorstChip">최대 KHβ —</span>
     </div>
@@ -14011,7 +14011,7 @@ three/build/three.module.js:
         "<p><b>좌표계</b>는 구성도 왼쪽 위에 표시한 오른손 좌표계예요. X = 구성도 가로 오른쪽, Y = 구성도 세로 위, Z = 기어 축방향으로 화면 밖이 +입니다. 기본 일렬 배치에서는 X가 접선 방향, Y가 맞물림 중심선 방향과 일치해요. 구성도의 파란 Fx·초록 Fy 화살표와 보라 ⊙/⊗ Fz 배지는 표의 반력 성분 부호와 그대로 일치해요. 축별 표의 값은 그 축 기어들에 작용하는 힘의 합과 반대인 <b>케이스 반력</b>이라, 베어링과 하우징이 받아야 하는 힘입니다. 메인축은 한 기어의 두 맞물림 축력이 항상 반대 부호라 부분 상쇄되고, 중간축은 아웃풋 방향 선정에 따라 상쇄/가산이 갈리므로, 두 축 모두 Fa 기여분과 순 축력·상쇄 여부를 칩으로 따로 보여줘요. 다만 축 양단 베어링 사이의 분담(기어 위치·베어링 간격)은 계산하지 않은 합력 기준이에요.</p>"+
         "<p>토크는 현재 단수와 운전 조건(엔진·P2·P3 토크, 감속비)을 그대로 써요. <b>회생</b>으로 바꾸면 토크 부호가 뒤집혀 접선력과 축력이 반대로 되고, 분리력만 항상 기어를 벌리는 방향으로 남아요. 입력 회전 방향을 뒤집어도(후진 역구동) 접선·축력 부호가 따라 뒤집힙니다. 손실·마찰·동하중 계수는 넣지 않은 정적 힘이에요.</p>"},
     stress:{title:"외접기어 벤딩 · Hertz 스트레스 — 계산식과 가정",
-      body:"<p>전륜 외접 3개 맞물림(① P3 피니언↔드라이브, ② 드라이브↔드리븐, ③ 아웃풋↔디프기어)의 이뿌리 굽힘(벤딩)과 치면 접촉(Hertz 면압)을 ISO 6336 간이식으로 계산해요. 토크는 현재 단수와 운전 조건을 그대로 써서 ①은 P3 토크, ②는 P3 합류 후 드라이브축 총토크, ③은 중간축(드리븐·아웃풋) 토크입니다. 회생·역구동에서는 부호만 바뀌므로 응력은 크기 기준으로 읽으면 돼요.</p>"+
+      body:"<p>아이들 제외 · 전륜 외접 3개 맞물림(① P3 피니언↔드라이브, ② 드라이브↔드리븐, ③ 아웃풋↔디프기어)의 이뿌리 굽힘(벤딩)과 치면 접촉(Hertz 면압)을 ISO 6336 간이식으로 계산해요. 토크는 현재 단수와 운전 조건을 그대로 써서 ①은 P3 토크, ②는 P3 합류 후 드라이브축 총토크, ③은 중간축(드리븐·아웃풋) 토크입니다. 회생·역구동에서는 부호만 바뀌므로 응력은 크기 기준으로 읽으면 돼요.</p>"+
         "<p><b>기어 제원</b>은 입력 표에서 기어마다 법선 모듈 m<sub>n</sub>, 잇수 z, 치폭 b, 법선 압력각 α<sub>n</sub>, 헬릭스 각 β, 전위계수 x를 직접 넣어요. 상·하한은 없고, 트랜스퍼 드라이브는 ①에서 피구동·②에서 구동인 같은 기어라 한 행 제원을 공유합니다. β 칸은 반력 패널 기어별 표와 동기화되고 LH/RH 방향은 반력 패널 토글이 정해요. 피치원 지름은 기어별 β로 d = m<sub>n</sub>·z/cos β 자동 계산되고, 실제 잇수비 u = z<sub>2</sub>/z<sub>1</sub>이 운전 조건 감속비 입력값과 다르면 결과 표에 Δ(%)로 표시해요. 전위 합 x<sub>1</sub>+x<sub>2</sub>가 있으면 인볼류트 함수로 작동 압력각 α<sub>wt</sub>와 작동 중심거리 a<sub>w</sub>·작동 피치원 d<sub>w</sub>를 구하고, 접선력은 F<sub>t</sub> = 2T/d<sub>w1</sub> (구동 기어 토크 기준)로 계산합니다. m<sub>n</sub>·α<sub>n</sub>은 맞물림 쌍 단위로 동기화돼요 — ①②는 드라이브를 공유하므로 피니언·드라이브·드리븐 세 기어가 한 묶음, ③은 아웃풋·디프가 한 묶음이라 한 칸을 바꾸면 묶음 전체가 함께 바뀝니다. |β|는 기어별 입력이라 쌍이 다르면 제원 불일치를 표시하고, β 공통량(겹침비·Z<sub>β</sub> 등)만 평균 β<sub>m</sub>으로 근사합니다. 피치원·가상 잇수·Y<sub>β</sub>는 기어별 β를 그대로 써요.</p>"+
         "<p><b>모듈의 단위가 mm인 이유</b> — 모듈은 m = 피치원 지름 d ÷ 잇수 z 로 정의해요. d는 mm, z는 단위 없는 개수라 모듈 단위도 <b>mm</b>가 됩니다. 이빨 하나의 크기 척도라, 같은 잇수면 모듈이 클수록 기어도 이도 커져요. 원주 피치(이웃 이 사이 거리)는 p = π·m 입니다. 예로 모듈 2.5 · 24T 스퍼기어(β = 0°)면 d = 2.5 × 24 = <b>60 mm</b>예요. 인치계 <b>지름 피치 DP</b>(diametral pitch)는 반대로 DP = z ÷ d(inch)라 단위가 1/inch이고, 모듈의 역수 개념입니다. 환산은 m(mm) = 25.4 ÷ DP 라서 DP 10 ≈ 모듈 2.54예요.</p>"+
         "<p><b>법선(normal) = 수직</b>이라는 뜻이에요. 헬릭스 기어 이빨은 축에 대해 헬릭스 각 β만큼 기울어진 치선(tooth trace)을 따라 나 있는데, 이 치선에 <b>수직인 단면이 법선단면</b>, 축에 수직인 단면(실제 회전·맞물림이 일어나는 평면)이 <b>횡단면</b>입니다. 아래 그림은 피치원통을 펼친 모습이에요.</p>"+
@@ -14055,7 +14055,7 @@ three/build/three.module.js:
         "<p><b>초기 사이징용 간이 계산</b>이에요. 드라이브 기어 제원은 ①②가 공유하지만, 중심거리가 두 맞물림에서 패키징과 맞는지는 따로 봐야 하고, 치형수정(크라우닝·릴리프)·정밀도·하중 스펙트럼·온도·윤활·스커핑까지는 넣지 않았어요. 접선력은 이 패널·반력·마이크로가 작동 피치원 기준으로 같은 값을 공유해요. 반력 패널에서 기준반경 덮어쓰기를 명시적으로 켠 경우에만 반력 F<sub>t</sub>가 갈리며 차이율이 표시됩니다. 잇수비를 운전 조건 감속비와 다르게 넣으면 토크 환산은 운전 조건 입력 감속비 기준 그대로라, Δ 표시를 보고 입력 표 쪽도 맞춰 주는 게 좋아요.</p>"+
         "<p>기본 제원(m<sub>n</sub> 2.5 · b 30 · α<sub>n</sub> 20° · x 0, 잇수 13/39/47/18/54T로 잇수비 3.00·1.21·3.00)은 1단에서 엔진+P2+P3 동시 최대토크를 걸면 안전율이 낮게 나와요. 이는 그 토크 조건에는 기어가 작다는 뜻이라, 모듈·치폭·잇수·전위를 바꿔 가며 어느 조합에서 SF가 1.25를 넘는지 보는 용도로 쓰세요. 단수를 올리거나 토크를 낮추면 같은 제원에서도 안전율이 올라갑니다.</p>"},
     micro:{title:"마이크로지오메트리 · 치폭 하중분포 — 모델과 가정",
-      body:"<p>전륜 외접 3개 맞물림마다 리드 수정(크라우닝·엔드 릴리프), 축 오정렬, 팁 릴리프를 넣고 치폭 방향 하중분포 w(x)와 하중분포계수 <b>KHβ = w<sub>max</sub>/w<sub>mean</sub></b>를 간이 스프링 모델로 계산해요. 토크·유효 치폭·기어별 헬릭스 각 β는 운전 조건 입력 표와 스트레스 패널 치제원을 그대로 연동합니다(겹침비·전달오차의 β는 맞물림 쌍 |β| 평균).</p>"+
+      body:"<p>아이들 제외 · 전륜 외접 3개 맞물림마다 리드 수정(크라우닝·엔드 릴리프), 축 오정렬, 팁 릴리프를 넣고 치폭 방향 하중분포 w(x)와 하중분포계수 <b>KHβ = w<sub>max</sub>/w<sub>mean</sub></b>를 간이 스프링 모델로 계산해요. 토크·유효 치폭·기어별 헬릭스 각 β는 운전 조건 입력 표와 스트레스 패널 치제원을 그대로 연동합니다(겹침비·전달오차의 β는 맞물림 쌍 |β| 평균).</p>"+
         "<p><b>입력</b>은 맞물림별 직접 입력이고 상·하한은 없어요. <b>리드 크라우닝 Cβ</b>(기본 10 µm)는 치폭 중앙이 가장 높고 양끝이 Cβ만큼 낮은 포물선 수정량, <b>엔드 릴리프</b>는 양끝 각각 치폭의 지정 비율(기본 15%) 구간에서 끝으로 갈수록 선형으로 깊어지는 릴리프량, <b>오정렬</b>은 치폭 전체에 걸친 리드 기울기(µm/치폭)예요. 오정렬 부호는 <b>+면 오른쪽 끝이 먼저 닿고</b> −면 왼쪽 끝이 먼저 닿는 방향입니다. 축·베어링·하우징 처짐으로 생기는 기울기는 이 오정렬 값에 합쳐서 넣으면 돼요. <b>팁 릴리프</b>는 전달오차 근사에만 반영되고, <b>맞물림 강성 c<sub>γ</sub></b> 기본 20 N/(mm·µm)은 강 기어의 전형적인 맞물림 강성 가정값입니다.</p>"+
         "<p><b>모델</b> — 치폭을 81개 구간으로 나누고 위치별 초기 간극을 g(x) = 크라우닝 포물선 + 오정렬 선형 + 엔드 릴리프 램프로 정의해요. 두 기어가 강체로 δ만큼 접근하면 각 구간의 선하중은 w(x) = c<sub>γ</sub>·max(δ − g(x), 0)이고, ∫w dx가 접선하중 F<sub>t</sub>와 같아지는 δ를 풀어 분포를 확정합니다. 그래서 크라우닝·오정렬·엔드 릴리프가 모두 0이면 w가 균일해 <b>KHβ = 1</b>이고, 오정렬이 커지면 한쪽으로 몰려 KHβ가 커지고 접촉 치폭이 줄며, 크라우닝을 오정렬에 맞게 키우면 편중이 보상돼 KHβ가 다시 낮아져요(과하면 중앙 집중으로 다시 커집니다). 최대 하중이 한쪽 끝에 있고 반대쪽 끝이 닿지 않으면 <b>한쪽 끝 접촉(edge contact)</b> 경고를 표시해요.</p>"+
         "<p><b>전달오차 TE 근사</b>는 TE ≈ 0.1·δ<sub>t</sub> + 0.5·|δ<sub>t</sub> − 팁 릴리프|/√(ε<sub>α</sub>+ε<sub>β</sub>) (δ<sub>t</sub> = w<sub>mean</sub>/c<sub>γ</sub> 하중 처짐, 단위 µm, peak-to-peak)라는 간이식이에요. 팁 릴리프가 하중 처짐과 비슷할 때 TE가 최소가 되는 경향만 담은 경험적 근사라, 실제 TE는 치형 수정 형상·접촉비 변화·동특성까지 넣은 접촉 해석이 필요합니다.</p>"+
@@ -20539,7 +20539,7 @@ three/build/three.module.js:
       "양쪽 후륜으로 갑니다.");
   }
   /* ================= 외접기어 케이스 반력 벡터 (하우징 강성설계) =================
-     전륜 외접 3개 맞물림의 기어 힘을 벡터로 계산한다.
+     아이들 제외 · 전륜 외접 3개 맞물림의 기어 힘을 벡터로 계산한다.
      좌표계(오른손계, 구성도 왼쪽 위 표시): X = 구성도 가로 오른쪽(접선),
      Y = 구성도 세로 위(맞물림 중심선), Z = 기어 축방향 화면 밖 +.
      맞물림마다 Ft = 2T/d, 기어마다 Fr = Ft·tan αt
@@ -31948,7 +31948,7 @@ three/build/three.module.js:
     var ctx=v24Ctx(v24.inp);
     var ev=v25CurrentExt();
     var miss=v24Missing();
-    var html='<h3 class="sheet-h">통합 설계 (V2.8)</h3>'+v25StageHtml();
+    var html='<h3 class="sheet-h">통합 설계 (V2.8)</h3><p class="hint">④~⑦은 P–M 직접 맞물림 참고 모델입니다. 별도 아이들 I를 포함한 전륜 기어 배치와 치면 검토는 전륜 4속 설계 검토에서 확인하세요.</p>'+v25StageHtml();
     html+=v25Details("v25-sec-heat","② 기어비 탐색 Heatmap",
       "i1–i4 가능 영역",v25HeatHtml(),false);
     html+=v25Details("v25-sec-scenario","후진·피크·SOC 시나리오",
