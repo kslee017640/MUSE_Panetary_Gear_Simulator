@@ -100,6 +100,7 @@
   function quick68Reset(){
     const el=$('q68result');if(!el)return;
     quick68State=null;el.replaceChildren();
+    impact68Draw();
     if($('lvSource').value==='pick')$('lvSource').value='actual';
     $('lvPick').hidden=true;
   }
@@ -111,6 +112,7 @@
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
   }
   function quick68Bind(){
+    impact68Bind();
     $('q68report').onclick=report68Open;
     quick68Reset();
     $('q68edit').onclick=()=>{

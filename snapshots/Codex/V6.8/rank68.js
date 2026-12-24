@@ -36,6 +36,7 @@
 
   function rank68Draw(q,vehicles){
     q.reportVehicles=vehicles;
+    impact68Draw();
     const box=$('rank68');
     if(!box)return;
     const picks=q.result.picks,o=quick68Config();

@@ -9,6 +9,10 @@
     d.design={schema:1,name:$('q68name').value.trim(),fwd:f,
       selected:selected??($('lvSource').value==='pick'?q?.selected:null)??null,
       candidates:picks.map(({a,b,keys})=>({Zs1:a.zs,Zr1:a.zr,Zs2:b.zs,Zr2:b.zr,keys}))};
+    if(impact68Base){
+      d.design.baseline=impact68Base;
+      if(picks.length)d.design.compareIndex=$('impactPick').selectedIndex;
+    }
     return d;
   }
   function design68Save(selected){
@@ -64,6 +68,8 @@
       $('q68result').innerHTML='<p>저장 당시의 후보 · 현재 계산식으로 다시 계산했습니다.</p>'+quick68Cards({picks},o);
       compare68Draw();
       if(ext.selected!=null)quick68Preview(ext.selected,false);
+      const i=ext.compareIndex??ext.selected;
+      if(Number.isInteger(i)&&picks[i]){$('impactPick').selectedIndex=i;impact68Draw()}
     }
     window.cxFwd.load(plan.fwd);
   }
@@ -86,6 +92,7 @@
         const before=structuredClone(design68Snapshot());
         try{design68Apply(d,plan)}
         catch(e){design68Apply(before,design68Check(before));throw e}
+        if(!plan.onlyFwd&&!impact68Base){impact68Base=impact68Read(d.design?.baseline);impact68Draw()}
         design68Message('불러오기 완료 · '+scope+(d.design?' · 후보 '+d.design.candidates.length+'개':''));
       }catch(e){design68Message('불러오기 실패 · '+(e instanceof SyntaxError?'JSON 문법을 확인하세요.':e.message||'파일 형식을 확인하세요.'))}
     };

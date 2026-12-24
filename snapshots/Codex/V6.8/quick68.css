@@ -84,3 +84,19 @@
 #review68 button:first-of-type{background:#0b6964;color:#fff}
 #review68 p{margin:7px 0;font-size:13px;color:#28465b}
 #review68 iframe{border:0;width:100%;flex:1;min-height:0;background:white}
+#impact68 select{background:white;color:#123956;border:1px solid #8baaba;padding:10px;border-radius:7px;font:inherit;max-width:100%}
+#impact68 [hidden]{display:none}
+#impact68 #impactClear{background:#e3edf4;color:#21466a}
+#impactOutput{margin:12px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.impPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}
+.impPair>div{background:#e7eff7;border-left:4px solid #6083ac;padding:10px}
+.impPair>div+div{background:#dcf5ef;border-color:#00766d}
+.impLine{display:grid;grid-template-columns:37% 21% 21% 21%;align-items:center;text-align:right;padding:7px 4px;border-bottom:1px solid #d3e0eb}
+.impLine>:first-child{text-align:left}
+.impHead{background:#e9f2f9}
+.impBars{display:grid;gap:2px;margin:4px 9px 0 0}
+.impBars i{height:4px;background:#6083ac;border-radius:3px}
+.impBars i+i{background:#00766d}
+#impact68 .gain{color:#00695d}
+#impact68 .loss{color:#ac400c}
+@container(max-width:480px){.impLine{font-size:12px;padding:6px 0}}

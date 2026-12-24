@@ -2166,6 +2166,22 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
 #review68 button:first-of-type{background:#0b6964;color:#fff}
 #review68 p{margin:7px 0;font-size:13px;color:#28465b}
 #review68 iframe{border:0;width:100%;flex:1;min-height:0;background:white}
+#impact68 select{background:white;color:#123956;border:1px solid #8baaba;padding:10px;border-radius:7px;font:inherit;max-width:100%}
+#impact68 [hidden]{display:none}
+#impact68 #impactClear{background:#e3edf4;color:#21466a}
+#impactOutput{margin:12px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.impPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}
+.impPair>div{background:#e7eff7;border-left:4px solid #6083ac;padding:10px}
+.impPair>div+div{background:#dcf5ef;border-color:#00766d}
+.impLine{display:grid;grid-template-columns:37% 21% 21% 21%;align-items:center;text-align:right;padding:7px 4px;border-bottom:1px solid #d3e0eb}
+.impLine>:first-child{text-align:left}
+.impHead{background:#e9f2f9}
+.impBars{display:grid;gap:2px;margin:4px 9px 0 0}
+.impBars i{height:4px;background:#6083ac;border-radius:3px}
+.impBars i+i{background:#00766d}
+#impact68 .gain{color:#00695d}
+#impact68 .loss{color:#ac400c}
+@container(max-width:480px){.impLine{font-size:12px;padding:6px 0}}
 </style><style>.drPanel{margin:12px 0;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
 .drPanel .drItem{--dr:#126752;--bg:#e1f6ef;background:var(--bg);border-left:4px solid var(--dr);color:#193446;padding:12px 14px;border-radius:9px;margin:7px 0}
 .drPanel [data-level=error]{--dr:#a02b26;--bg:#fff0ed}
@@ -6575,6 +6591,11 @@ window.tireRadiusUI=(()=>{
   <p>제원, 전륜 A/B/C, 4단 후보와 선택한 안을 한 파일에 저장합니다. 업데이트 전에 저장해 두세요. JSON은 암호화되지 않습니다.</p>
  </details>
  <p id="q68msg" role="status"></p>
+ <details class="q68files" id="impact68"><summary>설계 변경 전후 비교</summary>
+  <select id="impactPick" aria-label="비교할 현재 후보"></select> <button type="button" id="impactSet">후보 찾기</button> <button type="button" id="impactClear" hidden>기준 해제</button>
+  <div id="impactOutput" aria-live="polite"></div>
+  <small>기준안은 JSON에 함께 저장됩니다. 다른 파일을 열 때는 현재 기준안을 유지합니다. 파일 속 기준을 쓰려면 먼저 기준을 해제하세요.</small>
+ </details>
  <div id="q68result"  aria-live="polite"></div>
 </section>
 <details class="v24-details" id="lever65">
@@ -28466,6 +28487,82 @@ three/build/three.module.js:
      사용자가 선택한 항목만 초기 탐색 범위로 가져온다.
      현재 38/102·42/114, 목표 기어비, 모듈, P2/P3, FDR, 피니언
      개수는 예시/회귀 기준이며 확정값이 아니다. */
+  // Freeze evaluated values. A later search may reorder or replace the candidates.
+  let impact68Base=null;
+  const impact68Fields=[
+    ['force','출발 구동력 · N',0,1],['time','0 → 100 km/h · 초',2,-1],
+    ['sf','굽힘 안전율 SF',3,1],['sh','접촉 안전율 SH',3,1],
+    ['weight','기어 질량 · kg',2,-1],['outer','링 외경 · mm',1,-1],
+    ['i1','1단',3],['i2','2단',3],['i3','3단',3],['i4','4단',3],
+    ['G','종감속비',3],['gp','P3 → M',3],['total','P3 총감속비',4],
+    ['hz1','2단 세트 1 · Hz',1],['hz2','2단 세트 2 · Hz',1],
+    ['mass','차량 총질량 · kg',0],['radius','타이어 동반경 · mm',1]
+  ];
+  function impact68Read(b){
+    if(b?.version!==1||!['name','teeth','status','conditions'].every(k=>typeof b[k]==='string'&&b[k].length<500)||
+       !impact68Fields.every(([k])=>b[k]===null||Number.isFinite(b[k])))return null;
+    return b;
+  }
+  function impact68Capture(){
+    const q=quick68State,i=+$('impactPick').value,p=q?.result.picks?.[i],r=q?.mechanics?.[i];
+    if(!p||!r||q.key!==quick68Key())return null;
+    const x=v24.inp,v=q.reportVehicles?.[i],f=v?.perf,G=f?.cfg.G,gp=f?.cfg.gp;
+    const [i1,i2,i3,i4]=p.ratios;
+    const status=f?['등판 '+(f.sustained.ok?'충족':'미달'),'최고속 '+(f.cons.find(c=>c.key==='vmax').ok?'충족':'미달')].join(' · '):'차량 성능 보류';
+    const a=x.veh,o=quick68Config();
+    const b={version:1,name:[$('q68name').value.trim(),quick68Name(p)].filter(Boolean).join(' · '),
+      teeth:[p.a,p.b].map(g=>[g.zs,g.zp,g.zr].join('/')+' ('+g.n+'개)').join('　|　'),
+      status,conditions:'등판 '+a.gradePct+'% · '+a.gradeSpeed+' km/h · '+a.gradeTime+'분 / 최고속 '+a.vmax+' km/h / '+r.basis.label+' '+[r.basis.tIn].flat().join('/')+' N·m / SF ≥ '+o.minSf+' · SH ≥ '+o.minSh,
+      i1,i2,i3,i4,G,gp,total:G*gp,force:f?.launch.fWheel,time:f?.acc.t,
+      sf:r.basis.tInMax>0?r.sf:null,sh:r.basis.tInMax>0?r.sh:null,weight:r.massKg,outer:r.outer,
+      hz1:v?.mesh[0],hz2:v?.mesh[1],mass:v24Ctx(x).mass,radius:a.tireR*1000};
+    for(const [k] of impact68Fields)if(!Number.isFinite(b[k]))b[k]=null;
+    return b;
+  }
+  function impact68Draw(){
+    const box=$('impactOutput'),sel=$('impactPick'),q=quick68State;
+    if(!box)return;
+    if(sel.source!==q){
+      sel.source=q;
+      sel.replaceChildren(...(q?.result.picks||[]).map((p,i)=>new Option(quick68Name(p),String(i))));
+    }
+    const b=impact68Base,c=impact68Capture();
+    sel.hidden=!c;
+    $('impactSet').textContent=!c?'후보 찾기':b?'현재 후보로 기준 교체':'기준안 지정';
+    $('impactClear').hidden=!b;
+    const esc=v24Esc;
+    const card=(x,label)=>'<div><strong>'+label+'　'+esc(x.name)+'</strong><br>'+esc(x.teeth)+'<br>'+esc(x.status)+'</div>';
+    if(!b){box.textContent='비교할 후보를 기준으로 지정한 뒤 다른 후보를 선택하거나 조건을 변경하세요.';return}
+    box.innerHTML='<div class="impPair">'+card(b,'기준')+(c?card(c,'현재'):'<div>기준안 유지 중 · 후보를 다시 찾아 주세요.</div>')+'</div>';
+    if(!c)return;
+    const val=(x,d)=>x===null?'—':fmt(x,d);
+    let changed=0;
+    const rows=impact68Fields.map(([k,title,d,dir])=>{
+      const a=b[k],z=c[k],valid=a!==null&&z!==null;
+      const diff=valid?Number((z-a).toFixed(d)):null;
+      if(diff||valid===false&&a!==z)changed++;
+      const tone=diff&&dir?(diff*dir>0?'gain':'loss'):'';
+      const max=Math.max(Math.abs(a),Math.abs(z),1e-10);
+      const bar=n=>'<i style="width:'+100*Math.abs(n)/max+'%"></i>';
+      return '<div class="impLine"><span>'+title+(valid?'<span class="impBars">'+bar(a)+bar(z)+'</span>':'')+'</span><span>'+val(a,d)+'</span><span>'+val(z,d)+'</span><strong class="'+tone+'">'+(diff>0?'+':'')+val(diff,d)+'</strong></div>';
+    }).join('');
+    box.innerHTML+='<small>세트 1 | 세트 2　선 / 피니언 / 링 (피니언 수)</small>'+
+      (b.conditions!==c.conditions?'<p class="loss">시험 조건 또는 강도 기준도 변경되었습니다.<br>기준　'+esc(b.conditions)+'<br>현재　'+esc(c.conditions)+'</p>':'<p>'+esc(c.conditions)+'</p>')+
+      '<p><b>수치 변경 '+changed+'개</b> · 청록은 유리한 변화, 주황은 불리한 변화입니다. 기어비와 주파수는 증감만 표시합니다.</p>'+
+      '<div class="impLine impHead"><b>항목</b><b>기준</b><b>현재</b><b>차이</b></div>'+rows+
+      '<small>위 막대는 기준, 아래는 현재입니다. 항목별로 큰 값을 100%로 표시합니다. — 는 계산 보류 또는 도달 불가입니다. 출발은 2 km/h, 치합 주파수는 40 km/h 기준입니다. 감속비는 차량 성능 계산에 적용한 고정값 또는 탐색 중간값입니다.</small>';
+  }
+  function impact68Bind(){
+    $('impactPick').onchange=impact68Draw;
+    $('q68name').addEventListener('input',impact68Draw);
+    $('impactSet').onclick=()=>{
+      const c=impact68Capture();
+      if(!c){$('q68run').click();return}
+      impact68Base=c;impact68Draw();
+    };
+    $('impactClear').onclick=()=>{impact68Base=null;impact68Draw()};
+  }
+
   function report68Html(q,index){
     const picks=q.result.picks,p=picks[index],m=q.mechanics[index],vs=q.reportVehicles;
     const o=quick68Config(),{rows,winners,allowed}=rank68Rows(picks,q.mechanics,vs,o);
@@ -28616,6 +28713,7 @@ three/build/three.module.js:
 
   function rank68Draw(q,vehicles){
     q.reportVehicles=vehicles;
+    impact68Draw();
     const box=$('rank68');
     if(!box)return;
     const picks=q.result.picks,o=quick68Config();
@@ -28878,6 +28976,10 @@ three/build/three.module.js:
     d.design={schema:1,name:$('q68name').value.trim(),fwd:f,
       selected:selected??($('lvSource').value==='pick'?q?.selected:null)??null,
       candidates:picks.map(({a,b,keys})=>({Zs1:a.zs,Zr1:a.zr,Zs2:b.zs,Zr2:b.zr,keys}))};
+    if(impact68Base){
+      d.design.baseline=impact68Base;
+      if(picks.length)d.design.compareIndex=$('impactPick').selectedIndex;
+    }
     return d;
   }
   function design68Save(selected){
@@ -28933,6 +29035,8 @@ three/build/three.module.js:
       $('q68result').innerHTML='<p>저장 당시의 후보 · 현재 계산식으로 다시 계산했습니다.</p>'+quick68Cards({picks},o);
       compare68Draw();
       if(ext.selected!=null)quick68Preview(ext.selected,false);
+      const i=ext.compareIndex??ext.selected;
+      if(Number.isInteger(i)&&picks[i]){$('impactPick').selectedIndex=i;impact68Draw()}
     }
     window.cxFwd.load(plan.fwd);
   }
@@ -28955,6 +29059,7 @@ three/build/three.module.js:
         const before=structuredClone(design68Snapshot());
         try{design68Apply(d,plan)}
         catch(e){design68Apply(before,design68Check(before));throw e}
+        if(!plan.onlyFwd&&!impact68Base){impact68Base=impact68Read(d.design?.baseline);impact68Draw()}
         design68Message('불러오기 완료 · '+scope+(d.design?' · 후보 '+d.design.candidates.length+'개':''));
       }catch(e){design68Message('불러오기 실패 · '+(e instanceof SyntaxError?'JSON 문법을 확인하세요.':e.message||'파일 형식을 확인하세요.'))}
     };
@@ -29062,6 +29167,7 @@ three/build/three.module.js:
   function quick68Reset(){
     const el=$('q68result');if(!el)return;
     quick68State=null;el.replaceChildren();
+    impact68Draw();
     if($('lvSource').value==='pick')$('lvSource').value='actual';
     $('lvPick').hidden=true;
   }
@@ -29073,6 +29179,7 @@ three/build/three.module.js:
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
   }
   function quick68Bind(){
+    impact68Bind();
     $('q68report').onclick=report68Open;
     quick68Reset();
     $('q68edit').onclick=()=>{
