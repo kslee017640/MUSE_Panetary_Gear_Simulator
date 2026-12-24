@@ -1,7 +1,7 @@
 from pathlib import Path
 html=Path('template.html').read_text()
 import base64
-html=html.replace('</head>','<style>'+Path('quick68.css').read_text()+'</style></head>',1).replace('  /* INSERT_HEV64 */',Path('rank68.js').read_text()+'\n'+Path('strength68.js').read_text()+'\n'+Path('package68.js').read_text()+'\n'+Path('compare68.js').read_text()+'\n'+Path('design68.js').read_text()+'\n'+Path('quick68.js').read_text()+'\n  /* INSERT_HEV64 */')
+html=html.replace('</head>','<style>'+Path('quick68.css').read_text()+'</style></head>',1).replace('  /* INSERT_HEV64 */',Path('report68.js').read_text()+'\n'+Path('rank68.js').read_text()+'\n'+Path('strength68.js').read_text()+'\n'+Path('package68.js').read_text()+'\n'+Path('compare68.js').read_text()+'\n'+Path('design68.js').read_text()+'\n'+Path('quick68.js').read_text()+'\n  /* INSERT_HEV64 */')
 html=html.replace('</head>','<style>'+Path('diagnostic.css').read_text()+'</style><script>'+Path('diagnostic.js').read_text()+'</script></head>',1)
 html=html.replace('</head>','''<style>
 .radiusHint{font-size:13px;line-height:1.55;display:block;margin:4px 0;overflow-wrap:anywhere}

@@ -74,3 +74,13 @@
 #rank68 .rankBest strong,#rank68 small.top68{color:#07634f;background:#d1f4e6}
 #rank68 .rankRatios{font-size:13px;text-align:center;background:#eff5fa;padding:8px 0;margin:6px 0;font-variant-numeric:tabular-nums}
 #rank68 .rankCard button{margin-top:auto}
+#quick68 #q68report{background:#194269;margin-top:4px}
+#review68{width:min(890px,96vw);height:94dvh;max-height:96dvh;padding:12px;background:#e4edf4;color:#1a3d56;border:none;border-radius:12px;box-sizing:border-box}
+#review68[open]{display:flex;flex-direction:column}
+#review68::backdrop{background:#0d223aca}
+#review68>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#review68 label{margin-right:auto}
+#review68 select,#review68 button{background:#fff;color:#193951;font:600 14px system-ui;max-width:100%;padding:10px;border-radius:7px;border:1px solid #c0cdda}
+#review68 button:first-of-type{background:#0b6964;color:#fff}
+#review68 p{margin:7px 0;font-size:13px;color:#28465b}
+#review68 iframe{border:0;width:100%;flex:1;min-height:0;background:white}

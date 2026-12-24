@@ -111,6 +111,7 @@
     $('q68caption').textContent='목표 1단 '+fmt(t.i1,3)+' · 4단 '+fmt(t.i4,3)+'　|　피니언 '+o.n1+'개 / '+o.n2+'개'+(v24.status.teeth==='확정·고정'?' · 현재 잇수 고정':'');
   }
   function quick68Bind(){
+    $('q68report').onclick=report68Open;
     quick68Reset();
     $('q68edit').onclick=()=>{
       const field=document.querySelector('[data-v24="target.i1"]');

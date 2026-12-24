@@ -51,6 +51,10 @@
     };
     const check=leverCheck(cfg,source==="actual");
     note.textContent=messages[view]+(check.ok?"":" ⚠ 체결 조건별 계산과 불일치합니다.");
+    plot.innerHTML=lever68Svg(i1,i4,view);
+  }
+  function lever68Svg(i1,i4,view){
+    const {ratios,k2}=v24Ratios(i1,i4);
     const ink="#102d42",green="#008373",blue="#245bca",red="#c44418",gray="#536b7a";
     const L=104,R=967,dx=(R-L)/(i1+k2),X=L+k2*dx,O=X+dx;
     const zero=145+400*i1/(i1+k2),dy=400/(i1+k2),out=zero-dy;
@@ -98,7 +102,7 @@
     dot(O,out,green,11);
     line(O+10,out+10,O+33,out+36,green,3);text(O+39,out+44,"출력",green,18,"start");
     text(540,607,ratios.map((v,i)=>(i+1)+"단  "+fmt(v,3)).join("　　·　　"),ink,20);
-    plot.innerHTML=svg+'</svg>';
+    return svg+'</svg>';
   }
   function lever65Bind(){
     const box=$("lever65");
