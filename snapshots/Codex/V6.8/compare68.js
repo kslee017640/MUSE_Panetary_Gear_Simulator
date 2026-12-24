@@ -7,6 +7,7 @@
   function compare68Draw(){
     const q=quick68State,box=$('compare68');
     if(!box||!q?.result.picks||checkingDesign68||v24VerifyRunning)return;
+    strength68Draw();
     const x=v24.inp,d=x.drive,v=x.veh,cur=v24CurrentCfg(),fixed=v24.status.fdr==='확정·고정';
     const G=fixed?cur.G:(d.GMin+d.GMax)/2,gp=fixed?cur.gp:(d.gpMin+d.gpMax)/2;
     const key=JSON.stringify([x,fixed,G,gp]);

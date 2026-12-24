@@ -51,3 +51,13 @@
 #package68 .pkgKey span:nth-child(4):before{background:#e4ebf1;box-shadow:inset 0 0 0 1px #9aacbf}
 #package68 .pkgSize{background:#eaf6f3;color:#095957;padding:9px;border-radius:8px;justify-content:space-between}
 #package68 .pkgSize b{font-size:16px}
+#strength68 .strCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+#strength68 .strCard{border:1px solid #c9dbe7;background:#fff;border-radius:13px;min-width:0;padding:12px}
+#strength68 .strGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+#strength68 .strCell{background:#f4f8fb;padding:8px 2px;border-radius:9px}
+#strength68 svg{max-width:126px}
+#strength68 .strScore{font-size:15px;background:#d6f4e8;color:#095648;border-radius:5px;font-weight:750;margin:6px 3px;padding:4px 0}
+#strength68 .strLow{background:#ffe4d6;color:#923611}
+#strength68 small{font-size:12px;color:#405a73}
+#strength68 details{padding:8px 0 0}
+#strength68 .strScore span{font-size:12px;font-weight:500}

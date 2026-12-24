@@ -70,7 +70,7 @@
       '<p>목표 우선은 1단과 4단의 상대 오차를 각각 최소화합니다. 다른 안은 각 단의 최저 오차에서 2%p 이내로 제한합니다. 외경은 각 링의 소재 외경, 위상은 균등 분담 시 1~3배 치합 성분 중 동위상인 개수를 최소화합니다. 실제 소음과 강도, 차속별 성능은 별도 검토하세요.</p></details>':'';
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return package68Panel(result.picks,opt)+'<div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return package68Panel(result.picks,opt)+'<section id="strength68"></section><div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];
