@@ -2143,6 +2143,19 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
 #strength68 small{font-size:12px;color:#405a73}
 #strength68 details{padding:8px 0 0}
 #strength68 .strScore span{font-size:12px;font-weight:500}
+#rank68 .rankLead{background:#12465b;padding:14px 16px;border-radius:12px;color:#fff}
+#rank68 .rankLead b{font-size:18px}
+#rank68 .rankLead p{color:#fff;margin:3px 0}
+#rank68 .rankHold{background:#793d1c}
+#rank68 .rankGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,282px),1fr));gap:10px;margin:12px 0}
+#rank68 .rankCard{display:flex;flex-direction:column;min-width:0;border:2px solid #d6e2ec;border-radius:12px;padding:13px;background:white}
+#rank68 .rankBest{border-color:#098274}
+#rank68 .rankLine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #e6eef3}
+#rank68 .rankLine>:first-child{margin:0 auto 0 0}
+#rank68 .rankLine small,#rank68 .rankLine strong{padding:2px 8px;border-radius:6px;background:#e8eff5;color:#344e6a}
+#rank68 .rankBest strong,#rank68 small.top68{color:#07634f;background:#d1f4e6}
+#rank68 .rankRatios{font-size:13px;text-align:center;background:#eff5fa;padding:8px 0;margin:6px 0;font-variant-numeric:tabular-nums}
+#rank68 .rankCard button{margin-top:auto}
 </style><style>.drPanel{margin:12px 0;font-size:14px;text-align:left;line-height:1.55;overflow-wrap:anywhere}
 .drPanel .drItem{--dr:#126752;--bg:#e1f6ef;background:var(--bg);border-left:4px solid var(--dr);color:#193446;padding:12px 14px;border-radius:9px;margin:7px 0}
 .drPanel [data-level=error]{--dr:#a02b26;--bg:#fff0ed}
@@ -28442,6 +28455,89 @@ three/build/three.module.js:
      사용자가 선택한 항목만 초기 탐색 범위로 가져온다.
      현재 38/102·42/114, 목표 기어비, 모듈, P2/P3, FDR, 피니언
      개수는 예시/회귀 기준이며 확정값이 아니다. */
+  // All costs are minimized. A tie shares the same place, without index bias.
+  function rank68Rows(picks,mechanics,vehicles,o){
+    const rows=picks.map((p,i)=>{
+      const r=mechanics[i],why=[];
+      const check=(label,value,limit,lower,unit,digits)=>{
+        if(!Number.isFinite(value)||!Number.isFinite(limit))why.push(label+' 계산 확인');
+        else if(lower?value<limit:value>limit)
+          why.push(label+' '+fmt(value,digits)+(lower?' < ':' > ')+fmt(limit,digits)+unit);
+      };
+      check('자유 요소',r.freeRpm,o.freeLimitRpm,false,' rpm',0);
+      check('피니언 상대속도',r.pinRelRpm,o.maxBearingRpm,false,' rpm',0);
+      check('효율',r.eta,o.minEta,true,'%',2);
+      check('축 길이',r.axial,o.maxAxialMm,false,' mm',1);
+      check('링 외경',r.outer,o.maxOuterMm,false,' mm',1);
+      const valid=r.basis.tInMax>0&&o.minSf>0&&o.minSh>0&&Number.isFinite(r.sf)&&Number.isFinite(r.sh);
+      if(valid){
+        check('굽힘 SF',r.sf,o.minSf,true,'',3);
+        check('접촉 SH',r.sh,o.minSh,true,'',3);
+      }else why.push('강도 판정 보류');
+      if(!(o.maxInputRpm>0))why.push('설계 회전수 확인');
+      const margin=valid?(Math.min(r.sf/o.minSf,r.sh/o.minSh)-1)*100:null;
+      const costs=[p.error,valid?-margin:null,r.massKg,r.outer,p.a.phase+p.b.phase];
+      if(costs.some(x=>x!==null&&!Number.isFinite(x)))why.push('비교값 확인');
+      const perf=vehicles?.[i]?.perf;
+      const vehicle=perf?perf.hardFail.map(c=>c.label):['차량 입력 확인'];
+      return {i,costs,why,vehicle,pass:!why.length&&!vehicle.length};
+    });
+    const allowed=rows.filter(r=>r.pass);
+    for(const r of allowed){
+      r.places=r.costs.map((value,k)=>1+allowed.filter(other=>other.costs[k]<value-1e-9).length);
+      r.total=r.places.reduce((sum,x)=>sum+x,0);
+    }
+    const best=Math.min(...allowed.map(r=>r.total));
+    return {rows,allowed,winners:allowed.filter(r=>r.total===best)};
+  }
+
+  function rank68Draw(q,vehicles){
+    const box=$('rank68');
+    if(!box)return;
+    const picks=q.result.picks,o=quick68Config();
+    const {rows,allowed,winners}=rank68Rows(picks,q.mechanics,vehicles,o);
+    const names=['기어비 오차','강도 여유','기어 질량','링 외경','동위상 성분'];
+    const title=winners.length?(winners.length>1?'공동 추천':'추천')+' · '+winners.map(r=>quick68Name(picks[r.i])).join(' / '):'추천 보류';
+    const shared=rows[0].vehicle.filter(v=>rows.every(r=>r.vehicle.includes(v)));
+    const summary=!winners.length?'현재 조건을 모두 충족하는 후보가 없습니다.':
+      allowed.length===1?'필수 조건을 충족한 유일한 후보입니다.':
+      '통과한 후보 중 다섯 항목의 순위 합이 가장 작습니다.';
+    const reasonsForTop=allowed.length>1?winners.map(r=>{
+      const first=names.filter((n,k)=>r.places[k]===1);
+      const low=names.filter((n,k)=>r.places[k]===allowed.length);
+      return (winners.length>1?quick68Name(picks[r.i])+' · ':'')+
+        (first.length?first.join(' · ')+' 1위':'여러 항목에서 고른 순위')+
+        (low.length?'　|　상대적으로 불리한 항목은 '+low.join(' · '):'　|　모든 항목에서 '+Math.max(...r.places)+'위 이내');
+    }).join('<br>'):'';
+    const list=rows.map(r=>{
+      const p=picks[r.i],win=winners.includes(r),c=r.costs;
+      const values=[fmt(c[0],2)+'%',c[1]===null?'보류':fmt(-c[1],1)+'%',fmt(c[2],2)+' kg',fmt(c[3],1)+' mm',c[4]+' / 6'];
+      const reasons=r.why.concat(r.vehicle.filter(v=>!shared.includes(v)));
+      const verdict=win?'추천':r.pass?'조건 충족':'제외';
+      return '<div class="rankCard '+(win?'rankBest':'')+'"><div class="rankLine"><h4>'+quick68Name(p)+'</h4><strong>'+verdict+'</strong></div>'+
+        '<div class="rankRatios" aria-label="1단부터 4단까지 기어비">'+p.ratios.map(v=>fmt(v,3)).join('　')+'</div>'+
+        names.map((n,k)=>{
+          const place=r.places?.[k];
+          return '<div class="rankLine"><span>'+n+'</span><b>'+values[k]+'</b>'+
+            (place&&allowed.length>1?'<small class="'+(place===1?'top68':'')+'">'+place+'위</small>':'')+'</div>';
+        }).join('')+
+        '<p>'+(r.pass?(allowed.length>1?'순위 합 '+r.total+' · '+(win?'최소':'추천안과 '+(r.total-winners[0].total)+' 차이'):'필수 조건 충족'):
+        (shared.length?'공통 미달 항목 적용':'')+(shared.length&&reasons.length?' · ':'')+reasons.map(v24Esc).join(' · '))+'</p>'+
+        '<button type="button" data-rank68="'+r.i+'">레버선도로 비교</button></div>';
+    }).join('');
+    box.innerHTML='<h3>설계안 종합 비교</h3><div class="rankLead '+(!winners.length?'rankHold':'')+'"><b>'+title+'</b><p>'+summary+' ('+allowed.length+'/'+rows.length+'안 통과)</p>'+
+      (reasonsForTop?'<p>'+reasonsForTop+'</p>':'')+
+      (shared.length?'<p>공통 미달 · '+shared.map(v24Esc).join(' · ')+'</p>':'')+'</div>'+
+      '<div class="rankGrid">'+list+'</div><details><summary>추천 기준과 해석 범위</summary>'+
+      '<p>현재 표시된 후보만 비교합니다. 설계 회전수 '+fmt(o.maxInputRpm,0)+' rpm에서 자유 요소와 피니언 상대속도를 확인하고 효율, 축 길이, 외경, 선택한 하중의 굽힘·접촉 안전율 및 HEV 필수 조건을 검사합니다. 차속별 성능은 아래 차량 성능과 동일한 감속비를 사용합니다.</p>'+
+      '<p>기어비 오차는 1·4단 중 큰 상대 오차입니다. 2단은 잇수로 결정됩니다. 강도 여유는 굽힘과 접촉 중 요구 안전율 대비 작은 여유입니다. 강도 여유는 클수록, 나머지는 작을수록 높은 순위입니다.</p>'+
+      '<p>동위상 성분은 두 세트에서 1~3배 치합 주파수 중 위상이 겹치는 횟수입니다. 균등 하중을 가정한 NVH 참고값이며 소음 수준을 예측하지 않습니다. 다섯 항목은 같은 비중으로 원래 계산값에 따라 순위를 정하고, 같은 값은 같은 순위를 부여합니다. 순위 합이 같으면 공동 추천합니다.</p></details>';
+    box.onclick=e=>{
+      const id=e.target.dataset.rank68;
+      if(id!==undefined&&q===quick68State&&q.key===quick68Key())quick68Preview(Number(id),true);
+    };
+  }
+
   // Use the detailed optimizer's selected load case and strength engine.
   function strength68Peak(torques,input,set){
     const loads=torques.map((t,i)=>Math.abs(t['a'+set]*(Array.isArray(input)?input[i]:input)));
@@ -28462,9 +28558,11 @@ three/build/three.module.js:
     }
     return '<svg viewBox="0 0 180 180" role="img" aria-label="'+elem+'">'+quick68Art(g,g.outer)+marks+'</svg>';
   }
-  function strength68Card(p,o){
+  function strength68Metrics(p,o){
     const part=(g,j)=>optCandMetrics(g.zs,g.zr,g.zp,o['module'+j+'Mm'],g.n,adv.gstr['set'+j]);
-    const r=optPairEval(part(p.a,1),part(p.b,2));
+    return optPairEval(part(p.a,1),part(p.b,2));
+  }
+  function strength68Card(p,o,r){
     const sets=[r.strength.set1,r.strength.set2];
     const torques=GearTorque.cst(r.a.k,r.b.k);
     const gears=[1,2].map(j=>strength68Peak(torques,r.basis.tIn,j));
@@ -28493,15 +28591,16 @@ three/build/three.module.js:
     const q=quick68State,box=$('strength68');
     if(!box||!q?.result.picks||checkingDesign68||v24VerifyRunning)return;
     const b=loadBasis(),o=quick68Config();
-    const key=JSON.stringify([b.basis,b.tIn,adv.gstr,o.minSf,o.minSh]);
+    const key=JSON.stringify([b.basis,b.tIn,adv.gstr,o,adv.muPct,adv.loss,adv.pf,adv.p2,adv.p3,hyb]);
     if(key===q.strengthKey)return;
+    q.mechanics=q.result.picks.map(p=>strength68Metrics(p,o));
     const torque=Array.isArray(b.tIn)?'1~4단 '+b.tIn.map(t=>fmt(t,1)).join(' / '):fmt(b.tIn,1);
     const intro='<h3>기어 강도 · 가장 낮은 안전율</h3><p>'+b.label+' · 변속부 입력 '+torque+
       ' N·m · P3 토크 제외<br>요구 안전율　굽힘 SF ≥ '+fmt(o.minSf,2)+'　접촉 SH ≥ '+fmt(o.minSh,2)+'</p>';
     const valid=b.tInMax>0&&[o.minSf,o.minSh].every(v=>Number.isFinite(v)&&v>0);
     box.innerHTML=intro+(valid?
       '<p>왼쪽의 붉은 테두리는 이뿌리가 굽힘에 가장 취약한 부품, 오른쪽의 붉은 점은 접촉 안전율이 가장 낮은 맞물림 위치입니다.</p>'+
-      '<div class="strCards">'+q.result.picks.map(p=>strength68Card(p,o)).join('')+'</div>'+
+      '<div class="strCards">'+q.result.picks.map((p,i)=>strength68Card(p,o,q.mechanics[i])).join('')+'</div>'+
       '<p>안전율은 허용 응력을 계산 응력으로 나눈 값입니다. 백분율은 요구 안전율 대비 차이입니다. 간이 강도 계산이므로 최종 설계에는 상세 치형과 피로 수명 검토가 필요합니다.</p>':
       '<p role="alert">판정 보류 · 입력 토크와 요구 안전율을 확인하세요.</p>');
     q.strengthKey=key;
@@ -28596,11 +28695,12 @@ three/build/three.module.js:
     strength68Draw();
     const x=v24.inp,d=x.drive,v=x.veh,cur=v24CurrentCfg(),fixed=v24.status.fdr==='확정·고정';
     const G=fixed?cur.G:(d.GMin+d.GMax)/2,gp=fixed?cur.gp:(d.gpMin+d.gpMax)/2;
-    const key=JSON.stringify([x,fixed,G,gp]);
+    const key=JSON.stringify([x,fixed,G,gp,q.strengthKey]);
     if(q.compared===key)return;
     const missing=v24Missing();
     if(missing.length||!(v.tireR>0&&v.mass>0&&G>0&&gp>0)||
       (!fixed&&!(d.GMin>0&&d.gpMin>0&&d.GMax>=d.GMin&&d.gpMax>=d.gpMin))){
+      rank68Draw(q,null);
       box.textContent='차량 비교 보류 · '+(missing.slice(0,3).join(', ')||'차량 질량, 타이어 반경과 감속비 범위')+' 확인이 필요합니다.';
       q.compared=key;return;
     }
@@ -28610,6 +28710,7 @@ three/build/three.module.js:
       perf:v24Perf(ctx,{i1:p.ratios[0],i4:p.ratios[3],G,gp},true),
       mesh:compare68Mesh(p,G,v.tireR),gears:[p.a,p.b]
     }));
+    rank68Draw(q,rows);
     function chart(title,unit,get,goal,digits,less,raw){
       const values=rows.map(r=>get(r.perf)),hasGoal=Number.isFinite(goal)&&goal>0;
       const potential=raw?rows.map(r=>raw(r.perf)):[];
@@ -28807,7 +28908,7 @@ three/build/three.module.js:
       '<p>목표 우선은 1단과 4단의 상대 오차를 각각 최소화합니다. 다른 안은 각 단의 최저 오차에서 2%p 이내로 제한합니다. 외경은 각 링의 소재 외경, 위상은 균등 분담 시 1~3배 치합 성분 중 동위상인 개수를 최소화합니다. 실제 소음과 강도, 차속별 성능은 별도 검토하세요.</p></details>':'';
     if(result.error)return '<p role="alert">'+result.error+'</p>'+info;
     const max=Math.max(...result.picks.map(p=>p.outer));
-    return package68Panel(result.picks,opt)+'<section id="strength68"></section><div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
+    return '<section id="rank68"></section>'+package68Panel(result.picks,opt)+'<section id="strength68"></section><div id="compare68"></div><p>노란색은 선기어, 초록색은 피니언, 남색은 링기어입니다. 2단은 두 세트의 잇수에 따라 결정됩니다.</p>'+
       (result.picks[0].error>2.000001?'<p role="alert">가장 가까운 조합도 1단 또는 4단 목표에서 2% 넘게 벗어납니다.</p>':'')+
       '<div class="q68cards">'+result.picks.map((p,i)=>{
       const gears=[p.a,p.b];

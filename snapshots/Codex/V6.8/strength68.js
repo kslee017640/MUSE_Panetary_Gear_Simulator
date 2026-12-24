@@ -18,9 +18,11 @@
     }
     return '<svg viewBox="0 0 180 180" role="img" aria-label="'+elem+'">'+quick68Art(g,g.outer)+marks+'</svg>';
   }
-  function strength68Card(p,o){
+  function strength68Metrics(p,o){
     const part=(g,j)=>optCandMetrics(g.zs,g.zr,g.zp,o['module'+j+'Mm'],g.n,adv.gstr['set'+j]);
-    const r=optPairEval(part(p.a,1),part(p.b,2));
+    return optPairEval(part(p.a,1),part(p.b,2));
+  }
+  function strength68Card(p,o,r){
     const sets=[r.strength.set1,r.strength.set2];
     const torques=GearTorque.cst(r.a.k,r.b.k);
     const gears=[1,2].map(j=>strength68Peak(torques,r.basis.tIn,j));
@@ -49,15 +51,16 @@
     const q=quick68State,box=$('strength68');
     if(!box||!q?.result.picks||checkingDesign68||v24VerifyRunning)return;
     const b=loadBasis(),o=quick68Config();
-    const key=JSON.stringify([b.basis,b.tIn,adv.gstr,o.minSf,o.minSh]);
+    const key=JSON.stringify([b.basis,b.tIn,adv.gstr,o,adv.muPct,adv.loss,adv.pf,adv.p2,adv.p3,hyb]);
     if(key===q.strengthKey)return;
+    q.mechanics=q.result.picks.map(p=>strength68Metrics(p,o));
     const torque=Array.isArray(b.tIn)?'1~4단 '+b.tIn.map(t=>fmt(t,1)).join(' / '):fmt(b.tIn,1);
     const intro='<h3>기어 강도 · 가장 낮은 안전율</h3><p>'+b.label+' · 변속부 입력 '+torque+
       ' N·m · P3 토크 제외<br>요구 안전율　굽힘 SF ≥ '+fmt(o.minSf,2)+'　접촉 SH ≥ '+fmt(o.minSh,2)+'</p>';
     const valid=b.tInMax>0&&[o.minSf,o.minSh].every(v=>Number.isFinite(v)&&v>0);
     box.innerHTML=intro+(valid?
       '<p>왼쪽의 붉은 테두리는 이뿌리가 굽힘에 가장 취약한 부품, 오른쪽의 붉은 점은 접촉 안전율이 가장 낮은 맞물림 위치입니다.</p>'+
-      '<div class="strCards">'+q.result.picks.map(p=>strength68Card(p,o)).join('')+'</div>'+
+      '<div class="strCards">'+q.result.picks.map((p,i)=>strength68Card(p,o,q.mechanics[i])).join('')+'</div>'+
       '<p>안전율은 허용 응력을 계산 응력으로 나눈 값입니다. 백분율은 요구 안전율 대비 차이입니다. 간이 강도 계산이므로 최종 설계에는 상세 치형과 피로 수명 검토가 필요합니다.</p>':
       '<p role="alert">판정 보류 · 입력 토크와 요구 안전율을 확인하세요.</p>');
     q.strengthKey=key;

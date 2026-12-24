@@ -10,11 +10,12 @@
     strength68Draw();
     const x=v24.inp,d=x.drive,v=x.veh,cur=v24CurrentCfg(),fixed=v24.status.fdr==='확정·고정';
     const G=fixed?cur.G:(d.GMin+d.GMax)/2,gp=fixed?cur.gp:(d.gpMin+d.gpMax)/2;
-    const key=JSON.stringify([x,fixed,G,gp]);
+    const key=JSON.stringify([x,fixed,G,gp,q.strengthKey]);
     if(q.compared===key)return;
     const missing=v24Missing();
     if(missing.length||!(v.tireR>0&&v.mass>0&&G>0&&gp>0)||
       (!fixed&&!(d.GMin>0&&d.gpMin>0&&d.GMax>=d.GMin&&d.gpMax>=d.gpMin))){
+      rank68Draw(q,null);
       box.textContent='차량 비교 보류 · '+(missing.slice(0,3).join(', ')||'차량 질량, 타이어 반경과 감속비 범위')+' 확인이 필요합니다.';
       q.compared=key;return;
     }
@@ -24,6 +25,7 @@
       perf:v24Perf(ctx,{i1:p.ratios[0],i4:p.ratios[3],G,gp},true),
       mesh:compare68Mesh(p,G,v.tireR),gears:[p.a,p.b]
     }));
+    rank68Draw(q,rows);
     function chart(title,unit,get,goal,digits,less,raw){
       const values=rows.map(r=>get(r.perf)),hasGoal=Number.isFinite(goal)&&goal>0;
       const potential=raw?rows.map(r=>raw(r.perf)):[];
