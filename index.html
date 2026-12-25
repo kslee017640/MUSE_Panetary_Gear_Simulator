@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.6 Codex</title>
+<title>유성기어 시뮬레이터 V7.7 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1788,7 +1788,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.6 • engineering workspace */
+/* V7.7 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2177,7 +2177,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.6 · controls are separated from the moving diagram. */
+/* V7.7 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2237,7 +2237,7 @@ body:has(#drive70[open]){overflow:hidden}
 #cxLab #cxInternal{border-radius:0;color:var(--ink);background:var(--cxSoft)}
 #modeCst .playback button,.homeNav button,#planBar69 button{touch-action:manipulation}
 @media(max-width:700px){
- #modeTitle::after{content:" V7.6";font-size:12px;color:var(--muted)}
+ #modeTitle::after{content:" V7.7";font-size:12px;color:var(--muted)}
  .wrap .tab-bar button{min-width:0}
  .wrap .tab-bar button:focus-visible{outline-offset:-3px}
 }
@@ -2553,8 +2553,9 @@ html body #nvLab .nvHead,html body #cxLab .cxHead{background:linear-gradient(155
 html body #nvLab .nvHead small,html body #cxLab .cxHead small{color:#dadce5}
 html body #nvLab .nvHead button[aria-pressed=false]{background:transparent;color:#e4e6ee;border-color:#ffffff40}
 html body #nvLab .nvHead button[aria-pressed=true]{background:#ffffff20;color:#fff;border:1px solid #fff9;box-shadow:inset 0 1px 2px #fff6}
-html body > :is(#cPresets,.gear-overlay).gear-pinned button[aria-pressed=true],
-html body :is(.wrap,#drive70) :is(.mode-seg,.tab-bar,.view-seg,.gear-overlay,#plans73,.homeNav,.cxNav,#nvLab nav,#drive70 nav) button:is([aria-selected=true],[aria-pressed=true]):not(.moving72){
+html body .tapRail77 button.tapHost77 > i.tapFace77,
+html body > :is(#cPresets,.gear-overlay).gear-pinned button[aria-pressed=true]:not(.tapHost77),
+html body :is(.wrap,#drive70) :is(.mode-seg,.tab-bar,.view-seg,.gear-overlay,#plans73,.homeNav,.cxNav,#nvLab nav,#drive70 nav) button:is([aria-selected=true],[aria-pressed=true]):not(.moving72):not(.tapHost77){
  color:var(--fg74)!important;font-weight:760;
  background:radial-gradient(ellipse 46px 9px at var(--gx,35%) 0,var(--glint74),transparent),linear-gradient(175deg,var(--key74),var(--base74))!important;
  border-color:var(--edge74)!important;box-shadow:inset 0 1px 2px var(--edge74),inset 1px 0 2px var(--halo74),0 2px 6px #0002,0 0 6px var(--halo74)!important
@@ -2645,12 +2646,36 @@ html body #modeMenu .mode-help{
  html body #cPresets.gear-pinned button b{font-size:13px}
  html body #cPresets.gear-pinned button span{font-size:13px;letter-spacing:0}
 }
+
+/* Place the travelling glass below all labels, anchored to the control even
+   when a pinned gear rail moves during a tap. */
+html body .tapRail77{isolation:isolate}
+html body .tapRail77:is(.gear-overlay,#cPresets,.tab-bar,.view-seg,#plans73,.homeNav,.cxNav,#nvLab nav,#drive70 nav,.nvBar,.cxBar) button.tapHost77:is([aria-pressed=true],[aria-selected=true]):not(.moving72){
+ color:var(--fg74)!important;font-weight:760;background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+ position:relative;overflow:visible;z-index:auto;isolation:auto;
+}
+html body .tapRail77 button.tapHost77 > i.tapFace77{
+ position:absolute;inset:-1px;pointer-events:none;z-index:-1;
+ transform-origin:left center;border:1px solid var(--edge74);
+ border-radius:inherit;box-sizing:border-box;will-change:transform
+}
+html body .gear-overlay button.tapHost77[aria-pressed=true]::after{display:none}
+html body .gear-overlay i.tapFace77::after{
+ content:"";position:absolute;bottom:2px;left:36%;right:36%;height:2px;
+ background:currentColor;opacity:.76;border-radius:3px
+}
+
+html body #modeMenu summary{justify-content:center;gap:5px;line-height:1.2}
+html body #modeMenu .modeIdentity77{display:grid;justify-items:center;gap:2px;min-width:0}
+html body #modeMenu #modeTitle{white-space:nowrap}
+html body #modeMenu .release77{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--off74);white-space:nowrap}
+@media(max-width:380px){html body #modeMenu #modeTitle{font-size:13px}}
 </style></head>
 <body>
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.6 Codex",
+  "version": "V7.7 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
@@ -4378,11 +4403,11 @@ html body #modeMenu .mode-help{
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.6 · Codex</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.7 · Codex</span></h1>
   </header>
 
   <div class="top-controls">
-    <details id="modeMenu"><summary data-help-done="1"><span id="modeTitle">4단 P2/P3 컨셉</span></summary>
+    <details id="modeMenu"><summary data-help-done="1"><span class="modeIdentity77"><span id="modeTitle">4단 P2/P3 컨셉</span><span class="release77">V7.7 · <time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></span></span></summary>
     <div class="mode-seg" role="group" aria-label="시뮬레이터 모드">
       <div class="mode-item">
         <button type="button" class="mode-main" data-mode="single" aria-pressed="false">싱글 유성기어<span>피니언 1개</span></button>
@@ -7330,7 +7355,7 @@ html body #modeMenu .mode-help{
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.6 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.7 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -23449,7 +23474,7 @@ three/build/three.module.js:
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.6_기존모드.csv";
+      a.href=url; a.download="Codex_V7.7_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -24933,7 +24958,7 @@ three/build/three.module.js:
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.6 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.7 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -25888,7 +25913,7 @@ three/build/three.module.js:
     });
     return {
       handoff_version:1,
-      version:"V7.6 Codex",
+      version:"V7.7 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
@@ -26412,7 +26437,7 @@ three/build/three.module.js:
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.6_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.7_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
@@ -26603,7 +26628,7 @@ three/build/three.module.js:
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.6",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.7",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -28884,7 +28909,7 @@ three/build/three.module.js:
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,table,tr{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.6　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.7　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -37085,7 +37110,7 @@ three/build/three.module.js:
 </script>
 
 <script>
-/* Codex FWD V7.6 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.7 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -37609,7 +37634,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.6.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.7.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -37624,7 +37649,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.6</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.7</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<p class="cxHint">'+hints[s]+'</p><div class="cxGrid"><div><div class="cxBar"><b>'+abc[state.active]+'안 · '+steps[s]+'</b><small id="cxCount"></small></div>'+
@@ -37634,7 +37659,7 @@ function draw(){
  root.querySelectorAll('[data-source]').forEach(t=>t.value=p.sources[t.dataset.source]||'');$('Note').value=p.note;$('Msg').textContent=msg;results()
 }
 function pack(){
- return {kind:'Codex-FWD',schema:1,version:'7.6',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
+ return {kind:'Codex-FWD',schema:1,version:'7.7',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
 }
 function restore(o){
  if(o?.kind!=='Codex-FWD'||o.schema!==1||!Array.isArray(o.plans)||o.plans.length!==3||![0,1,2].includes(o.active)||!Number.isInteger(o.step)||!steps[o.step])throw Error();
@@ -37650,7 +37675,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.6_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.7_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -38292,7 +38317,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.6.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.7.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -38883,17 +38908,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.6</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.7</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.6</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.7</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.6_Report.html';
+ a.download='Codex_NVH_V7.7_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -38904,7 +38929,7 @@ function draw(){
  row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
- const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.6</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.7</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
  let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
@@ -39149,6 +39174,37 @@ if(!root.parentElement.hidden)draw();
  const center=r=>r.left+r.width/2;
  const closest=(items,x)=>items.reduce((a,b)=>Math.abs(center(b.r)-x)<Math.abs(center(a.r)-x)?b:a);
  let swipe=null,blockClick=false,committing=false;
+ // A tap moves the selected surface behind the labels. Only dragging needs
+ // the independent refracting overlay. Retarget from the actual painted box.
+ const taps=new WeakMap();
+ function finishTap(bar){
+   const prior=taps.get(bar);
+   if(!prior)return;
+   taps.delete(bar);
+   prior.animation.cancel();
+   prior.face.remove();
+   prior.btn.classList.remove('tapHost77');
+   bar.classList.remove('tapRail77');
+ }
+ function moveTap(bar,btn,from){
+   const to=btn.getBoundingClientRect();
+   if(!from.width||!to.width||!to.height||Math.abs(from.top-to.top)>to.height*.65)return;
+   const x=from.left-to.left,y=from.top-to.top;
+   if(Math.abs(x)<.5&&Math.abs(y)<.5)return;
+   const face=document.createElement('i');
+   face.setAttribute('aria-hidden','true');
+   face.className='tapFace77';
+   bar.classList.add('tapRail77');
+   btn.classList.add('tapHost77');
+   btn.append(face);
+   const animation=face.animate([
+     {transform:'translate('+x+'px,'+y+'px) scale('+from.width/to.width+','+from.height/to.height+')',easing:'cubic-bezier(.24,.65,.32,1)'},
+     {transform:'translateX('+(-Math.sign(x)*1.4)+'px) scale(1.018,.985)',offset:.78,easing:'ease-out'},
+     {transform:'none'}
+   ],{duration:Math.min(310,215+Math.abs(x)*.32),fill:'both'});
+   taps.set(bar,{face,btn,animation});
+   animation.onfinish=()=>{if(taps.get(bar)?.face===face)finishTap(bar)};
+ }
  function stopSwipe(){
    if(swipe?.frame)cancelAnimationFrame(swipe.frame);
    if(swipe)for(const {btn} of swipe.items){
@@ -39178,6 +39234,7 @@ if(!root.parentElement.hidden)draw();
      }
    }
    if(!target||reduced.matches)return;
+   if(bar.matches(rails)&&!bar.matches('.mode-seg'))return;
    const rect=target.getBoundingClientRect();
    const el=create(target,rect);
    pressed=target;
@@ -39195,7 +39252,8 @@ if(!root.parentElement.hidden)draw();
      if(!s.bar.isConnected){stopSwipe();return}
      s.bar.setPointerCapture(e.pointerId);
      if(!reduced.matches){
-       // Reuse the press layer instead of allocating another filtered surface.
+       finishTap(s.bar);
+       if(!pressed||!lens)create(s.target,s.rect);
        lens.getAnimations().forEach(a=>a.cancel());
        under?.classList.remove('moving72');
        under=s.bar.querySelector(on);
@@ -39273,23 +39331,19 @@ if(!root.parentElement.hidden)draw();
    if(committing){schedule();return}
    if(reduced.matches)return;
    const target=e.target.closest?.('button'),bar=target?.closest(group);
-   const previous=bar?.querySelector(on);
-   if(previous&&target!==previous&&!bar.matches('.mode-seg')){
-     const a=previous.getBoundingClientRect();
-     requestAnimationFrame(()=>{
-       const active=bar.isConnected?bar.querySelector(on):document.elementFromPoint(e.clientX,e.clientY)?.closest(group)?.querySelector(on);
-       if(!active||!a.width||active===previous||pressed)return;
-       const b=active.getBoundingClientRect();
-       if(!b.width||Math.abs(a.top-b.top)>100)return;
-       const el=create(active,b);
-       const anim=el.animate([
-         {transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+',1)',opacity:.9},
-         {transform:'translate(0,0) scale(1.04,1.03)',opacity:1,offset:.8},
-         {transform:'none',opacity:0}
-       ],{duration:290,easing:'cubic-bezier(.22,1.35,.36,1)'});
-       anim.onfinish=()=>{if(lens===el)remove()};
-     });
-
+   if(bar?.matches(rails)&&!bar.matches('.mode-seg')&&target.matches('[aria-pressed],[aria-selected]')){
+     const previous=[...bar.querySelectorAll(on)].find(btn=>btn.dataset.key===target.dataset.key);
+     if(previous&&previous!==target){
+       const bounds=bar.getBoundingClientRect();
+       const from=(taps.get(bar)?.face||previous).getBoundingClientRect();
+       const start={left:from.left-bounds.left,top:from.top-bounds.top,width:from.width,height:from.height};
+       finishTap(bar);
+       requestAnimationFrame(()=>{
+         if(reduced.matches||swipe?.drag||!bar.isConnected||!target.isConnected||!target.matches(on))return;
+         const now=bar.getBoundingClientRect();
+         moveTap(bar,target,{...start,left:now.left+start.left,top:now.top+start.top});
+       });
+     }
    }
    schedule();
  }
