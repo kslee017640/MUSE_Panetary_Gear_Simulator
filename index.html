@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.0 Codex</title>
+<title>유성기어 시뮬레이터 V7.1 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1788,7 +1788,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.0 • engineering workspace */
+/* V7.1 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2116,6 +2116,7 @@ body:has(#drive70[open]){overflow:hidden}
 #drive70 .plot{overflow-y:hidden}
 #drive70 .pick70 button{min-width:0}
 #drive70 *{-webkit-tap-highlight-color:transparent}
+#drive70 .pick70 button{padding:3px 0;line-height:1.2}#drive70 .pick70 small{display:block;font-size:13px;letter-spacing:-.5px}
 </style><style>.wrap{padding-top:14px}
 .wrap>header{margin-bottom:10px}
 .wrap>header h1{font-size:clamp(19px,3vw,26px);margin:0}
@@ -2176,7 +2177,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.0 · controls are separated from the moving diagram. */
+/* V7.1 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2236,7 +2237,7 @@ body:has(#drive70[open]){overflow:hidden}
 #cxLab #cxInternal{border-radius:0;color:var(--ink);background:var(--cxSoft)}
 #modeCst .playback button,.homeNav button,#planBar69 button{touch-action:manipulation}
 @media(max-width:700px){
- #modeTitle::after{content:" V7.0";font-size:12px;color:var(--muted)}
+ #modeTitle::after{content:" V7.1";font-size:12px;color:var(--muted)}
  .wrap .tab-bar button{min-width:0}
  .wrap .tab-bar button:focus-visible{outline-offset:-3px}
 }
@@ -2465,12 +2466,121 @@ window.tireRadiusUI=(()=>{
 #ratio67 th:first-child{text-align:left}
 #ratio67 tr>*:nth-child(3){color:#9b340e;background:#ffe7d6;font-weight:bold}
 #ratio67 small,#ratio67 p{line-height:1.6}
+</style><style>@media screen {
+:root{
+ --sea:#dcf1ff;
+ --mesh:radial-gradient(ellipse 42% 35% at 1% 26%,#23d9ee 0%,#5de4fb91 47%,transparent 83%),
+ radial-gradient(ellipse 42% 40% at 101% 13%,#ad90ff 0%,#b590ff88 42%,transparent 88%),
+ radial-gradient(ellipse 52% 45% at 105% 83%,#40eacb,#51e4f567 60%,transparent 90%),
+ radial-gradient(ellipse 54% 40% at 7% 96%,#829eff,transparent 95%),
+ linear-gradient(145deg,#b8d5ff,#e2f4ff 38%,#a8caff 70%,#c9fbf4);
+ --lens:rgba(244,251,255,.48);--well:rgba(251,254,255,.69);
+ --quiet:rgba(226,239,255,.67);--copy:#172c49;--strong:#061831;
+ --tint:#1145b2;--shine:#fff;--flare:#fff5;--edge:#ffffffbc;--low:#4283b94a;
+ --beam:rgba(255,255,255,.31);--aura:#0057f54d;--spot:#fff6;
+ --lift:0 12px 26px -12px #19457847,0 3px 7px -3px #1548842b;
+ --curve:cubic-bezier(.22,1.35,.36,1);
+ --rim:inset 1.6px 1.8px 1px var(--shine),inset -1px -1.4px 1px #ffffff91,inset -2px -3px 4px var(--low),inset 0 6px 13px var(--flare);
+ --glass:blur(18px) saturate(210%);
+}
+@media(prefers-color-scheme:dark){
+ :root{
+ --sea:#06112a;
+ --mesh:radial-gradient(ellipse 54% 38% at -8% 24%,#008da9,#04648299 42%,transparent 85%),
+ radial-gradient(ellipse 48% 41% at 105% 10%,#7941d2,#4533aa77 52%,transparent 88%),
+ radial-gradient(ellipse 51% 37% at 102% 85%,#008581,#00476699 46%,transparent 91%),
+ radial-gradient(ellipse 56% 38% at 1% 96%,#204ba5,transparent 90%),
+ linear-gradient(141deg,#09172f,#0a1833 40%,#1e1a45 71%,#051831);
+ --lens:rgba(5,19,42,.54);--well:rgba(7,20,40,.74);--quiet:rgba(5,20,42,.72);
+ --copy:#d6e7ff;--strong:#f7fbff;--tint:#74f5ea;--shine:#ffffffb5;
+ --edge:#c9eaff63;--low:#03102ea6;--flare:#b3d7ff10;--beam:#f2fbff25;
+ --spot:#cceeff18;--aura:#37ebff55;
+ --lift:0 14px 30px -12px #0008,0 3px 8px -3px #03081785;
+ }
+}
+html body{background:var(--mesh) var(--sea) fixed;color:var(--strong);--ink:var(--strong);--muted:var(--copy)}
+.wrap>header .version-tag{color:var(--copy)}
+.wrap>header h1{letter-spacing:-.04em}
+html body :is(.card,.view-seg,.tab-bar,.mode-seg,.gear-overlay,.stat,.cxSection,.cxMetrics>div,.nvStats>div,.nvRail section,.nvResults>section,.help-card,#cxLab,#nvLab,#drive70,#info70),
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ --gx:22%;--gy:0%;
+ --spec:radial-gradient(ellipse 125px 75px at var(--gx) var(--gy),var(--spot),transparent 95%),linear-gradient(165deg,var(--beam),transparent 36%,transparent 80%,#93d7ff16);
+ background-color:var(--lens)!important;background-image:var(--spec)!important;
+ border-color:var(--edge)!important;
+ box-shadow:var(--rim),var(--lift)!important;
+ -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
+}
+html body :is(.card,.help-card,#cxLab,#nvLab,#info70,#drive70){border-radius:24px}
+html body :is(.card,.help-card,#cxLab,#nvLab,#drive70){
+ background-image:var(--spec),linear-gradient(var(--lens),var(--lens)),var(--mesh)!important;
+ background-size:auto,auto,116vw 112vh,116vw 112vh,116vw 112vh,116vw 112vh,116vw 112vh!important;
+ background-position:center;background-attachment:scroll,scroll,fixed,fixed,fixed,fixed,fixed;
+}
+html body .stage-card{background-image:var(--spec)!important}
+html.bend71 body :is(.view-seg,.tab-bar,.gear-overlay,#basis69,#modeMenu summary,.stage-card){
+ backdrop-filter:blur(18px) saturate(210%) url("#rim71");
+}
+html body :is(.stat .v,.cxMetrics strong,.nvStats strong,.nums b,.preset span){font-variant-numeric:tabular-nums}
+#drive70 .nums b{display:block}
+html body :is(.tab-bar,.view-seg,.gear-overlay) button[aria-pressed=false]{font-weight:600!important}
+html body .wrap>header{color:var(--strong)}
+html body #nvLab nav,html body #cxLab .cxNav{background:var(--lens);border-color:var(--edge);box-shadow:var(--rim);backdrop-filter:var(--glass)}
+
+html body .stage-card .stage{border-radius:20px;background-color:var(--well);background-image:radial-gradient(#799abe42 .85px,transparent 1px);background-size:16px 16px}
+html body :is(.view-seg,.tab-bar,.gear-overlay){border-radius:23px;background-color:var(--lens)!important}
+html body :is(.stat,.nvStats>div,.cxMetrics>div,.cxSection){background-color:var(--well)!important;border-radius:16px}
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ border-radius:19px!important;background-color:var(--quiet)!important;color:var(--copy)!important;
+ box-shadow:inset 1.5px 1.6px 1px var(--shine),inset -1px -1px 1px #ffffff65,0 3px 8px #12285514!important;
+ transition:scale .27s var(--curve),background-color .12s,color .12s;
+}
+html body :is(button[aria-pressed],button[aria-selected],button[role=switch],#modeMenu summary,#basis69) :is(span,b,small),
+html body :is(#modeTitle,#basis69,#modeMenu summary)::after{color:inherit!important;opacity:1!important}
+html body :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],#planBar69 select,#open70,.homeNav button[aria-pressed=true],#drive70 button[aria-pressed=true],.tab-bar button[aria-selected=true]){
+ background-color:var(--tint)!important;
+ background-image:linear-gradient(178deg,#fff9,transparent 20%,#ffffff06 48%,#0001 75%,#fff2),radial-gradient(ellipse 55% 60% at var(--gx) var(--gy),#ffffff38,transparent)!important;
+ color:var(--well-ink,#fff)!important;font-weight:800!important;
+ border-color:#ffffffb0!important;
+ box-shadow:inset 1.8px 2px 1px #fffffff0,inset -1.2px -1.5px 1px #ffffffae,inset 0 -5px 7px #001a5226,0 4px 14px var(--aura)!important;
+}
+@media(prefers-color-scheme:dark){:root{--well-ink:#051b31}}
+html body #drive70{color:var(--strong)}
+html body #drive70 :is(p,.nums,.nums b){color:var(--strong)}
+html body #drive70 #info70{background-color:var(--well)!important}
+html body #drive70 .plot{border-radius:20px}
+html body #drive70 button{border-radius:16px!important}
+html body :is(button,summary):active:not(:disabled){scale:1.035}
+html body :is(button[aria-pressed],button[aria-selected]):disabled{opacity:1;filter:grayscale(.9)}
+html body :is(.stat .v,.cxMetrics strong,.nvStats b,.nums b){font-variant-numeric:tabular-nums}
+html body .wrap :is(.hint,.basisNote,.stat .k,.homeSpeeds summary){color:var(--copy)}
+html body input:is([type=checkbox],[type=radio]){accent-color:var(--tint)}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button,summary){transition:none!important;scale:none!important}
+}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ html body button.arrival71{position:relative;isolation:isolate;overflow:visible!important;z-index:2}
+ html body button.arrival71::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;transform-origin:left center;
+ background:linear-gradient(#ffffff65,transparent 32%,#0001),var(--tint);
+ box-shadow:inset 1.7px 2px 1px #fff, inset -1px -1.5px 1px #fff9,0 3px 9px var(--aura);
+ animation:float71 .4s var(--curve) both}
+ @keyframes float71{from{transform:translate(var(--slide-x),var(--slide-y)) scale(var(--slide-w),.93);opacity:.66}to{transform:none;opacity:1}}
+}
+@media screen{
+ html body .sheet-bar{background:linear-gradient(115deg,#12365a,#1c507b);color:white}
+ html body .sheet-bar :is(.cur-gear,.help-btn){background:#0d3156;color:white}
+ html body .sheet-bar small{opacity:1}
+ html body .wrap :is(.cxHead,.nvHead) small{opacity:1}
+ html body #nvLab{--nv-blue:var(--tint)}
+ html body :is(button[aria-selected],button[aria-pressed],summary):focus-visible{outline:3px solid var(--strong);outline-offset:-3px}
+ html body :is(button[aria-selected=true],button[aria-pressed=true]):focus-visible{outline-color:var(--well-ink,#fff)}
+}
 </style></head>
 <body>
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.0 Codex",
+  "version": "V7.1 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
@@ -4198,7 +4308,7 @@ window.tireRadiusUI=(()=>{
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.0 · Codex</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.1 · Codex</span></h1>
   </header>
 
   <div class="top-controls">
@@ -7150,7 +7260,7 @@ window.tireRadiusUI=(()=>{
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.0 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.1 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -23256,7 +23366,7 @@ three/build/three.module.js:
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.0_기존모드.csv";
+      a.href=url; a.download="Codex_V7.1_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -24740,7 +24850,7 @@ three/build/three.module.js:
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.0 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.1 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -25695,7 +25805,7 @@ three/build/three.module.js:
     });
     return {
       handoff_version:1,
-      version:"V7.0 Codex",
+      version:"V7.1 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
@@ -26217,7 +26327,7 @@ three/build/three.module.js:
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.0_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.1_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
@@ -26408,7 +26518,7 @@ three/build/three.module.js:
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.0",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.1",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -28689,7 +28799,7 @@ three/build/three.module.js:
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,table,tr{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.0　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.1　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -31963,7 +32073,7 @@ three/build/three.module.js:
     box.id='drive70';box.setAttribute('aria-label','전륜 전체 동력 경로');
     document.body.append(box);
     box.innerHTML=`<section>
-      <header><strong>전륜 동력 경로</strong><button aria-label="그림 축소" id="less70">−</button><button aria-label="그림 확대" id="more70">＋</button><button id="exit70">닫기</button></header>
+      <header><strong>전륜 동력</strong><button id="depth71" aria-label="입체 보기" aria-pressed="true">입체</button><button aria-label="그림 축소" id="less70">−</button><button aria-label="그림 확대" id="more70">＋</button><button id="exit70">닫기</button></header>
       <nav aria-label="전체 경로 설계안">${[...'ABC'].map((a,i)=>'<button data-plan="'+i+'">'+a+'안</button>').join('')}<button id="play70"></button></nav>
       <nav aria-label="4단 기어 선택">${['1단','2단','직결','4단'].map((a,i)=>'<button data-stage="'+(i+1)+'">'+a+'</button>').join('')}</nav>
       <div id="scope70"></div>
@@ -31974,6 +32084,7 @@ three/build/three.module.js:
     const labels=['미정','가정','목표','확정','예시'];
     const names={P:'P3 피니언',I:'아이들',M:'TR 드라이브 · 합류',T:'TR 드리븐',O:'아웃풋',D:'디프',A:'4단 유성기어 출력'};
     const mint='#62ead0',blue='#84bdff',gold='#ffcb76';
+    let depth=true;
     let selected='M',nodes={},rotors=[],zoom=1,phase=0,flow=0;
     const num=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:1});
     function select(k){
@@ -32034,10 +32145,11 @@ three/build/three.module.js:
         tip:$('basis69').textContent}};
       const a=z.m/Math.cos(z.b*Math.PI/180),b=z.u/Math.cos(z.j*Math.PI/180);
       const sum=[...row].reduce((t,k)=>t+z[k],0);
-      const scale=Math.min(362/(a*sum),362/(b*(z.D+z.O)),126/(a*Math.max(...[...row].map(k=>z[k]))),126/(b*Math.max(z.O,z.D)));
+      const scale=Math.min(352/(Math.max((sum-z.T/2)*a,(z.D+z.O/2)*b)+Math.max(z.T*a,z.O*b)/2),362/(a*sum),362/(b*(z.D+z.O)),126/(a*Math.max(...[...row].map(k=>z[k]))),126/(b*Math.max(z.O,z.D)));
       const pos={};
       function layout(seq,d,y){
-        let x=200-[...seq].reduce((t,k)=>t+z[k]*d/2,0),f=0;
+        const axis=200+scale*(Math.max((sum-z.T/2)*a,(z.D+z.O/2)*b)-Math.max(z.T*a,z.O*b)/2)/2;
+        let x=axis-(seq===row?sum-z.T/2:z.D+z.O/2)*d,f=0;
         for(const k of seq){
           const r=z[k]*d/2;
           pos[k]={x:x+r,y,r,f};x+=2*r;
@@ -32046,42 +32158,77 @@ three/build/three.module.js:
           if(seq.indexOf(k)+1<seq.length)f=(f+z[seq[seq.indexOf(k)+1]]/2)%1;
         }
       }
-      layout(row,a*scale,149);layout('DO',b*scale,330);
+      layout(row,a*scale,149);layout('DO',b*scale,323);
       const {M,T,O,D,P}=pos;
       const path=(points,c)=>`<path d="${points}" fill="none" stroke="${c}" stroke-width="6" opacity=".25"/><path class="flow70" d="${points}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="6 10"/>`;
-      const txt=(x,y,t,c='#fff')=>`<text x="${x}" y="${y}" font-size="16" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
+      const txt=(x,y,t,c='#fff',size=16)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${c}" font-weight="700" text-anchor="middle">${t}</text>`;
       const start=k=>`<g data-node="${k}" role="button" aria-label="${names[k]}" tabindex="0">`;
-      let art=`<svg viewBox="0 0 400 410" role="group" aria-label="동력 경로 펼침도"><defs><linearGradient id="metal70" x2=".7" y2="1"><stop stop-color="#f6feff"/><stop offset=".55" stop-color="#829ab4"/><stop offset="1" stop-color="#dceefa"/></linearGradient></defs>`;
-      art+=path('M22 28H303V62H'+M.x+'V149',blue)+path('M'+P.x+' 72V149H'+M.x,mint)+path('M'+M.x+' 149H'+T.x+'L'+O.x+' 330H'+D.x,gold);
+      const tilt=depth ? .78 : 1,thick=depth?12:0;
+      let art=`<svg viewBox="0 0 400 410" role="group" aria-label="동력 경로 펼침도"><defs>
+        <linearGradient id="metal70" x2=".65" y2=".95"><stop stop-color="#c9e5f4"/><stop offset=".26" stop-color="#6886a3"/><stop offset=".58" stop-color="#edf7ff"/><stop offset="1" stop-color="#7994b2"/></linearGradient>
+        <linearGradient id="shaft71"><stop stop-color="#855829"/><stop offset=".32" stop-color="#ffebbb"/><stop offset=".6" stop-color="#c69955"/><stop offset="1" stop-color="#56371c"/></linearGradient>
+        <radialGradient id="well71"><stop stop-color="#34516c"/><stop offset=".8" stop-color="#112439"/><stop offset="1" stop-color="#06111d"/></radialGradient>
+        <pattern id="mesh71" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#799bb3" opacity=".12"/></pattern>
+        </defs><rect width="400" height="410" fill="url(#mesh71)"/>`;
+      const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+      const chip=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y-14}" width="${w}" height="27" rx="7" fill="#0c1c2f" stroke="${c}" stroke-opacity=".65"/>`+txt(x,y+5,t,c,15);
+      const arrow=(x,y,angle,c)=>`<path d="M-5 -6L4 0L-5 6" transform="translate(${x} ${y}) rotate(${angle})" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+      const px=clamp(P.x,27,345),mx=clamp(M.x,px+71,357);
+      art+=path('M22 28H319V63H'+mx+'V85L'+M.x+' 149',blue)+path('M'+px+' 80L'+P.x+' 149',mint);
       for(const [x,w,t] of [[6,66,'엔진'],[92,54,'E/C'],[165,52,'P2'],[242,150,'4AT × '+i.toFixed(3)]]){
         art+=(x===242?start('A'):'<g>')+`<rect x="${x}" y="6" width="${w}" height="44" rx="11" fill="#132d48" stroke="${blue}"/>`+txt(x+w/2,34,t,blue)+'</g>';
       }
-      art+=txt(P.x,78,'P3',mint)+txt(200,246,'T ∥ O  동축',gold);
+      art+=chip(px,74,48,'P3',mint)+chip(mx,74,82,'4단 출력',blue);
+      art+=`<rect x="${T.x-9}" y="149" width="18" height="174" fill="url(#shaft71)" rx="6"/>`+path('M'+T.x+' 149V323',gold);
+      const labelX=clamp(T.x-65,63,332);
+      art+=chip(labelX,252,105,'T · O 동축',gold)+arrow(T.x,252,90,gold);
+      art+=path('M'+P.x+' 149V219',mint)+path('M'+M.x+' 149V219',blue);
       for(const [k,{x,y,r,f}] of Object.entries(pos)){
         const c='PI'.includes(k)?mint:k==='M'?blue:gold;
+        const h=Math.min(15,r*.68);
         art+=start(k)+`<g transform="translate(${x} ${y})">
-          <g id="spin70${k}"><polygon points="${wheel(z[k],r)}" fill="url(#metal70)" stroke="#091727" stroke-width=".6"/>
-          <circle r="${r*.79}" fill="#11283e" stroke="${c}" stroke-width="1.5"/>
-          ${Array.from({length:6},(_,j)=>`<path transform="rotate(${60*j})" d="M0 0H${r*.78}" stroke="${j?'#536d86':c}" stroke-width="${r*.13}"/>`).join('')}
-          <circle cx="${r*.86}" cy="0" r="${Math.max(1.6,r*.047)}" fill="#082136"/>
-          </g><circle r="${Math.min(13,r*.67)}" fill="#081423" stroke="${c}"/>${txt(0,6,k,c)}
-          <circle r="${Math.max(23,r)}" fill="transparent" class="hit70"/></g></g>`;
+          <ellipse cy="${thick+4}" rx="${r+2}" ry="${tilt*r+3}" fill="#020b15" opacity=".63"/>
+          <g transform="scale(1 ${tilt})">
+          <defs><polygon id="teeth71${k}" points="${wheel(z[k],r)}"/></defs>
+          ${depth?Array.from({length:8},(_,j)=>`<use href="#spin70${k}" y="${(8-j)*thick/8/tilt}" fill="${j===0?'#0b1725':j===2?'#6c8499':'#415970'}" stroke="#0a1725" stroke-width=".45"/>`).join(''):''}
+          <g id="spin70${k}">
+            <use href="#teeth71${k}"/>
+          </g>
+          <use href="#teeth71${k}" id="face71${k}" fill="url(#metal70)" stroke="#091727" stroke-width=".6"/>
+          <circle r="${r*.82}" fill="url(#well71)" stroke="${c}" stroke-width="1.6"/>
+          <g id="hub71${k}">
+          ${Array.from({length:6},(_,j)=>`<g transform="rotate(${60*j})"><path d="M0 0H${r*.8}" stroke="${j?'#708ba6':c}" stroke-width="${r*.14}"/><circle cx="${r*.7}" r="${r*.043}" fill="#0a1929"/></g>`).join('')}
+          <circle cx="${r*.87}" r="${Math.max(1.8,r*.043)}" fill="#061525"/>
+          </g></g>
+          <circle r="${h}" fill="#081423" stroke="${c}" stroke-width="1.5"/>${txt(0,6,k,c)}
+          <ellipse rx="${Math.max(24,r)}" ry="${Math.max(24,r*tilt)}" fill="transparent" class="hit70"/></g></g>`;
       }
-      $("pick70").innerHTML=[...row+"OD"].map(k=>'<button data-node="'+k+'">'+k+'</button>').join("");
+      // Highlight torque handoff separately from the rotating teeth.
+      const mid=clamp(M.x,60,333);
+      art+='<g pointer-events="none">'+path('M'+P.x+' 219H'+mid,mint)+path('M'+mid+' 219H'+T.x,gold);
+      if(mid-P.x>63)art+=arrow((P.x+mid)/2,219,0,mint);
+      if(T.x-mid>63)art+=arrow((T.x+mid)/2,219,0,gold);
+      art+=chip(mid,219,86,'M 합류',gold)+txt(clamp(D.x,48,350),404,'디프 출력',gold,15)+'</g>';
+      const short={P:'피니언',I:'아이들',M:'합류',T:'전달',O:'출력',D:'디프'};
+      $("pick70").innerHTML=[...row+"OD"].map(k=>'<button data-node="'+k+'">'+k+'<small>'+short[k]+'</small></button>').join("");
       $('plot70').innerHTML=art+'</svg>';
-      rotors=Object.entries(pos).map(([k,q])=>({el:$('spin70'+k),offset:q.f*360/z[k],rate:n?rpm[k]/n:0}));
+      rotors=Object.entries(pos).map(([k,q])=>({els:['spin70','face71','hub71'].map(id=>$(id+k)),offset:q.f*360/z[k],rate:n?rpm[k]/n:0}));
       $('scope70').textContent=(missing.length?'예시 보완 · ':'')+'병렬 구동 가정 · 기어를 누르면 상세 표시';
-      $('source70').innerHTML='<p>축 방향 펼침도 · 피치원 비례, 배치각 생략. 회전은 입력 기준 저속 재생입니다. 점선은 전달 경로입니다.</p><p>E/C 체결 가정 · 입력 '+num(n)+' rpm, 엔진 '+num(hyb.engT)+' + P2 '+num(hyb.p2T)+' N·m, P3 '+num(tp)+' N·m ('+(v.tp==null?'하이브리드 입력 가정':tag('tp'))+'). 손실과 모터 한계는 제외합니다. 치면 검토용 출력축 하중은 별도입니다.</p><p>'+[...keys].map(k=>k+' '+z[k]+' ('+tag(k)+')').join(' · ')+'</p>';
+      $('source70').innerHTML='<p>입체 버튼으로 평면과 전환합니다. 축 방향 펼침도 · 피치원 비례, 배치각 생략. 회전은 입력 기준 저속 재생입니다. 점선은 전달 경로입니다.</p><p>E/C 체결 가정 · 입력 '+num(n)+' rpm, 엔진 '+num(hyb.engT)+' + P2 '+num(hyb.p2T)+' N·m, P3 '+num(tp)+' N·m ('+(v.tp==null?'하이브리드 입력 가정':tag('tp'))+'). 손실과 모터 한계는 제외합니다. 치면 검토용 출력축 하중은 별도입니다.</p><p>'+[...keys].map(k=>k+' '+z[k]+' ('+tag(k)+')').join(' · ')+'</p>';
       size();select(nodes[selected]?selected:'M');step(0);
     }
     function step(dt){
       if(!rotors.length)return;
       phase-=dt*60*state.dir*state.speed;
       flow=(flow+dt*40*state.speed)%16;
-      for(const q of rotors)q.el.setAttribute('transform','rotate('+(q.offset+phase*q.rate)+')');
+      for(const q of rotors)for(const el of q.els)el.setAttribute('transform','rotate('+(q.offset+phase*q.rate)+')');
       box.querySelectorAll('.flow70').forEach(el=>el.setAttribute('stroke-dashoffset',-flow));
     }
     $('open70').onclick=()=>{zoom=1;draw();box.showModal()};
+    $('depth71').onclick=()=>{
+      depth=!depth;$('depth71').setAttribute('aria-pressed',depth);
+      const angle=phase;draw();phase=angle;step(0);
+    };
     $('exit70').onclick=()=>box.close();
     $('play70').onclick=()=>{setPlaying(!state.playing);$('play70').textContent=state.playing?'정지':'재생'};
     $('less70').onclick=()=>{zoom=Math.max(1,zoom-.5);size()};
@@ -36845,7 +36992,7 @@ three/build/three.module.js:
 </script>
 
 <script>
-/* Codex FWD V7.0 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.1 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -37369,7 +37516,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.0.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.1.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -37384,7 +37531,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.0</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.1</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<p class="cxHint">'+hints[s]+'</p><div class="cxGrid"><div><div class="cxBar"><b>'+abc[state.active]+'안 · '+steps[s]+'</b><small id="cxCount"></small></div>'+
@@ -37394,7 +37541,7 @@ function draw(){
  root.querySelectorAll('[data-source]').forEach(t=>t.value=p.sources[t.dataset.source]||'');$('Note').value=p.note;$('Msg').textContent=msg;results()
 }
 function pack(){
- return {kind:'Codex-FWD',schema:1,version:'7.0',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
+ return {kind:'Codex-FWD',schema:1,version:'7.1',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
 }
 function restore(o){
  if(o?.kind!=='Codex-FWD'||o.schema!==1||!Array.isArray(o.plans)||o.plans.length!==3||![0,1,2].includes(o.active)||!Number.isInteger(o.step)||!steps[o.step])throw Error();
@@ -37410,7 +37557,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.0_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.1_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -38052,7 +38199,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.0.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.1.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -38643,17 +38790,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.0</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.1</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.0</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.1</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.0_Report.html';
+ a.download='Codex_NVH_V7.1_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -38664,7 +38811,7 @@ function draw(){
  row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
- const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.0</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.1</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
  let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
@@ -38781,5 +38928,95 @@ if(!root.parentElement.hidden)draw();
     el.addEventListener('click',()=>{if(!id('modeCst').hidden)show('motion')});
 })();
 
+</script><script>// Presentation only. Never replace a calculated value or a control.
+(()=>{
+ // Displace the backdrop only. The field is neutral over the middle of
+ // the lens and bends the four edges inwards. Text stays on a flat plane.
+ if(CSS.supports('backdrop-filter','url("#rim71") blur(18px) saturate(210%)') && /Chrom(e|ium)/.test(navigator.userAgent)){
+   const ns='http://www.w3.org/2000/svg';
+   const defs=document.createElementNS(ns,'svg');
+   defs.setAttribute('aria-hidden','true');
+   defs.style.cssText='position:fixed;width:0;height:0;pointer-events:none';
+   const field=`<svg xmlns="${ns}" width="320" height="80" viewBox="0 0 320 80" preserveAspectRatio="none">
+    <defs><linearGradient id="x"><stop stop-color="#ff0000"/><stop offset=".05" stop-color="#800000"/><stop offset=".95" stop-color="#800000"/><stop offset="1" stop-color="#000000"/></linearGradient>
+    <linearGradient id="y" x2="0" y2="1"><stop stop-color="#00ff00"/><stop offset=".22" stop-color="#008000"/><stop offset=".78" stop-color="#008000"/><stop offset="1" stop-color="#000000"/></linearGradient></defs>
+    <rect width="320" height="80" fill="url(#x)"/><rect width="320" height="80" style="mix-blend-mode:screen" fill="url(#y)"/></svg>`;
+   defs.innerHTML=`<defs><filter id="rim71" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+     <feImage href="data:image/svg+xml;base64,${btoa(field)}" preserveAspectRatio="none" result="map"/>
+     <feDisplacementMap in="SourceGraphic" in2="map" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+   </filter></defs>`;
+   document.body.append(defs);
+   document.documentElement.classList.add('bend71');
+ }
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const surface='.card,.view-seg,.tab-bar,.gear-overlay,.stat,.cxSection,.cxMetrics>div,.nvStats>div,.nvRail section,.nvResults>section,#info70,#modeMenu summary,#basis69,.playback button,.homeNav button,#open70,button[aria-pressed],button[aria-selected],#drive70 button';
+ let hot,point,frame;
+ function clear(){
+   if(hot){hot.style.removeProperty('--gx');hot.style.removeProperty('--gy');hot=null}
+ }
+ function shine(){
+   frame=0;
+   const el=point.target.closest?.(surface);
+   if(el!==hot)clear();
+   if(!el||reduced.matches)return;
+   hot=el;
+   const rect=el.getBoundingClientRect();
+   el.style.setProperty('--gx',Math.round(point.clientX-rect.left)+'px');
+   el.style.setProperty('--gy',Math.round(point.clientY-rect.top)+'px');
+ }
+ for(const type of ['pointermove','pointerdown'])document.addEventListener(type,e=>{
+   point=e;if(!frame)frame=requestAnimationFrame(shine);
+ },{passive:true});
+ document.addEventListener('pointerleave',clear);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(clear,250)});
+ const group='.nvHead,.tab-bar,.gear-overlay,.view-seg,.homeNav,.cxNav,#nvLab nav,#drive70 nav,.nvBar,.cxBar';
+ const on='button[aria-selected=true],button[aria-pressed=true]';
+ const nums='.stat .v,.cxMetrics strong,.nvStats b,.nvStats strong,#info70 .nums b,.preset span';
+ const last=new Map();
+ let pending=0,force=false;
+ function roll(){
+   pending=0;
+   if(reduced.matches)return;
+   document.querySelectorAll(nums).forEach((el,i)=>{
+     const value=el.textContent.trim();
+     if(!/\d/.test(value)||!el.getClientRects().length)return;
+     const key=el.id||i;
+     if((force||last.get(key)!==value)&&el.getBoundingClientRect().top<innerHeight){
+       el.animate([{translate:'0 .38em',opacity:.8},{translate:'0 -.06em',opacity:1,offset:.76},{translate:'0 0'}],{duration:315,easing:'ease-out'});
+     }
+     last.set(key,value);
+   });
+   force=false;
+ }
+ function schedule(){if(!pending)pending=requestAnimationFrame(roll)}
+ function before(e){
+   if(reduced.matches)return;
+   const target=e.target.closest?.('button'),bar=target?.closest(group);
+   const previous=bar?.querySelector(on);
+   if(previous&&target!==previous){
+     const a=previous.getBoundingClientRect();
+     requestAnimationFrame(()=>{
+       const active=bar.isConnected?bar.querySelector(on):document.elementFromPoint(e.clientX,e.clientY)?.closest(group)?.querySelector(on);
+       if(!active||!a.width||active===previous)return;
+       const b=active.getBoundingClientRect();
+       if(!b.width||Math.abs(a.top-b.top)>100)return;
+       active.style.setProperty('--slide-x',a.left-b.left+'px');
+       active.style.setProperty('--slide-y',a.top-b.top+'px');
+       active.style.setProperty('--slide-w',a.width/b.width);
+       active.classList.add('arrival71');
+     });
+     force=true;
+   }
+   schedule();
+ }
+ document.addEventListener('click',before,true);
+ document.addEventListener('animationend',e=>{if(e.animationName==='float71')e.target.classList.remove('arrival71')});
+ document.addEventListener('change',schedule,true);
+ document.addEventListener('input',schedule,true);
+ new MutationObserver(records=>{
+   if(records.some(r=>r.target.nodeType===1&&r.target.matches(nums+',#info70,.stat,.cxMetrics,.nvStats')))schedule()
+ }).observe(document.body,{subtree:true,childList:true});
+ schedule();
+})();
 </script></body>
 </html>

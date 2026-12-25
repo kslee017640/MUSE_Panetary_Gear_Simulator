@@ -1,0 +1,109 @@
+@media screen {
+:root{
+ --sea:#dcf1ff;
+ --mesh:radial-gradient(ellipse 42% 35% at 1% 26%,#23d9ee 0%,#5de4fb91 47%,transparent 83%),
+ radial-gradient(ellipse 42% 40% at 101% 13%,#ad90ff 0%,#b590ff88 42%,transparent 88%),
+ radial-gradient(ellipse 52% 45% at 105% 83%,#40eacb,#51e4f567 60%,transparent 90%),
+ radial-gradient(ellipse 54% 40% at 7% 96%,#829eff,transparent 95%),
+ linear-gradient(145deg,#b8d5ff,#e2f4ff 38%,#a8caff 70%,#c9fbf4);
+ --lens:rgba(244,251,255,.48);--well:rgba(251,254,255,.69);
+ --quiet:rgba(226,239,255,.67);--copy:#172c49;--strong:#061831;
+ --tint:#1145b2;--shine:#fff;--flare:#fff5;--edge:#ffffffbc;--low:#4283b94a;
+ --beam:rgba(255,255,255,.31);--aura:#0057f54d;--spot:#fff6;
+ --lift:0 12px 26px -12px #19457847,0 3px 7px -3px #1548842b;
+ --curve:cubic-bezier(.22,1.35,.36,1);
+ --rim:inset 1.6px 1.8px 1px var(--shine),inset -1px -1.4px 1px #ffffff91,inset -2px -3px 4px var(--low),inset 0 6px 13px var(--flare);
+ --glass:blur(18px) saturate(210%);
+}
+@media(prefers-color-scheme:dark){
+ :root{
+ --sea:#06112a;
+ --mesh:radial-gradient(ellipse 54% 38% at -8% 24%,#008da9,#04648299 42%,transparent 85%),
+ radial-gradient(ellipse 48% 41% at 105% 10%,#7941d2,#4533aa77 52%,transparent 88%),
+ radial-gradient(ellipse 51% 37% at 102% 85%,#008581,#00476699 46%,transparent 91%),
+ radial-gradient(ellipse 56% 38% at 1% 96%,#204ba5,transparent 90%),
+ linear-gradient(141deg,#09172f,#0a1833 40%,#1e1a45 71%,#051831);
+ --lens:rgba(5,19,42,.54);--well:rgba(7,20,40,.74);--quiet:rgba(5,20,42,.72);
+ --copy:#d6e7ff;--strong:#f7fbff;--tint:#74f5ea;--shine:#ffffffb5;
+ --edge:#c9eaff63;--low:#03102ea6;--flare:#b3d7ff10;--beam:#f2fbff25;
+ --spot:#cceeff18;--aura:#37ebff55;
+ --lift:0 14px 30px -12px #0008,0 3px 8px -3px #03081785;
+ }
+}
+html body{background:var(--mesh) var(--sea) fixed;color:var(--strong);--ink:var(--strong);--muted:var(--copy)}
+.wrap>header .version-tag{color:var(--copy)}
+.wrap>header h1{letter-spacing:-.04em}
+html body :is(.card,.view-seg,.tab-bar,.mode-seg,.gear-overlay,.stat,.cxSection,.cxMetrics>div,.nvStats>div,.nvRail section,.nvResults>section,.help-card,#cxLab,#nvLab,#drive70,#info70),
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ --gx:22%;--gy:0%;
+ --spec:radial-gradient(ellipse 125px 75px at var(--gx) var(--gy),var(--spot),transparent 95%),linear-gradient(165deg,var(--beam),transparent 36%,transparent 80%,#93d7ff16);
+ background-color:var(--lens)!important;background-image:var(--spec)!important;
+ border-color:var(--edge)!important;
+ box-shadow:var(--rim),var(--lift)!important;
+ -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
+}
+html body :is(.card,.help-card,#cxLab,#nvLab,#info70,#drive70){border-radius:24px}
+html body :is(.card,.help-card,#cxLab,#nvLab,#drive70){
+ background-image:var(--spec),linear-gradient(var(--lens),var(--lens)),var(--mesh)!important;
+ background-size:auto,auto,116vw 112vh,116vw 112vh,116vw 112vh,116vw 112vh,116vw 112vh!important;
+ background-position:center;background-attachment:scroll,scroll,fixed,fixed,fixed,fixed,fixed;
+}
+html body .stage-card{background-image:var(--spec)!important}
+html.bend71 body :is(.view-seg,.tab-bar,.gear-overlay,#basis69,#modeMenu summary,.stage-card){
+ backdrop-filter:blur(18px) saturate(210%) url("#rim71");
+}
+html body :is(.stat .v,.cxMetrics strong,.nvStats strong,.nums b,.preset span){font-variant-numeric:tabular-nums}
+#drive70 .nums b{display:block}
+html body :is(.tab-bar,.view-seg,.gear-overlay) button[aria-pressed=false]{font-weight:600!important}
+html body .wrap>header{color:var(--strong)}
+html body #nvLab nav,html body #cxLab .cxNav{background:var(--lens);border-color:var(--edge);box-shadow:var(--rim);backdrop-filter:var(--glass)}
+
+html body .stage-card .stage{border-radius:20px;background-color:var(--well);background-image:radial-gradient(#799abe42 .85px,transparent 1px);background-size:16px 16px}
+html body :is(.view-seg,.tab-bar,.gear-overlay){border-radius:23px;background-color:var(--lens)!important}
+html body :is(.stat,.nvStats>div,.cxMetrics>div,.cxSection){background-color:var(--well)!important;border-radius:16px}
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ border-radius:19px!important;background-color:var(--quiet)!important;color:var(--copy)!important;
+ box-shadow:inset 1.5px 1.6px 1px var(--shine),inset -1px -1px 1px #ffffff65,0 3px 8px #12285514!important;
+ transition:scale .27s var(--curve),background-color .12s,color .12s;
+}
+html body :is(button[aria-pressed],button[aria-selected],button[role=switch],#modeMenu summary,#basis69) :is(span,b,small),
+html body :is(#modeTitle,#basis69,#modeMenu summary)::after{color:inherit!important;opacity:1!important}
+html body :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],#planBar69 select,#open70,.homeNav button[aria-pressed=true],#drive70 button[aria-pressed=true],.tab-bar button[aria-selected=true]){
+ background-color:var(--tint)!important;
+ background-image:linear-gradient(178deg,#fff9,transparent 20%,#ffffff06 48%,#0001 75%,#fff2),radial-gradient(ellipse 55% 60% at var(--gx) var(--gy),#ffffff38,transparent)!important;
+ color:var(--well-ink,#fff)!important;font-weight:800!important;
+ border-color:#ffffffb0!important;
+ box-shadow:inset 1.8px 2px 1px #fffffff0,inset -1.2px -1.5px 1px #ffffffae,inset 0 -5px 7px #001a5226,0 4px 14px var(--aura)!important;
+}
+@media(prefers-color-scheme:dark){:root{--well-ink:#051b31}}
+html body #drive70{color:var(--strong)}
+html body #drive70 :is(p,.nums,.nums b){color:var(--strong)}
+html body #drive70 #info70{background-color:var(--well)!important}
+html body #drive70 .plot{border-radius:20px}
+html body #drive70 button{border-radius:16px!important}
+html body :is(button,summary):active:not(:disabled){scale:1.035}
+html body :is(button[aria-pressed],button[aria-selected]):disabled{opacity:1;filter:grayscale(.9)}
+html body :is(.stat .v,.cxMetrics strong,.nvStats b,.nums b){font-variant-numeric:tabular-nums}
+html body .wrap :is(.hint,.basisNote,.stat .k,.homeSpeeds summary){color:var(--copy)}
+html body input:is([type=checkbox],[type=radio]){accent-color:var(--tint)}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button,summary){transition:none!important;scale:none!important}
+}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ html body button.arrival71{position:relative;isolation:isolate;overflow:visible!important;z-index:2}
+ html body button.arrival71::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;transform-origin:left center;
+ background:linear-gradient(#ffffff65,transparent 32%,#0001),var(--tint);
+ box-shadow:inset 1.7px 2px 1px #fff, inset -1px -1.5px 1px #fff9,0 3px 9px var(--aura);
+ animation:float71 .4s var(--curve) both}
+ @keyframes float71{from{transform:translate(var(--slide-x),var(--slide-y)) scale(var(--slide-w),.93);opacity:.66}to{transform:none;opacity:1}}
+}
+@media screen{
+ html body .sheet-bar{background:linear-gradient(115deg,#12365a,#1c507b);color:white}
+ html body .sheet-bar :is(.cur-gear,.help-btn){background:#0d3156;color:white}
+ html body .sheet-bar small{opacity:1}
+ html body .wrap :is(.cxHead,.nvHead) small{opacity:1}
+ html body #nvLab{--nv-blue:var(--tint)}
+ html body :is(button[aria-selected],button[aria-pressed],summary):focus-visible{outline:3px solid var(--strong);outline-offset:-3px}
+ html body :is(button[aria-selected=true],button[aria-pressed=true]):focus-visible{outline-color:var(--well-ink,#fff)}
+}
