@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.2 Codex</title>
+<title>유성기어 시뮬레이터 V7.3 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1788,7 +1788,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.2 • engineering workspace */
+/* V7.3 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2177,7 +2177,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.2 · controls are separated from the moving diagram. */
+/* V7.3 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2237,7 +2237,7 @@ body:has(#drive70[open]){overflow:hidden}
 #cxLab #cxInternal{border-radius:0;color:var(--ink);background:var(--cxSoft)}
 #modeCst .playback button,.homeNav button,#planBar69 button{touch-action:manipulation}
 @media(max-width:700px){
- #modeTitle::after{content:" V7.2";font-size:12px;color:var(--muted)}
+ #modeTitle::after{content:" V7.3";font-size:12px;color:var(--muted)}
  .wrap .tab-bar button{min-width:0}
  .wrap .tab-bar button:focus-visible{outline-offset:-3px}
 }
@@ -2468,7 +2468,7 @@ window.tireRadiusUI=(()=>{
 #ratio67 small,#ratio67 p{line-height:1.6}
 </style><style>@media screen{
 :root{
- --sea:#dcf5ff;--copy:#132843;--strong:#04152b;--tint:#073d9c;--rest72:rgba(7,61,156,.86);
+ --sea:#dcf5ff;--copy:#132843;--strong:#04152b;--tint:#073d9c;--rest73:rgba(248,253,255,.26);--glow73:#2767d940;
  --mesh:radial-gradient(ellipse 65% 44% at 0% 25%,#62e7fb,transparent 88%),radial-gradient(ellipse 57% 55% at 104% 0%,#c09fff,transparent 90%),radial-gradient(ellipse 60% 64% at 108% 83%,#4eedce,transparent 96%),linear-gradient(150deg,#99bfff,#e9faff 44%,#96baff);
  --band:#4486ff4a;--ray:#fff9;--line72:#30588a24;
  --lens:rgba(245,252,255,.035);--well:rgba(248,253,255,.055);--quiet:rgba(243,250,255,.025);
@@ -2479,7 +2479,7 @@ window.tireRadiusUI=(()=>{
 }
 @media(prefers-color-scheme:dark){
  :root{
- --sea:#071426;--copy:#e4f2ff;--strong:#fff;--tint:#71fae3;--rest72:rgba(113,250,227,.86);--well-ink:#04182a;
+ --sea:#071426;--copy:#e4f2ff;--strong:#fff;--tint:#71fae3;--rest73:rgba(10,21,48,.13);--glow73:#a7dcff56;
  --mesh:radial-gradient(ellipse 67% 50% at -12% 28%,#00627d,transparent 88%),radial-gradient(ellipse 65% 54% at 106% 0%,#5734a6,transparent 88%),radial-gradient(ellipse 75% 64% at 116% 89%,#006b66,transparent 91%),linear-gradient(145deg,#091a39,#08122a 50%,#1b295b);
  --band:#655fff38;--ray:#79cdff26;--line72:#8de3ff22;
  --lens:rgba(3,14,29,.035);--well:rgba(3,14,32,.06);--quiet:rgba(0,10,24,.04);
@@ -2533,13 +2533,12 @@ html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.hom
 html body :is(button[aria-pressed],button[aria-selected],button[role=switch],#modeMenu summary,#basis69) :is(span,b,small),
 html body :is(#modeTitle,#basis69,#modeMenu summary)::after{color:inherit!important;opacity:1!important}
 html body :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],#planBar69 select,#open70,.homeNav button[aria-pressed=true],#drive70 button[aria-pressed=true],.tab-bar button[aria-selected=true]){
- background-color:var(--tint)!important;
- background-image:linear-gradient(178deg,#fff9,transparent 20%,#ffffff06 48%,#0001 75%,#fff2),radial-gradient(ellipse 55% 60% at var(--gx) var(--gy),#ffffff38,transparent)!important;
- color:var(--well-ink,#fff)!important;font-weight:800!important;
- border-color:#ffffffb0!important;
- box-shadow:inset 1.8px 2px 1px #fffffff0,inset -1.2px -1.5px 1px #ffffffae,inset 0 -5px 7px #001a5226,0 4px 14px var(--aura)!important;
+ color:var(--strong)!important;font-weight:800!important;
+ background-color:var(--rest73)!important;
+ background-image:linear-gradient(174deg,#ffffff55,transparent 16%,#cfebff0b 65%,#ffffff23),radial-gradient(ellipse 46px 9px at var(--gx) 0%,#fff4,transparent)!important;
+ border-color:#ffffff9e!important;
+ box-shadow:inset 1px 1.6px 1px #fffffff0,inset -1px -1.4px 1px #ffffff88,inset 0 -4px 8px var(--glow73),0 2px 11px var(--glow73)!important;
 }
-@media(prefers-color-scheme:dark){:root{--well-ink:#051b31}}
 html body #drive70{color:var(--strong)}
 html body #drive70 :is(p,.nums,.nums b){color:var(--strong)}
 html body #drive70 #info70{background-color:var(--well)!important}
@@ -2561,7 +2560,7 @@ html body input:is([type=checkbox],[type=radio]){accent-color:var(--tint)}
  html body .wrap :is(.cxHead,.nvHead) small{opacity:1}
  html body #nvLab{--nv-blue:var(--tint)}
  html body :is(button[aria-selected],button[aria-pressed],summary):focus-visible{outline:3px solid var(--strong);outline-offset:-3px}
- html body :is(button[aria-selected=true],button[aria-pressed=true]):focus-visible{outline-color:var(--well-ink,#fff)}
+ html body :is(button[aria-selected=true],button[aria-pressed=true]):focus-visible{outline-color:var(--strong)}
 }
 @media screen{
 html body :is(.help-card,#drive70){background-image:var(--spec),var(--mesh)!important}
@@ -2569,11 +2568,6 @@ html body :is(.nvHead,.cxHead,.sheet-bar,.hyb-type,.mode-banner){--quiet:#102449
 html body :is(.nvHead,.cxHead,.sheet-bar,.hyb-type,.mode-banner) button[aria-pressed=false]{color:#eaf5ff!important;background-color:#102449!important}
 html body :is(.tab-bar,.view-seg,.gear-overlay,.homeNav,#drive70 nav) button[aria-pressed=false],
 html body .tab-bar button[aria-selected=false]{box-shadow:none!important;border-color:transparent!important;background:transparent!important}
-html body :is(.tab-bar,.view-seg,.gear-overlay,.homeNav,#drive70 nav) button:is([aria-pressed=true],[aria-selected=true]),html body :is(#open70,#cPlayBtn[aria-pressed=true],#planBar69 select){
- background-color:var(--rest72)!important;
- background-image:linear-gradient(175deg,#ffffff60,transparent 22%,transparent 80%,#ffffff40)!important;
- box-shadow:var(--rim),0 3px 11px var(--aura)!important;
-}
 html body .gear-pinned,html body .wrap .tab-bar:focus-within{background-color:var(--lens)!important}
 html body .gear-overlay.gear-pinned{background-color:var(--panel)!important}
 html body .stage-card .stage{background-color:transparent;background-image:none}
@@ -2595,12 +2589,65 @@ html body :is(.tab-bar,.gear-overlay,.view-seg,.homeNav) button{--glass:none}
    background:transparent!important;border-color:transparent!important;box-shadow:none!important
  }
 }
+@media screen{
+ #plans73{display:flex;flex:none;align-items:center;border-radius:24px}
+ html body :is(#plans73,.homeNav){background:#092c4f0c;border-radius:23px;box-shadow:inset 0 1px 3px #00132c44,inset 0 -1px 1px #ffffff42}
+ #plans73 button{font:700 15px system-ui;width:44px;height:44px;padding:0;border:1px solid transparent}
+ html body #modeCst #basis69{font-size:14px;min-width:0;line-height:17px;padding:4px 6px;word-break:keep-all}
+ @media(max-width:490px){
+   #modeCst #basis69::after{content:' ›';float:none}
+   #modeCst #basis69{text-align:center;text-wrap:balance}
+ }
+ html body :is(.view-seg,.tab-bar,#plans73,.gear-overlay,.homeNav,#drive70 nav,.cxBar,.cxNav,.nvBar) button:is([aria-pressed],[aria-selected]){
+   touch-action:pan-y pinch-zoom!important;user-select:none;-webkit-user-select:none;cursor:grab;
+   -webkit-tap-highlight-color:transparent;
+ }
+ html body :is(#modeCst,#drive70,.wrap) :is(.view-seg,#plans73,.gear-overlay,.homeNav,.pick70) button[aria-pressed=false],
+ html body #drive70 nav button[aria-pressed=false]{
+   background:transparent!important;border-color:transparent!important;box-shadow:none!important;font-weight:550!important
+ }
+ html body .wrap :is(.tab-bar,.view-seg,.gear-overlay,.homeNav,#plans73) button:is([aria-selected=true],[aria-pressed=true]){
+   text-shadow:0 0 8px var(--glow73);border-radius:22px!important
+ }
+ html body .wrap :is(.nvHead,.cxHead,.sheet-bar,.mode-banner) button[aria-pressed=true]{color:#fff!important}
+ html body .wrap .hyb-type button[aria-pressed=true]{color:var(--strong)!important}
+ html body .travel72.drag73{box-shadow:var(--rim),0 4px 15px var(--glow73);border-color:#ffffffae}
+ html body #planBar69 select[hidden]{display:none!important}
+ html body .speed-ctl input[type=range]{accent-color:var(--strong)}
+ .speed-ctl input[type=range]::-webkit-slider-thumb{transition:scale .2s var(--curve);box-shadow:var(--rim),0 0 8px var(--glow73)}
+ .speed-ctl input[type=range]:active::-webkit-slider-thumb{scale:1.25;background:var(--rest73);backdrop-filter:var(--glass)}
+}
+@media screen{
+ html body .wrap #nvLab .nvHead button[aria-pressed=true],
+ html body .wrap #cxLab .cxHead button[aria-pressed=true]{
+   background-color:rgba(9,28,63,.45)!important;color:#fff!important;
+ }
+ html body .wrap .tab-bar button[aria-selected=false],
+ html body .wrap #homeNav button[aria-pressed=false],
+ html body .wrap #plans73 button[aria-pressed=false]{
+   --glass:none;box-shadow:none!important;border-color:transparent!important;background:transparent!important;
+ }
+ html body .wrap #plans73{box-shadow:inset 0 0 0 1px var(--edge),inset 0 2px 6px #001b3c22}
+ html body .wrap #basis69{white-space:pre-line}
+ @media(max-width:490px){
+  html body #modeCst #basis69{display:flex;align-items:center;justify-content:center;gap:7px;padding:3px}
+  html body #modeCst #basis69::after{content:'›';font-size:19px}
+ }
+ html body .speed-ctl input[type=range]::-webkit-slider-thumb{background:var(--rest73);border:2px solid var(--strong)}
+ html.bend72 body .speed-ctl input[type=range]:active::-webkit-slider-thumb{backdrop-filter:url("#travel72")}
+}
+@media screen {
+ html body .wrap [role=tablist].tab-bar button[role=tab][aria-selected=false],
+ html body .wrap #modeCst #homeNav button[aria-pressed=false]{
+   background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+ }
+}
 </style></head>
 <body>
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.2 Codex",
+  "version": "V7.3 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
   "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
@@ -4328,7 +4375,7 @@ html body :is(.tab-bar,.gear-overlay,.view-seg,.homeNav) button{--glass:none}
 </script>
 <div class="wrap">
   <header>
-    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.2 · Codex</span></h1>
+    <h1>유성기어 시뮬레이터 <span class="version-tag">V7.3 · Codex</span></h1>
   </header>
 
   <div class="top-controls">
@@ -5112,7 +5159,7 @@ html body :is(.tab-bar,.gear-overlay,.view-seg,.homeNav) button{--glass:none}
         </div>
       </section>
   </div>
-  <div id="planBar69"><select id="plan69" aria-label="현재 전륜 설계안"><option value="0">A안</option><option value="1">B안</option><option value="2">C안</option></select><button type="button" id="basis69"></button></div>
+  <div id="planBar69"><div id="plans73" role="group" aria-label="전륜 설계안"><button type="button" data-choice="0" aria-pressed="true" aria-label="A안">A</button><button type="button" data-choice="1" aria-pressed="false" aria-label="B안">B</button><button type="button" data-choice="2" aria-pressed="false" aria-label="C안">C</button></div><select hidden id="plan69" aria-label="현재 전륜 설계안"><option value="0">A안</option><option value="1">B안</option><option value="2">C안</option></select><button type="button" id="basis69"></button></div>
   <div class="layout" id="homeLayout">
     <div class="stage-col">
     <section class="card stage-card" aria-label="4속 이중 유성기어 세트 애니메이션">
@@ -7280,7 +7327,7 @@ html body :is(.tab-bar,.gear-overlay,.view-seg,.homeNav) button{--glass:none}
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.2 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.3 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -23386,7 +23433,7 @@ three/build/three.module.js:
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.2_기존모드.csv";
+      a.href=url; a.download="Codex_V7.3_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -24870,7 +24917,7 @@ three/build/three.module.js:
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.2 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.3 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -25825,7 +25872,7 @@ three/build/three.module.js:
     });
     return {
       handoff_version:1,
-      version:"V7.2 Codex",
+      version:"V7.3 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
@@ -26347,7 +26394,7 @@ three/build/three.module.js:
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.2_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.3_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
@@ -26538,7 +26585,7 @@ three/build/three.module.js:
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.2",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.3",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -28819,7 +28866,7 @@ three/build/three.module.js:
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,table,tr{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.2　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.3　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -32284,9 +32331,10 @@ three/build/three.module.js:
       if(!window.cxFwd||checkingDesign68||v24VerifyRunning)return;
       const data=window.cxFwd.snapshot(),p=data.plans[data.active],v=p.values,g=read();
       const name='ABC'[data.active]+'안',basis=name+' · 4단 '+source(g)+'　'+g.z.slice(0,2).join('/')+' · '+g.z.slice(2).join('/')+' T';
-      $('basis69').textContent=basis.split(' · ').slice(1).join(' · ');
+      $('basis69').textContent=basis.split(' · ').slice(1).join(' · ').replace('　',matchMedia('(max-width:490px)').matches?'\n':'　');
       $('basis69').setAttribute('aria-label',basis+' 내부 잇수 편집');
       $('plan69').value=data.active;
+      for(const button of $('plans73').children)button.setAttribute('aria-pressed',+button.dataset.choice===data.active);
       const ratio=solveCst().ratio,H=v.T*v.D/(v.M*v.O),gp=v.M/v.P;
       const value=x=>Number.isFinite(x)?fmt(x,3):'미정';
       const state=keys=>{
@@ -32332,6 +32380,10 @@ three/build/three.module.js:
       apply({...g,z});msg.textContent='현재 안의 애니메이션·구조도·레버선도에 적용했습니다.';
     };
     $('cancel69').onclick=()=>apply(read());
+    $('plans73').onclick=e=>{
+      const b=e.target.closest('button');
+      if(b&&b.getAttribute('aria-pressed')!=='true'&&!window.cxFwd.select(+b.dataset.choice))update();
+    };
     $('plan69').onchange=e=>{if(!window.cxFwd.select(+e.target.value))update()};
     return {read,validate,apply,update,example,source};
   })();
@@ -37012,7 +37064,7 @@ three/build/three.module.js:
 </script>
 
 <script>
-/* Codex FWD V7.2 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.3 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -37536,7 +37588,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.2.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.3.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -37551,7 +37603,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.2</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.3</small><h2>전륜 4속 설계 검토</h2></div><div>'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<p class="cxHint">'+hints[s]+'</p><div class="cxGrid"><div><div class="cxBar"><b>'+abc[state.active]+'안 · '+steps[s]+'</b><small id="cxCount"></small></div>'+
@@ -37561,7 +37613,7 @@ function draw(){
  root.querySelectorAll('[data-source]').forEach(t=>t.value=p.sources[t.dataset.source]||'');$('Note').value=p.note;$('Msg').textContent=msg;results()
 }
 function pack(){
- return {kind:'Codex-FWD',schema:1,version:'7.2',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
+ return {kind:'Codex-FWD',schema:1,version:'7.3',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
 }
 function restore(o){
  if(o?.kind!=='Codex-FWD'||o.schema!==1||!Array.isArray(o.plans)||o.plans.length!==3||![0,1,2].includes(o.active)||!Number.isInteger(o.step)||!steps[o.step])throw Error();
@@ -37577,7 +37629,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.2_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.3_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -38219,7 +38271,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.2.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.3.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -38810,17 +38862,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.2</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.3</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.2</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.3</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.2_Report.html';
+ a.download='Codex_NVH_V7.3_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -38831,7 +38883,7 @@ function draw(){
  row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
- const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.2</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.3</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
  let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
@@ -38952,7 +39004,7 @@ if(!root.parentElement.hidden)draw();
 // including moving labels, without reading the simulator's canvases or chart data.
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- const fields=[['cap72',112,48,22,8],['rail72',344,54,23,9],['panel72',354,520,24,13],['travel72',100,52,25,12]];
+ const fields=[['cap72',112,48,22,8],['rail72',344,54,23,9],['panel72',354,520,24,13],['travel72',100,52,25,10]];
  function gpu(canvas){
    const gl=canvas.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});
    if(!gl)return;
@@ -39039,7 +39091,7 @@ if(!root.parentElement.hidden)draw();
  },{passive:true});
  document.addEventListener('pointerleave',clear);
  document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(clear,250)});
- const group='.nvHead,.tab-bar,.gear-overlay,.view-seg,.homeNav,.cxNav,#nvLab nav,#drive70 nav,.nvBar,.cxBar';
+ const group='#plans73,.nvHead,.tab-bar,.gear-overlay,.view-seg,.homeNav,.cxNav,#nvLab nav,#drive70 nav,.nvBar,.cxBar';
  const on='button[aria-selected=true],button[aria-pressed=true]';
  const nums='.stat .v,.cxMetrics strong,.nvStats b,.nvStats strong,#info70 .nums b,.preset span';
  const last=new Map();
@@ -39072,19 +39124,85 @@ if(!root.parentElement.hidden)draw();
    lens=el;
    return el;
  }
+ const rails='.view-seg,.tab-bar,#plans73,.gear-overlay,.homeNav,#drive70 nav,.cxBar,.cxNav,.nvBar';
+ let swipe=null,blockClick=false,committing=false;
+ function stopSwipe(){
+   swipe=null;
+   if(pressed)remove();
+ }
  document.addEventListener('pointerdown',e=>{
-   if(reduced.matches||e.button!==0)return;
-   const target=e.target.closest?.('button');
-   if(!target?.closest(group)||target.disabled)return;
-   const rect=target.getBoundingClientRect(),el=create(target,rect);
+   if(!e.isPrimary||e.button!==0)return;
+   blockClick=false;stopSwipe();
+   const target=e.target.closest?.('button'),bar=target?.closest(group);
+   if(!bar||target.disabled)return;
+   const rect=target.getBoundingClientRect();
+   if(bar.matches(rails)&&target.matches('[aria-selected],[aria-pressed]')){
+     const items=[...bar.querySelectorAll('button:is([aria-selected],[aria-pressed]):not(:disabled)')]
+       .map(btn=>({btn,r:btn.getBoundingClientRect()}))
+       .filter(({r})=>r.width&&Math.abs(r.top-rect.top)<rect.height*.5)
+       .sort((a,b)=>a.r.left-b.r.left);
+     if(items.length>1)swipe={id:e.pointerId,target,items,rect,x:e.clientX,y:e.clientY,bar};
+   }
+   if(reduced.matches)return;
+   const el=create(target,rect);
    pressed=target;
    el.style.transformOrigin=(e.clientX-rect.x)+'px '+(e.clientY-rect.y)+'px';
-   el.animate([{transform:'scale(.4)',opacity:.15},{transform:'scale(1.06)',opacity:1}],{duration:240,easing:'cubic-bezier(.22,1.35,.36,1)',fill:'forwards'});
+   el.animate([{transform:'scale(.5)',opacity:.15},{transform:'scale(1.06)',opacity:1}],{duration:220,easing:'cubic-bezier(.22,1.35,.36,1)',fill:'forwards'});
  },true);
- for(const type of ['pointerup','pointercancel','scroll'])document.addEventListener(type,()=>{if(pressed)remove()},true);
- window.addEventListener('blur',remove);
- document.addEventListener('close',remove,true);
+ function slide(e){
+   const s=swipe;
+   if(!s||s.id!==e.pointerId)return;
+   const dx=e.clientX-s.x,dy=e.clientY-s.y;
+   if(!s.drag){
+     if(Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)){stopSwipe();return}
+     if(Math.abs(dx)<6)return;
+     s.drag=true;
+     s.target.setPointerCapture(e.pointerId);
+     const current=s.bar.querySelector(on);
+     if(!reduced.matches){
+       create(current||s.target,s.rect);
+       pressed=s.target;
+       lens.style.transformOrigin='center';
+       lens.classList.add('drag73');
+     }
+   }
+   const center=r=>r.left+r.width/2;
+   const x=Math.max(center(s.items[0].r),Math.min(center(s.items.at(-1).r),e.clientX));
+   s.choice=s.items.reduce((a,b)=>Math.abs(center(b.r)-x)<Math.abs(center(a.r)-x)?b:a);
+   if(lens&&pressed){
+     lens.style.left=(x-s.rect.width/2)+'px';
+     lens.style.transform='scale(1.07,1.12)';
+   }
+ }
+ document.addEventListener('pointermove',slide,true);
+ document.addEventListener('pointerup',e=>{
+   const s=swipe;
+   if(!s){if(pressed)remove();return}
+   if(e.pointerId!==s.id)return;
+   if(!s.drag){stopSwipe();return}
+   slide(e);
+   const {btn,r}=s.choice,from=lens?.getBoundingClientRect();
+   blockClick=true;stopSwipe();
+   if(Math.abs(e.clientY-s.y)>s.rect.height*1.3||!btn.isConnected)return;
+   committing=true;
+   try{btn.click()}finally{committing=false}
+   if(!from||!btn.isConnected||!btn.matches(on))return;
+   const dest=btn.getBoundingClientRect();
+   if(!dest.width||Math.abs(dest.y-r.y)>r.height)return;
+   const el=create(btn,dest);
+   el.style.transformOrigin='center';
+   el.animate([{transform:'translateX('+(from.left+from.width/2-dest.left-dest.width/2)+'px) scale(1.07,1.12)'},{transform:'none'}],
+     {duration:235,easing:'cubic-bezier(.22,1.35,.36,1)'}).onfinish=()=>{if(lens===el)remove()};
+ },true);
+ window.addEventListener('click',e=>{
+   if(blockClick&&e.isTrusted&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}
+ },true);
+ document.addEventListener('pointercancel',stopSwipe,true);
+ document.addEventListener('scroll',stopSwipe,true);
+ window.addEventListener('blur',()=>{stopSwipe();remove()});
+ document.addEventListener('close',()=>{stopSwipe();remove()},true);
  function before(e){
+   if(committing){force=true;schedule();return}
    if(reduced.matches)return;
    const target=e.target.closest?.('button'),bar=target?.closest(group);
    const previous=bar?.querySelector(on);

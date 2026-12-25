@@ -1,0 +1,176 @@
+@media screen{
+:root{
+ --sea:#dcf5ff;--copy:#132843;--strong:#04152b;--tint:#073d9c;--rest73:rgba(248,253,255,.26);--glow73:#2767d940;
+ --mesh:radial-gradient(ellipse 65% 44% at 0% 25%,#62e7fb,transparent 88%),radial-gradient(ellipse 57% 55% at 104% 0%,#c09fff,transparent 90%),radial-gradient(ellipse 60% 64% at 108% 83%,#4eedce,transparent 96%),linear-gradient(150deg,#99bfff,#e9faff 44%,#96baff);
+ --band:#4486ff4a;--ray:#fff9;--line72:#30588a24;
+ --lens:rgba(245,252,255,.035);--well:rgba(248,253,255,.055);--quiet:rgba(243,250,255,.025);
+ --glass:saturate(110%);--beam:#fff3;--spot:#ffffff42;--shine:#fff;--edge:#f7ffffa8;
+ --aura:#1049b947;--lift:0 4px 8px -4px #13356345,0 12px 23px -13px #24468866;
+ --curve:cubic-bezier(.22,1.35,.36,1);
+ --rim:inset 1.7px 1.8px 1px var(--shine),inset -1px -1.2px 1px #ffffffaa,inset -2px -3px 3px #00245425,inset 0 0 7px #ffffff3d;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+ --sea:#071426;--copy:#e4f2ff;--strong:#fff;--tint:#71fae3;--rest73:rgba(10,21,48,.13);--glow73:#a7dcff56;
+ --mesh:radial-gradient(ellipse 67% 50% at -12% 28%,#00627d,transparent 88%),radial-gradient(ellipse 65% 54% at 106% 0%,#5734a6,transparent 88%),radial-gradient(ellipse 75% 64% at 116% 89%,#006b66,transparent 91%),linear-gradient(145deg,#091a39,#08122a 50%,#1b295b);
+ --band:#655fff38;--ray:#79cdff26;--line72:#8de3ff22;
+ --lens:rgba(3,14,29,.035);--well:rgba(3,14,32,.06);--quiet:rgba(0,10,24,.04);
+ --edge:#bfdfff55;--shine:#ffffffb5;--spot:#c3edff1b;--beam:#e3faff14;
+ --aura:#40fbe654;--lift:0 4px 9px -3px #00102499,0 14px 30px -13px #0008;
+ }
+}
+html body{color:var(--strong);--ink:var(--strong);--muted:var(--copy);
+ background:radial-gradient(ellipse 105% 72% at -30% 0%,transparent 61%,var(--band) 76%,var(--ray) 76.3%,transparent 76.7%),
+ radial-gradient(ellipse 92% 64% at 105% 86%,transparent 58%,var(--band) 71%,var(--ray) 71.3%,transparent 71.7%),
+ linear-gradient(132deg,transparent 48%,var(--band) 58%,var(--ray) 58.15%,transparent 58.5%),
+ linear-gradient(var(--line72) 1px,transparent 1px) 50% 0/36px 36px,
+ linear-gradient(90deg,var(--line72) 1px,transparent 1px) 50% 0/36px 36px,
+ var(--mesh) var(--sea);background-attachment:fixed}
+html.bend72 body :is(.view-seg,.tab-bar,.gear-overlay,#modeMenu summary,#basis69){--glass:url("#rail72")}
+html.bend72 body :is(.card,#cxLab,#nvLab){--glass:url("#panel72")}
+html.bend72 body :is(.wrap button[aria-pressed],.tab-bar button,.homeNav button,#planBar69 select,#drive70 button,#open70){--glass:url("#cap72")}
+html body .travel72{
+ position:fixed;z-index:2147483646;pointer-events:none;border-radius:999px;
+ transform-origin:left center;box-shadow:var(--rim),var(--lift);border:1px solid var(--edge);
+ background:linear-gradient(170deg,#ffffff45,transparent 23%,transparent 79%,#ffffff30);
+ backdrop-filter:saturate(130%);-webkit-backdrop-filter:saturate(130%);
+}
+html.bend72 body .travel72{backdrop-filter:url("#travel72")}
+.wrap>header .version-tag{color:var(--copy)}
+.wrap>header h1{letter-spacing:-.04em}
+html body :is(.card,.view-seg,.tab-bar,.mode-seg,.gear-overlay,.stat,.cxSection,.cxMetrics>div,.nvStats>div,.nvRail section,.nvResults>section,.help-card,#cxLab,#nvLab,#drive70,#info70),
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ --gx:22%;--gy:0%;
+ --spec:radial-gradient(ellipse 125px 75px at var(--gx) var(--gy),var(--spot),transparent 95%),linear-gradient(165deg,var(--beam),transparent 36%,transparent 80%,#93d7ff16);
+ background-color:var(--lens)!important;background-image:var(--spec)!important;
+ border-color:var(--edge)!important;
+ box-shadow:var(--rim),var(--lift)!important;
+ -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
+}
+html body :is(.card,.help-card,#cxLab,#nvLab,#info70,#drive70){border-radius:24px}
+html body :is(.stat .v,.cxMetrics strong,.nvStats strong,.nums b,.preset span){font-variant-numeric:tabular-nums}
+#drive70 .nums b{display:block}
+html body :is(.tab-bar,.view-seg,.gear-overlay) button[aria-pressed=false]{font-weight:600!important}
+html body .wrap>header{color:var(--strong)}
+html body #nvLab nav,html body #cxLab .cxNav{background:var(--lens);border-color:var(--edge);box-shadow:var(--rim);backdrop-filter:var(--glass)}
+
+html body .stage-card .stage{border-radius:20px;background-color:var(--well);background-image:radial-gradient(#799abe42 .85px,transparent 1px);background-size:16px 16px}
+html body :is(.view-seg,.tab-bar,.gear-overlay){border-radius:23px;background-color:var(--lens)!important}
+html body :is(.stat,.nvStats>div,.cxMetrics>div,.cxSection){background-color:var(--well)!important;border-radius:16px}
+html body :is(#modeMenu summary,#basis69,#planBar69 select,.playback button,.homeNav button,#open70,.tab-bar button,.view-seg button,button[aria-pressed],button[aria-selected],button[role=switch],#drive70 button){
+ border-radius:19px!important;background-color:var(--quiet)!important;color:var(--copy)!important;
+ box-shadow:inset 1.5px 1.6px 1px var(--shine),inset -1px -1px 1px #ffffff65,0 3px 8px #12285514!important;
+ transition:scale .27s var(--curve),background-color .12s,color .12s;
+}
+html body :is(button[aria-pressed],button[aria-selected],button[role=switch],#modeMenu summary,#basis69) :is(span,b,small),
+html body :is(#modeTitle,#basis69,#modeMenu summary)::after{color:inherit!important;opacity:1!important}
+html body :is(button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true],#planBar69 select,#open70,.homeNav button[aria-pressed=true],#drive70 button[aria-pressed=true],.tab-bar button[aria-selected=true]){
+ color:var(--strong)!important;font-weight:800!important;
+ background-color:var(--rest73)!important;
+ background-image:linear-gradient(174deg,#ffffff55,transparent 16%,#cfebff0b 65%,#ffffff23),radial-gradient(ellipse 46px 9px at var(--gx) 0%,#fff4,transparent)!important;
+ border-color:#ffffff9e!important;
+ box-shadow:inset 1px 1.6px 1px #fffffff0,inset -1px -1.4px 1px #ffffff88,inset 0 -4px 8px var(--glow73),0 2px 11px var(--glow73)!important;
+}
+html body #drive70{color:var(--strong)}
+html body #drive70 :is(p,.nums,.nums b){color:var(--strong)}
+html body #drive70 #info70{background-color:var(--well)!important}
+html body #drive70 .plot{border-radius:20px}
+html body #drive70 button{border-radius:16px!important}
+html body :is(button,summary):active:not(:disabled){scale:1.035}
+html body :is(button[aria-pressed],button[aria-selected]):disabled{opacity:1;filter:grayscale(.9)}
+html body :is(.stat .v,.cxMetrics strong,.nvStats b,.nums b){font-variant-numeric:tabular-nums}
+html body .wrap :is(.hint,.basisNote,.stat .k,.homeSpeeds summary){color:var(--copy)}
+html body input:is([type=checkbox],[type=radio]){accent-color:var(--tint)}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button,summary){transition:none!important;scale:none!important}
+}
+}
+@media screen{
+ html body .sheet-bar{background:linear-gradient(115deg,#12365a,#1c507b);color:white}
+ html body .sheet-bar :is(.cur-gear,.help-btn){background:#0d3156;color:white}
+ html body .sheet-bar small{opacity:1}
+ html body .wrap :is(.cxHead,.nvHead) small{opacity:1}
+ html body #nvLab{--nv-blue:var(--tint)}
+ html body :is(button[aria-selected],button[aria-pressed],summary):focus-visible{outline:3px solid var(--strong);outline-offset:-3px}
+ html body :is(button[aria-selected=true],button[aria-pressed=true]):focus-visible{outline-color:var(--strong)}
+}
+@media screen{
+html body :is(.help-card,#drive70){background-image:var(--spec),var(--mesh)!important}
+html body :is(.nvHead,.cxHead,.sheet-bar,.hyb-type,.mode-banner){--quiet:#102449;--copy:#eaf5ff}
+html body :is(.nvHead,.cxHead,.sheet-bar,.hyb-type,.mode-banner) button[aria-pressed=false]{color:#eaf5ff!important;background-color:#102449!important}
+html body :is(.tab-bar,.view-seg,.gear-overlay,.homeNav,#drive70 nav) button[aria-pressed=false],
+html body .tab-bar button[aria-selected=false]{box-shadow:none!important;border-color:transparent!important;background:transparent!important}
+html body .gear-pinned,html body .wrap .tab-bar:focus-within{background-color:var(--lens)!important}
+html body .gear-overlay.gear-pinned{background-color:var(--panel)!important}
+html body .stage-card .stage{background-color:transparent;background-image:none}
+html body .wrap .stage-card .legend-chip{background:var(--panel)}
+html body .wrap .stage-card button:not([aria-pressed=true]):hover{box-shadow:var(--rim)!important}
+html body .wrap .stage-card .set-titles{color:var(--strong)}
+html body #drive70::backdrop{background:#031125a6}
+html body :is(.tab-bar,.gear-overlay,.view-seg,.homeNav) button{--glass:none}
+}
+
+@media screen{
+ html body .detail-panel .detail-summary{color:var(--strong)}
+ html body :is(#drive70,.wrap) .moving72:is(button[aria-pressed],button[aria-selected]){
+   color:var(--copy)!important;background:transparent!important;
+   box-shadow:none!important;border-color:transparent!important;transition:none!important;
+ }
+ html body .travel72{transform-origin:left center}
+ html body .wrap .tab-bar button:not([aria-selected=true]){
+   background:transparent!important;border-color:transparent!important;box-shadow:none!important
+ }
+}
+@media screen{
+ #plans73{display:flex;flex:none;align-items:center;border-radius:24px}
+ html body :is(#plans73,.homeNav){background:#092c4f0c;border-radius:23px;box-shadow:inset 0 1px 3px #00132c44,inset 0 -1px 1px #ffffff42}
+ #plans73 button{font:700 15px system-ui;width:44px;height:44px;padding:0;border:1px solid transparent}
+ html body #modeCst #basis69{font-size:14px;min-width:0;line-height:17px;padding:4px 6px;word-break:keep-all}
+ @media(max-width:490px){
+   #modeCst #basis69::after{content:' ›';float:none}
+   #modeCst #basis69{text-align:center;text-wrap:balance}
+ }
+ html body :is(.view-seg,.tab-bar,#plans73,.gear-overlay,.homeNav,#drive70 nav,.cxBar,.cxNav,.nvBar) button:is([aria-pressed],[aria-selected]){
+   touch-action:pan-y pinch-zoom!important;user-select:none;-webkit-user-select:none;cursor:grab;
+   -webkit-tap-highlight-color:transparent;
+ }
+ html body :is(#modeCst,#drive70,.wrap) :is(.view-seg,#plans73,.gear-overlay,.homeNav,.pick70) button[aria-pressed=false],
+ html body #drive70 nav button[aria-pressed=false]{
+   background:transparent!important;border-color:transparent!important;box-shadow:none!important;font-weight:550!important
+ }
+ html body .wrap :is(.tab-bar,.view-seg,.gear-overlay,.homeNav,#plans73) button:is([aria-selected=true],[aria-pressed=true]){
+   text-shadow:0 0 8px var(--glow73);border-radius:22px!important
+ }
+ html body .wrap :is(.nvHead,.cxHead,.sheet-bar,.mode-banner) button[aria-pressed=true]{color:#fff!important}
+ html body .wrap .hyb-type button[aria-pressed=true]{color:var(--strong)!important}
+ html body .travel72.drag73{box-shadow:var(--rim),0 4px 15px var(--glow73);border-color:#ffffffae}
+ html body #planBar69 select[hidden]{display:none!important}
+ html body .speed-ctl input[type=range]{accent-color:var(--strong)}
+ .speed-ctl input[type=range]::-webkit-slider-thumb{transition:scale .2s var(--curve);box-shadow:var(--rim),0 0 8px var(--glow73)}
+ .speed-ctl input[type=range]:active::-webkit-slider-thumb{scale:1.25;background:var(--rest73);backdrop-filter:var(--glass)}
+}
+@media screen{
+ html body .wrap #nvLab .nvHead button[aria-pressed=true],
+ html body .wrap #cxLab .cxHead button[aria-pressed=true]{
+   background-color:rgba(9,28,63,.45)!important;color:#fff!important;
+ }
+ html body .wrap .tab-bar button[aria-selected=false],
+ html body .wrap #homeNav button[aria-pressed=false],
+ html body .wrap #plans73 button[aria-pressed=false]{
+   --glass:none;box-shadow:none!important;border-color:transparent!important;background:transparent!important;
+ }
+ html body .wrap #plans73{box-shadow:inset 0 0 0 1px var(--edge),inset 0 2px 6px #001b3c22}
+ html body .wrap #basis69{white-space:pre-line}
+ @media(max-width:490px){
+  html body #modeCst #basis69{display:flex;align-items:center;justify-content:center;gap:7px;padding:3px}
+  html body #modeCst #basis69::after{content:'›';font-size:19px}
+ }
+ html body .speed-ctl input[type=range]::-webkit-slider-thumb{background:var(--rest73);border:2px solid var(--strong)}
+ html.bend72 body .speed-ctl input[type=range]:active::-webkit-slider-thumb{backdrop-filter:url("#travel72")}
+}
+@media screen {
+ html body .wrap [role=tablist].tab-bar button[role=tab][aria-selected=false],
+ html body .wrap #modeCst #homeNav button[aria-pressed=false]{
+   background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+ }
+}
