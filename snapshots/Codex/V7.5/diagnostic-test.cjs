@@ -1,0 +1,42 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const html=fs.readFileSync('Codex_FWD_V7.5.html','utf8');
+(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+ try{
+ const p=await b.newPage({viewport:{width:412,height:900},offline:true});
+ const errors=[];p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+ p.setDefaultTimeout(15000);
+ await p.setContent(html);
+ const item=selector=>p.locator(selector+' .drItem').first();
+ const fwd=item('#cxResult');
+ for(const [k,v] of Object.entries({v:210,max:19000,g:13,h:3.7,r:370}))await p.fill('#cx_'+k,String(v));
+ assert.equal(await fwd.getAttribute('data-level'),'warn');
+ assert.match(await fwd.innerText(),/12.62/);
+ assert(await fwd.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+ await p.locator('#cxResult').screenshot({path:'/tmp/rpm5.png'});
+ await p.fill('#cx_g','10.7');
+ assert.equal(await fwd.getAttribute('data-level'),'pass');
+ await p.fill('#cx_r','0.37'); assert.equal(await fwd.getAttribute('data-level'),'error');
+ await p.click('#cxRadius button');assert.equal(await fwd.getAttribute('data-level'),'pass');
+ await p.click('#tabBtnOpt');
+ const edit=async(sel,x)=>p.locator(sel).first().evaluate((el,x)=>{el.value=x;el.dispatchEvent(new Event('change',{bubbles:true}))},x);
+ const hev=item('#reviewHEV67');
+ await edit('[data-v24="p3.nMax"]',0);
+ assert.equal(await hev.getAttribute('data-level'),'check');
+ await edit('[data-v24="p3.nMax"]',100);
+ assert.match(await hev.innerText(),/P3 과속/);
+ await p.click('#tabBtnNV');await p.click('#nvLab [data-key=mode][data-v="3"]');
+ const nv=item('#nvLab'), change=(i,v)=>edit('#nvLab [data-in=z'+i+']',v);
+ for(const [i,v] of [[0,30],[2,23],[3,90],[4,3]])await change(i,v);
+ assert.equal(await nv.getAttribute('data-level'),'pass');
+ await change(4,4);
+ assert.equal(await nv.getAttribute('data-level'),'warn');
+ assert.match(await nv.innerText(),/2쌍 \/ 3쌍/);
+ await nv.screenshot({path:'/tmp/gap5.png'});
+ await change(4,7);assert.equal(await nv.getAttribute('data-level'),'error');
+ await p.click('#nvLab .drPanel summary');
+ assert.match(await p.locator('#nvLab .drPanel').innerText(),/중첩/);
+ await change(4,3);assert.equal(await nv.getAttribute('data-level'),'pass');
+ assert.deepEqual(errors,[]);console.log('PASS diagnostic');
+ }finally{await b.close()}
+})();
