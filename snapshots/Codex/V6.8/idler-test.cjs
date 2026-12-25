@@ -8,6 +8,7 @@ const html=fs.readFileSync('Codex_FWD_V6.8.html','utf8');
  p.setDefaultTimeout(60000);
  p.on('dialog',d=>d.accept());
  await p.setContent(html);
+ await p.click("[data-home=form]");
  const click=sel=>p.locator('#cxLab '+sel).first().click();
  const read=()=>p.evaluate(()=>window.cxFwd.pack().results[0].outputs);
  await click('[data-action=fgr3759]');

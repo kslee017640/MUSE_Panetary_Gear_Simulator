@@ -1,0 +1,60 @@
+.wrap{padding-top:14px}
+.wrap>header{margin-bottom:10px}
+.wrap>header h1{font-size:clamp(19px,3vw,26px);margin:0}
+.wrap>.top-controls{gap:6px;margin-bottom:8px;align-items:center}
+#modeMenu{flex:1;min-width:0}
+#modeMenu summary,.homeNav button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;cursor:pointer;font-weight:750;font-size:14px;padding:10px}
+#modeMenu summary{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#modeMenu summary::after{content:'모드 변경 ▾';font-size:12px;color:var(--muted)}
+#modeMenu[open] summary::after{content:'닫기 ▴'}
+#modeMenu[open]{flex:1 0 100%}
+#modeMenu .mode-seg{margin-top:6px}
+#modeMenu .mode-item:has([data-mode=cst]){order:-1}
+.top-controls .view-seg button{font-size:14px;padding:6px 12px}
+.top-controls .view-seg button span,#tabMain>.mode-banner{display:none}
+.wrap>.tab-bar{margin-bottom:10px}
+.homeNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 10px}
+.homeNav button{padding:10px 0}
+.homeNav button[aria-pressed=true]{background:#086960;color:white;border-color:#086960}
+.homeNav button:last-child:not([aria-pressed=true]){border-color:#539fa2;color:var(--ink)}
+.homeNav button:hover{box-shadow:inset 0 0 0 2px #53a9ad}
+#modeCst:has(#stage3d-cst[hidden]) .gap-ctl{display:none}
+#modeCst .stage-card{display:flex;flex-direction:column}
+#modeCst .anim-scale-row{order:2}
+#modeCst .playback{order:1}
+#modeCst .homeSpeeds{order:3;margin:10px 2px}
+.homeSpeeds summary{font-size:14px;cursor:pointer;color:var(--muted);font-weight:700}
+#modeCst .stage-col{gap:12px}
+#modeCst #cSchematic .chip-row{order:2}
+#modeCst #cSchematic{display:flex;flex-direction:column}
+#modeCst #cSchematic[hidden]{display:none}
+#modeCst #cSchematic .layout-head{margin-bottom:6px}
+#modeCst #cSchematic,#homeLever{scroll-margin-top:88px}
+#modeCst .homeBack{display:block;margin:10px auto 0;padding:7px 14px;border:1px solid var(--line);border-radius:9px;background:var(--stage);color:var(--ink);font-weight:700;order:3}
+#modeCst>[hidden]{display:none!important}
+@media(max-width:700px){
+ .wrap{padding:10px 9px 32px}
+ .wrap>.tab-bar{gap:3px;padding:3px}
+ .wrap>.tab-bar button{padding:7px 1px;font-size:13px}
+ .wrap>.tab-bar button span{display:none}
+ .top-controls .view-seg button{font-size:13px;padding:7px}
+ #modeMenu summary,.homeNav button{font-size:13px}
+ #modeMenu summary{padding:10px 7px}
+ #modeMenu summary::after{content:'변경 ▾'}
+ #modeCst .stage-card{padding:6px}
+ #modeCst .playback{margin-top:8px}
+ #modeCst .sheet,#modeCst .lever-card{padding:10px}
+ .homeNav{gap:4px}
+}
+#homeRoles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#homeRoles span{font-size:14px;font-weight:750;border-radius:8px;padding:5px 9px;background:var(--stage);color:var(--ink);border-left:4px solid #168780}
+#homeRoles span+span{border-color:#d49017}
+#homeRoles:empty{display:none}
+#modeCst .homeSpeeds:has(.warn) summary::after{content:' · 제원 확인 필요';color:#cd6417}
+#modeCst .homeSpeeds:not([open])>.anim-scale-row{display:none}
+@media(max-width:700px){
+ .wrap>.tab-bar button{min-height:37px}
+ #modeCst .set-titles small{display:none}
+ #homeRoles span{font-size:13px;padding:5px 6px}
+ .top-controls .view-seg button{min-height:34px}
+}

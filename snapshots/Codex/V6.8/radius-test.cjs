@@ -9,6 +9,7 @@ const html=fs.readFileSync('Codex_FWD_V6.8.html','utf8');
  await p.route(/^https?:/,r=>r.abort());
  const legacy=html.replace('<div id="conceptInputs"></div>','<div id="conceptInputs"><input data-v24="veh.tireR" value="0.370"></div>');
  await p.setContent(legacy);
+ await p.click("[data-home=form]");
  assert.equal(await p.inputValue('[data-v24="veh.tireR"]'),'370');
  await p.tap('[data-action="fgr3759"]');
  await p.fill('#cx_g','10.7');await p.fill('#cx_h','3.7');

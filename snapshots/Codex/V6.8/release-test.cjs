@@ -56,6 +56,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   }
  }
  await p.click('#tabBtnMain');
+ await p.click('[data-home=form]');
  for(let i=0;i<7;i++){
   await p.locator('#cxLab [data-step="'+i+'"]').first().click();await check('FWD'+i);
  }
