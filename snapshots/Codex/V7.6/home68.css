@@ -1,0 +1,130 @@
+.wrap{padding-top:14px}
+.wrap>header{margin-bottom:10px}
+.wrap>header h1{font-size:clamp(19px,3vw,26px);margin:0}
+.wrap>.top-controls{gap:6px;margin-bottom:8px;align-items:center}
+#modeMenu{flex:1;min-width:0}
+#modeMenu summary,.homeNav button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;cursor:pointer;font-weight:750;font-size:14px;padding:10px}
+#modeMenu summary{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#modeMenu summary::after{content:'모드 변경 ▾';font-size:12px;color:var(--muted)}
+#modeMenu[open] summary::after{content:'닫기 ▴'}
+#modeMenu[open]{flex:1 0 100%}
+#modeMenu .mode-seg{margin-top:6px}
+#modeMenu .mode-item:has([data-mode=cst]){order:-1}
+.top-controls .view-seg button{font-size:14px;padding:6px 12px}
+.top-controls .view-seg button span,#tabMain>.mode-banner{display:none}
+.wrap>.tab-bar{margin-bottom:10px}
+.homeNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 10px}
+.homeNav button{padding:10px 0}
+.homeNav button[aria-pressed=true]{background:#086960;color:white;border-color:#086960}
+.homeNav button:last-child:not([aria-pressed=true]){border-color:#539fa2;color:var(--ink)}
+.homeNav button:hover{box-shadow:inset 0 0 0 2px #53a9ad}
+#modeCst:has(#stage3d-cst[hidden]) .gap-ctl{display:none}
+#modeCst .stage-card{display:flex;flex-direction:column}
+#modeCst .anim-scale-row{order:2}
+#modeCst .playback{order:1}
+#modeCst .homeSpeeds{order:3;margin:10px 2px}
+.homeSpeeds summary{font-size:14px;cursor:pointer;color:var(--muted);font-weight:700}
+#modeCst .stage-col{gap:12px}
+#modeCst #cSchematic .chip-row{order:2}
+#modeCst #cSchematic{display:flex;flex-direction:column}
+#modeCst #cSchematic[hidden]{display:none}
+#modeCst #cSchematic .layout-head{margin-bottom:6px}
+#modeCst #cSchematic,#homeLever{scroll-margin-top:88px}
+#modeCst .homeBack{display:block;margin:10px auto 0;padding:7px 14px;border:1px solid var(--line);border-radius:9px;background:var(--stage);color:var(--ink);font-weight:700;order:3}
+#modeCst>[hidden]{display:none!important}
+@media(max-width:700px){
+ .wrap{padding:10px 9px 32px}
+ .wrap>.tab-bar{gap:3px;padding:3px}
+ .wrap>.tab-bar button{padding:7px 1px;font-size:13px}
+ .wrap>.tab-bar button span{display:none}
+ .top-controls .view-seg button{font-size:13px;padding:7px}
+ #modeMenu summary,.homeNav button{font-size:13px}
+ #modeMenu summary{padding:10px 7px}
+ #modeMenu summary::after{content:'변경 ▾'}
+ #modeCst .stage-card{padding:6px}
+ #modeCst .playback{margin-top:8px}
+ #modeCst .sheet,#modeCst .lever-card{padding:10px}
+ .homeNav{gap:4px}
+}
+#homeRoles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#homeRoles span{font-size:14px;font-weight:750;border-radius:8px;padding:5px 9px;background:var(--stage);color:var(--ink);border-left:4px solid #168780}
+#homeRoles span+span{border-color:#d49017}
+#homeRoles:empty{display:none}
+#modeCst .homeSpeeds:has(.warn) summary::after{content:' · 제원 확인 필요';color:#cd6417}
+#modeCst .homeSpeeds:not([open])>.anim-scale-row{display:none}
+@media(max-width:700px){
+ .wrap>.tab-bar button{min-height:37px}
+ #modeCst .set-titles small{display:none}
+ #homeRoles span{font-size:13px;padding:5px 6px}
+ .top-controls .view-seg button{min-height:34px}
+}
+/* V7.6 · controls are separated from the moving diagram. */
+#planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
+#planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
+  min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
+#planBar69 select,.toothActions #apply69{background:#06675d;color:white;font-weight:750}
+#basis69{font-weight:700;font-size:14px;flex:1;text-align:left}
+#basis69::after{content:' 편집 ›';color:var(--muted);float:right}
+#cxLab #cxInternal{display:block;width:100%;text-align:left;font-size:15px;min-height:44px;line-height:1.5}
+#cxInternal::after{content:'　잇수 편집 ›'}
+.basisNote{font-size:14px;line-height:1.6;padding:8px 6px;color:var(--ink);overflow-wrap:anywhere}
+#drive69{order:2;margin-top:8px;border-top:1px solid var(--line)}
+#tooth69{scroll-margin-top:92px}
+#tooth69 table,.gearTable69{table-layout:fixed;width:100%;font-size:15px}
+#tooth69 th,#tooth69 td,.gearTable69 th,.gearTable69 td{text-align:center;padding:6px 3px;white-space:normal}
+#tooth69 input,.gearTable69 input{width:100%;text-align:center;min-width:0}
+.toothActions{display:flex;gap:8px;margin-top:10px}
+#toothMsg69{font-size:15px;font-weight:650}
+#modeCst :is(.legend-chip,.lever-note,.hint,.sch-chip,.preset span,.set-titles small){font-size:14px}
+#modeCst .preset span{font-variant-numeric:tabular-nums}
+#modeCst .preset[aria-pressed=true] span{color:var(--panel);opacity:1}
+#modeCst .homeBack,#modeCst summary,#modeCst .homeNav button,.wrap .view-seg button,#modeMenu summary{min-height:44px}
+#modeCst .homeNav button{font-size:14px}
+#modeCst .help-btn,#modeMenu .mode-help,.wrap .help-mini{min-width:32px;min-height:32px;font-size:15px}
+#modeCst .asm-count,#cxLab input,#cxLab select,#cxLab button{min-height:44px}
+#cxLab :is(small,.cxHint,.cxLegend){font-size:14px}
+#modeCst .stage{padding-top:78px}
+#modeCst .preset{padding:6px 2px;min-height:50px}
+#modeCst .homeNav{order:2;margin:10px 0 0}
+@media(max-width:700px){
+ .wrap{padding-top:6px}
+ .wrap>header{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+ .wrap>.top-controls{margin-bottom:4px;gap:4px}
+ #modeMenu summary{font-size:14px}
+ .wrap .view-seg{padding:2px}
+ .wrap .view-seg button{font-size:14px;min-height:40px}
+ .wrap>.tab-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;padding:2px;margin:0 0 6px}
+ .wrap>.tab-bar button{font-size:0;min-width:0;min-height:44px;gap:0;padding:0}
+ .wrap>.tab-bar button:before{content:attr(data-compact);font-size:14px;white-space:nowrap}
+ #modeCst .stage .set-titles{padding-top:3px}
+ #modeCst .preset span{font-size:13px}
+ #modeCst .preset b{font-size:14px}
+ #modeCst .gear-overlay{left:3px;right:3px;top:5px;gap:2px;padding:3px}
+ #basis69{font-size:14px;padding:5px}
+ #modeCst .homeNav button{font-size:14px}
+ #modeCst .homeSpeeds summary{display:flex;align-items:center}
+ #modeCst .homeSpeeds summary:before{content:'▸ ';margin-right:6px}
+ #modeCst .homeSpeeds[open] summary:before{content:'▾ '}
+}
+@media(prefers-color-scheme:dark){
+ #modeCst .preset[aria-pressed=true] span{color:var(--panel)}
+ #modeCst #basis69::after{color:#acd3df}
+}
+#modeCst .preset:not([aria-pressed=true]) span,.gear-pinned .preset:not([aria-pressed=true]) span{color:var(--muted)}
+#cPresets.gear-pinned .preset span{font-size:13px;opacity:1}
+#cPresets.gear-pinned .preset b{font-size:14px}
+#cxLab .cxNav button,#cxLab .cxCanvas button,#cxLab .cxRow label,#cxLab .cxRow select{min-height:44px;font-size:14px}
+#cxLab .cxRow input{font-size:16px}
+#cxLab #cxInternal{border-radius:0;color:var(--ink);background:var(--cxSoft)}
+#modeCst .playback button,.homeNav button,#planBar69 button{touch-action:manipulation}
+@media(max-width:700px){
+ #modeTitle::after{content:" V7.6";font-size:12px;color:var(--muted)}
+ .wrap .tab-bar button{min-width:0}
+ .wrap .tab-bar button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:365px){#modeTitle::after{display:none}}
+#cSvg .pill-tx{font-size:29px}
+@media(max-width:700px){
+ #cSvg .pill-tx{font-size:33px}
+ .wrap .view-seg button{min-height:44px}
+}
