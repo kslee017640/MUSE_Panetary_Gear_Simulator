@@ -42,4 +42,8 @@ node design-test.cjs
 node release-test.cjs
 ```
 
-[실행본](../index.html)과 [스냅샷](../snapshot/index_muse_V6.9.html)의 SHA-256은 모두 `3c7d6265f5d5de1fb868e81d7b2b0bd01c961fb2c2db556c693ed913c24607b0`입니다.
+[실행본](../index.html)과 [스냅샷](../snapshot/index_muse_V6.9.html)의 SHA-256은 모두 `7d16cc28ef956e9aa5522227015a3ce2bbb49ecfc3e6648da2420629d8c848b4`입니다.
+
+## Campbell 지점 선택 패치
+
+오프라인 Chromium에서 `node probe-test.cjs`로 모바일 터치와 마우스 클릭을 확인했습니다. 세 배수별 운전점 A, 3D 모드 교차점의 편차 0.00 Hz, 일반 곡선 선택, 두 그림의 선택 표시, 드래그 회전, 닫기 및 화면 경계 검사를 통과했습니다. 기존 계산 감사도 재실행했습니다.

@@ -216,3 +216,11 @@
 #nvLab .ph67 summary{font-weight:700;cursor:pointer}
 #nvLab .ph67 table *{color:#173750;background:white}
 #nvLab .ph67 p{color:#173750}
+#nvLab .nvWater>div svg{cursor:crosshair;touch-action:pan-y;user-select:none}
+#nvLab .nvProbe{position:fixed;z-index:11000;width:min(326px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:15px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:15px;box-shadow:0 8px 32px #0004;font-size:15px;line-height:1.6;word-break:keep-all}
+#nvLab .nvProbe button{float:right;width:44px;height:44px;padding:0;margin:-6px -7px 0 0}
+#nvLab .nvProbe strong{display:block;color:var(--planet-dark);font-size:17px;margin-bottom:5px}
+#nvLab .nvProbe hr{border:0;border-top:1px solid var(--line);margin:9px 0}
+#nvLab .nvProbe p{font-size:14px;color:var(--muted);margin:6px 0 0}
+#nvLab .nvProbe .nvNear{color:#a44012}
+@media(prefers-color-scheme:dark){#nvLab .nvProbe strong{color:#73e3d1}#nvLab .nvProbe .nvNear{color:#ffb371}}

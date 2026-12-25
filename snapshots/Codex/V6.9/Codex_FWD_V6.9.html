@@ -2080,6 +2080,14 @@ body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-v
 #nvLab .ph67 summary{font-weight:700;cursor:pointer}
 #nvLab .ph67 table *{color:#173750;background:white}
 #nvLab .ph67 p{color:#173750}
+#nvLab .nvWater>div svg{cursor:crosshair;touch-action:pan-y;user-select:none}
+#nvLab .nvProbe{position:fixed;z-index:11000;width:min(326px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;padding:15px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:15px;box-shadow:0 8px 32px #0004;font-size:15px;line-height:1.6;word-break:keep-all}
+#nvLab .nvProbe button{float:right;width:44px;height:44px;padding:0;margin:-6px -7px 0 0}
+#nvLab .nvProbe strong{display:block;color:var(--planet-dark);font-size:17px;margin-bottom:5px}
+#nvLab .nvProbe hr{border:0;border-top:1px solid var(--line);margin:9px 0}
+#nvLab .nvProbe p{font-size:14px;color:var(--muted);margin:6px 0 0}
+#nvLab .nvProbe .nvNear{color:#a44012}
+@media(prefers-color-scheme:dark){#nvLab .nvProbe strong{color:#73e3d1}#nvLab .nvProbe .nvNear{color:#ffb371}}
 </style><style>.wrap{padding-top:14px}
 .wrap>header{margin-bottom:10px}
 .wrap>header h1{font-size:clamp(19px,3vw,26px);margin:0}
@@ -38092,7 +38100,7 @@ function responseModel(){
  ' · 최근접 '+o.title+' '+fmt(o.hz,2)+' Hz · Δ '+fmt(delta,1)+' Hz · 모드 검토폭 ±'+fmt(band,1)+' Hz '+(delta<=band?'이내':'밖')+
  (s.relative&&s.resOn?' · 시스템 '+fmt(s.resHz,1)+' Hz '+(abs(f-s.resHz)<=s.width?'대역 내':'대역 외')+' · 배율 '+fmt(factor(f,h)):'');
  };
- return {modes,m,z,value,hold,scale,unit,describe,grids,fitted,ref,profile,phase,fit:pos.fit};
+ return {modes,m,z,value,factor,hold,scale,unit,describe,grids,fitted,ref,profile,phase,fit:pos.fit};
  }catch{return null}
 }
 function responseInputs(model){
@@ -38144,23 +38152,103 @@ function compareResponse(ns){
 }
 let yaw=.86,pitch=.48,renderWater,drag;
 function rotateWater(dx,dy,reset=false){
+ clearProbe();
  yaw=reset ? .86:yaw+dx;
  pitch=reset ? .48:Math.max(.09,Math.min(1.42,pitch+dy));
  const el=root.querySelector('.nvWater>svg');
  if(el&&renderWater)el.innerHTML=renderWater();
 }
+function clearProbe(){
+ root.querySelector('.nvProbe')?.remove();
+ root.querySelectorAll('.nvFocus').forEach(el=>el.remove());
+}
+function showProbe(svg,x,y){
+ const water=svg.closest('.nvWater'),matrix=svg.getScreenCTM();
+ if(!matrix||!renderWater?.tracks)return;
+ const id=[...water.querySelectorAll('svg')].indexOf(svg);
+ const hits=[];
+ // Measure in screen pixels, even when SVG viewBoxes are scaled on a phone.
+ for(const t of renderWater.tracks){
+  if(id&&t.h!==id)continue;
+  const points=id?t.flat:t.space;
+  const pos=([u,v])=>new DOMPoint(u,v).matrixTransform(matrix);
+  const hit=(pt,r,label='',priority=0)=>{
+   const dist=Math.hypot(pt.x-x,pt.y-y);
+   if(dist<=(priority?10:24))hits.push({t,r,label,dist,score:dist-priority});
+  };
+  let a=pos(points[0]);
+  hit(a,t.curve[0][0]);
+  for(let i=1;i<points.length;i++){
+   const b=pos(points[i]),dx=b.x-a.x,dy=b.y-a.y;
+   const u=Math.min(1,Math.max(0,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1)));
+   const start=t.curve[i-1][0],end=t.curve[i][0];
+   hit({x:a.x+u*dx,y:a.y+u*dy},start+(end-start)*u);
+   a=b;
+  }
+  for(const [r,label] of (id?t.runs:t.crossings))hit(pos(t.project(r,id)),r,label,7);
+  hit(pos(t.project(t.peak,id)),t.peak,'표본 최대',5);
+ }
+ clearProbe();
+ const best=hits.sort((a,b)=>a.score-b.score||a.dist-b.dist)[0];
+ if(!best)return;
+ const {t,r,label}=best,{h,model}=t,{m,modes,z,value,unit}=model;
+ const f=r*h*m/60,v=value(r,h);
+ const o=modes.reduce((a,b)=>abs(a.hz-f)<=abs(b.hz-f)?a:b);
+ const delta=abs(f-o.hz),band=2*z*o.hz,near=delta<=band;
+ const plots=water.querySelectorAll('svg');
+ for(const i of [0,h]){
+  const chart=plots[i],scale=chart.getScreenCTM().a;
+  const at=t.project(r,i);
+  chart.insertAdjacentHTML('beforeend','<g class="nvFocus" pointer-events="none">'+
+   circ(...at,8/scale,'none','var(--ink)',2/scale)+circ(...at,5/scale,t.color,'var(--panel)',2/scale)+'</g>');
+ }
+ const box=document.createElement('aside');
+ box.className='nvProbe';box.setAttribute('aria-live','polite');
+ const reason=o.d?'피니언 사이의 위상차로 생기는 순차위상 가진과 사이드밴드를 확인하세요.':
+ '여러 피니언의 치합력이 같은 위상으로 더해지는지 확인하세요.';
+ box.innerHTML='<button type="button" aria-label="상세정보 닫기">✕</button><strong>'+h+'× GMF · '+(label||'곡선 선택점')+'</strong>'+
+  '<div>'+fmt(r,1)+' rpm　'+fmt(f,2)+' Hz</div><div>'+(unit==='µm'?'치합 변위':'상대진폭')+'　<b>'+Number(v.toPrecision(5))+(unit==='µm'?' µm':'')+'</b></div>'+
+  '<hr><b class="'+(near?'nvNear':'')+'">'+(near?'공진 검토폭 이내':'최근접 모드 검토폭 밖')+'</b>'+
+  '<div>'+o.title+' ('+(o.d?'SEQ':'IP')+') · '+fmt(o.hz,2)+' Hz</div>'+
+  '<div>편차 '+fmt(delta,2)+' Hz　검토폭 ±'+fmt(band,2)+' Hz</div>'+
+  (s.relative&&s.resOn?'<div>시스템 '+fmt(s.resHz,1)+' Hz · '+(abs(f-s.resHz)<=s.width?'대역 내':'대역 밖')+' · '+fmt(model.factor(f,h),2)+'배</div>':'')+
+  (near?'<p>'+reason+' 주파수 근접만으로 공진이 확정되지는 않습니다.</p>':'');
+ box.querySelector('button').onclick=clearProbe;
+ root.appendChild(box);
+ const w=box.offsetWidth,bh=box.offsetHeight;
+ box.style.left=Math.max(8,Math.min(innerWidth-w-8,x+18+w<innerWidth?x+18:x-w-18))+'px';
+ const rect=svg.getBoundingClientRect();
+ const above=y>bh+28&&(y<rect.top+rect.height/2||y+bh+28>innerHeight);
+ box.style.top=Math.max(8,Math.min(innerHeight-bh-8,above?y-bh-20:y+20))+'px';
+}
 root.addEventListener('pointerdown',e=>{
- const el=e.target.closest('.nvWater>svg');
- if(!el||e.button!==0)return;
+ const el=e.target.closest('.nvWater svg');
+ if(!el||e.button!==0||!e.isPrimary)return;
  el.setPointerCapture(e.pointerId);
- drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+ drag={el,x:e.clientX,y:e.clientY,id:e.pointerId,moved:false};
 });
 root.addEventListener('pointermove',e=>{
  if(drag?.id!==e.pointerId)return;
- rotateWater((e.clientX-drag.x)*.009,(drag.y-e.clientY)*.007);
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<7)return;
+ drag.moved=true;
+ if(drag.el.matches('.nvWater>svg'))rotateWater(dx*.009,-dy*.007);
  drag.x=e.clientX;drag.y=e.clientY;
 });
-root.addEventListener('lostpointercapture',()=>{drag=null});
+root.addEventListener('pointerup',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const d=drag;drag=null;
+ if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)showProbe(d.el,e.clientX,e.clientY);
+});
+for(const event of ['lostpointercapture','pointercancel'])root.addEventListener(event,e=>{
+ if(drag?.id===e.pointerId)drag=null;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')clearProbe()});
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.nvProbe,.nvWater'))clearProbe();
+});
+document.querySelector('.wrap').addEventListener('scroll',()=>{if(root.querySelector('.nvProbe'))clearProbe()},{passive:true});
+window.addEventListener('resize',clearProbe);
 function waterfall(){
  const model=responseModel();
  if(!model)return responseMissing();
@@ -38172,6 +38260,7 @@ function waterfall(){
  const max=Math.max(...peaks.map(p=>p[2]),...[s.rpm,s.r2,s.r3].flatMap(r=>curves.map((c,j)=>r<=c.at(-1)[0]?value(r,j+1):0)))||1;
  let plots='';
  renderWater=()=>{
+ renderWater.tracks=[];
  plots='';
  const xy=(f,r,v=0)=>{
  const x=(f/(endHz)-.5)*335,y=(r/s.max-.5)*371;
@@ -38202,6 +38291,10 @@ function waterfall(){
  a+='<g><title>'+label+'</title>'+circ(...xy(f,r,v),5,'transparent','none')+'</g>';
  }
  const path=curve.map(([r,f,v])=>[17+228*r/s.max,81-60*v/max]);
+ const project=(r,flat)=>flat?[17+228*r/s.max,81-60*value(r,h)/max]:xy(r*h*m/60,r,value(r,h));
+ const crossings=modes.filter(o=>o.hz<=Math.min(endHz,h*limit)).map(o=>[o.hz*60/(m*h),'모드 교차점']);
+ const runs=[s.rpm,s.r2,s.r3].map((r,i)=>[r,'운전점 '+'ABC'[i]]).filter(([r],i)=>!s['hide'+'ABC'[i]]&&r<=curve.at(-1)[0]);
+ renderWater.tracks.push({h,model,curve,color:c,space:pts,flat:path,project,crossings,runs,peak:peaks[h-1][0]});
  const hover=curve.map(([r,f,v],i)=>{
  if(!model.fitted&&i%4&&i!==curve.length-1&&abs(f-s.resHz)>.001)return '';
  return '<g><title>'+describe(h,r,f,v)+'</title>'+circ(...path[i],5,'transparent','none')+'</g>';
@@ -38217,9 +38310,9 @@ function waterfall(){
  };
  const a=renderWater();
  return card('3D 워터폴 · '+choice.name+' · 모드 합성',responseInputs(model)+
- bar('드래그하여 회전 '+['왼쪽','오른쪽','위','아래','시점 복원'].map((t,i)=>button('orbit',i,t)).join(''))+
+ bar('곡선 터치 · 상세정보　드래그 · 회전 '+['왼쪽','오른쪽','위','아래','시점 복원'].map((t,i)=>button('orbit',i,t)).join(''))+
  '<div class="nvWater">'+svg(615,354,'주파수·회전수·치합 변위',a)+'<div>'+plots+'</div></div>'+
- bar(button('toCompare',6,'RPM 비교 · A/B/C 설정')+' 오른쪽 곡선의 점은 A·B·C 운전점입니다.')+
+ bar(button('toCompare',6,'RPM 비교 · A/B/C 설정')+' 배수별 곡선의 색 점은 A·B·C 운전점입니다.')+
  note('금색 점선은 모달 해석의 고유주파수, 원은 교차점입니다. 세 그래프는 같은 진폭 축을 사용합니다. 최대값은 표시 구간의 표본 기준입니다.')+
  tb(['GMF','최대 응답 rpm','Hz',unit],peaks.map(([r,f,v],j)=>[j+1,v?fmt(r,1):'—',v?fmt(f,2):'—',+v.toPrecision(5)])))+
  card('모드별 교차 회전수 · rpm',tb(['모드','고유 Hz','1×','2×','3×','단독 응답 µm/N'],modes.map(o=>[o.title,fmt(o.hz,2),...[1,2,3].map(h=>o.hz<=Math.min(endHz,limit*h)?fmt(o.hz*60/(m*h),1):'—'),+compliance([o],o.hz,z).toPrecision(4)]))+
