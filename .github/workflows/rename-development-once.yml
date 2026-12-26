@@ -1,0 +1,25 @@
+name: Rename simulator development branch
+on:
+  push:
+    branches: [validation/v7.14-18]
+    paths: [.github/workflows/rename-development-once.yml]
+permissions:
+  contents: write
+jobs:
+  rename:
+    if: github.repository == 'kslee017640/MUSE_Panetary_Gear_Simulator' && github.event.before == 'c7027921151257ec294bc960a8035f15094ae9ed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check source and rename only development/v6.8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          api="repos/$GITHUB_REPOSITORY"
+          old='development%2Fv6.8'
+          sha='581c3a1a34839807ba6ae11d38e4c4befda37237'
+          test "$(gh api "$api/branches/$old" --jq '.commit.sha')" = "$sha"
+          gh api "$api/git/trees/$sha?recursive=1" --jq '.tree[].path | select(startswith("launcher/") or startswith(".github/") or endswith(".zip"))'
+          gh api --method POST "$api/branches/$old/rename" -f new_name=development --jq '.name'
+          test "$(gh api "$api/branches/development" --jq '.commit.sha')" = "$sha"
