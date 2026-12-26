@@ -3,6 +3,43 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader']});
  try{
  let base,issues=[];
+ for(const width of [360,1366]){
+  const touch=width===360, errors=[];
+  const page=await browser.newPage({viewport:{width,height:840},isMobile:touch,hasTouch:touch,colorScheme:touch?'dark':'light',offline:true});
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
+  await page.goto('file://'+process.cwd()+'/index.html');await page.waitForTimeout(1400);
+  const audit=await page.evaluate(async()=>{
+   const $=id=>document.getElementById(id), wrap=document.querySelector('.wrap');
+   const paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   const results=[];
+   for(const [m,name,id] of [['a7','A7','a7Presets'],['single','Single','presets'],['double','Double','dPresets'],['simpson','Simpson','sPresets'],['rav','Rav','rPresets'],['lep','Lep','lPresets'],['cst','Cst','cPresets']]){
+     if(m!=='a7')document.querySelector('.mode-main[data-mode='+m+']').click();
+     await paint();
+     const fig=$('lever'+name), sample=()=>[...fig.querySelectorAll('.lv-axis,.lv-ref')].map(el=>el.getBoundingClientRect().top);
+     if(!fig.getClientRects().length||sample().length!==3)throw Error(m+' lever not open');
+     const gears=[...$(id).querySelectorAll('button.preset')];
+     wrap.scrollTop+=sample()[0]-410; await paint();
+     const init=sample(), rows=[];
+     for(const b of [...gears,gears[0]]){
+       b.click();await paint();
+       rows.push([b.dataset.gear||b.dataset.preset,...sample()]);
+     }
+     const drift=Math.max(...rows.flatMap(r=>init.map((v,i)=>Math.abs(r[1+i]-v))));
+     const spacing=Math.max(...rows.map(r=>Math.abs(r[3]-r[2]-(init[2]-init[1]))));
+     results.push({m,n:gears.length,y:init[0],drift,spacing,overflow:document.documentElement.scrollWidth-innerWidth,rows:drift>1?rows:undefined});
+     const fold=fig.closest('.lever-panel,.a7-lever-card')?.querySelector('.collapse-btn');
+     if(fold){fold.click();if(fig.getClientRects().length)throw Error(m+' collapse');fold.click();if(!fig.getClientRects().length)throw Error(m+' expand')}
+     wrap.scrollTop=0;await paint();
+     if(m==='a7')$('view2dBtn').click();
+   }
+   return results;
+  });
+  for(const a of audit)console.log('LEVER',width,JSON.stringify(a));
+  assert(audit.every(a=>a.y>0&&a.y<840&&a.drift<=1&&a.spacing<.1&&a.overflow===0&&a.n>=3));
+  assert.deepEqual(errors,[]);await page.close();
+ }
+
  for(const width of [1366,1024,768,360,390]){
    const small=width<700;
    const page=await browser.newPage({viewport:{width,height:small?800:860},isMobile:small,hasTouch:small,offline:true,colorScheme:small?'dark':'light'});
