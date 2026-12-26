@@ -24,7 +24,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   }
   const path='/tmp/qa712-'+old+'.html';fs.writeFileSync(path,src);
   await p.goto('file://'+path);await p.waitForTimeout(1000);
-  if(!old)await p.evaluate(()=>{document.querySelector('#view2dBtn').click();document.querySelector('#tabBtnData').click()});
+  await p.evaluate(()=>{document.querySelector('#view2dBtn').click();document.querySelector('.mode-main[data-mode=cst]').click();document.querySelector('#tabBtnData').click()});
   await p.waitForFunction(()=>document.querySelector('#verifySummary')?.textContent.includes('FAIL'));
   await p.waitForTimeout(1500);
   const data=await p.evaluate(()=>{
@@ -42,7 +42,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    assert.deepEqual(data,base);
    console.log('IDENTICAL rows and A7 tables');
   }
-  if(!old)await p.evaluate(()=>document.querySelector('#tabBtnMain').click());
+  await p.evaluate(()=>document.querySelector('#tabBtnMain').click());
   const help=await p.evaluate(()=>{
    const all=[...new Map([...document.querySelectorAll('button[data-help]')].map(b=>[b.dataset.help,b])).values()];
    const bad=[];
@@ -213,8 +213,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    const positions=()=>page.evaluate(()=>['#modeMenu summary','.view-seg','.tab-bar','#homeNav','#cPresets'].map(sel=>{
      const {x,y,width,height}=document.querySelector(sel).getBoundingClientRect();return [x,y,width,height]
    }));
-   assert(await page.evaluate(()=>view3dBtn.getAttribute("aria-pressed")==="true"&&document.querySelector("#stage3d-cst canvas")?.clientWidth>0));
-   console.log('TEST first ISO',width);
+   assert(await page.evaluate(()=>view3dBtn.getAttribute("aria-pressed")==="true"&&document.querySelector("#stage3d-a7 canvas")?.clientWidth>0));
+   console.log('TEST first A7 ISO',width);
    const base=await positions();
    if(width>=1024){
      const line=await page.evaluate(()=>[...document.querySelectorAll('.mode-main')].map(b=>[b.dataset.mode,b.offsetWidth,b.getBoundingClientRect().top,b.getBoundingClientRect().right,b.scrollWidth-b.clientWidth]));
@@ -259,7 +259,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   const page=await browser.newPage({offline:true,viewport:{width:360,height:800}});
   await page.addInitScript(()=>{const ctx=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind.includes('webgl')?null:ctx.call(this,kind,...args)}});
   await page.goto('file://'+process.cwd()+'/index.html');await page.waitForTimeout(1100);
-  assert(await page.evaluate(()=>view3dBtn.disabled&&view2dBtn.getAttribute('aria-pressed')==='true'));
+  assert(await page.evaluate(()=>document.querySelector('.mode-main[aria-pressed=true]').dataset.mode==='a7'&&view3dBtn.disabled&&view2dBtn.getAttribute('aria-pressed')==='true'));
   console.log('TEST 2D fallback OK');await page.close();
  }
  console.log('TEST issues',JSON.stringify(issues));assert.deepEqual(issues,[]);console.log('MOBILE PASS');

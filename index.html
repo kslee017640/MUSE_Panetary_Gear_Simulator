@@ -37092,8 +37092,9 @@ window.ask712=function(message,action="확인",notice=false){
         if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&Math.hypot(...p)>0)
           glCam[k]=new THREE.Vector3(...p);
       }
-      return saved.view3D!==false;
+
     }
+    return saved.view3D!==false;
   }
   function visibleVerify712(){
     if(ready712&&!$("tabData").hidden)renderVerify();
@@ -37102,9 +37103,11 @@ window.ask712=function(message,action="확인",notice=false){
   document.addEventListener("visibilitychange",()=>{if(document.hidden)save712()});
   setTimeout(()=>{
     init3D();
-    let openISO=true;
-    try{openISO=restore712()!==false}catch{} // Missing or unavailable storage uses ISO.
-    if(gl&&openISO){
+    let restoredView;
+    try{restoredView=restore712()}catch{} // No usable state: start in the 7-speed reference.
+    if(restoredView===undefined&&!standalone712)
+      document.querySelector('.mode-main[data-mode="a7"]').click();
+    if(gl&&restoredView!==false){
       try{setView3D(true)}catch{setView3D(false)}
     }
     ready712=hoRestoreDone=true;
