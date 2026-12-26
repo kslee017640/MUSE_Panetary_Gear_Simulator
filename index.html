@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.15 Codex</title>
+<title>유성기어 시뮬레이터 V7.16 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1788,7 +1788,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.15 • engineering workspace */
+/* V7.16 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2177,7 +2177,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.15 · controls are separated from the moving diagram. */
+/* V7.16 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2761,7 +2761,7 @@ html body #modeMenu .mode-help{
  position:static;transform:none;align-self:center;justify-self:center;
  width:34px;height:34px;min-width:34px;min-height:34px
 }
-/* V7.15 · Keep the trigger in flow, float only the choices. */
+/* V7.16 · Keep the trigger in flow, float only the choices. */
 html body .wrap>.top-controls{position:relative;flex-wrap:nowrap}
 html body #modeMenu{position:relative}
 html body #modeMenu summary{
@@ -2820,7 +2820,7 @@ html body .tab-bar #tabBtnNV:disabled{opacity:.52!important;cursor:not-allowed!i
  .gl-wrap .gl-hint{font-size:11px;padding:4px 6px;left:4px}
  .gl-wrap .gl-reset{right:4px;padding:4px 7px}
 }
-/* V7.15 */
+/* V7.16 */
 html body #nvLab .nvHead .subRail80{
  background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--fg74:#fff;
  --key74:#394957;--base74:#233446;--edge74:#ffffff65;--glint74:#ffffff52;--halo74:#9eb2f72b;
@@ -2860,7 +2860,7 @@ html body #nvLab .nvHead .subRail80>button[aria-pressed=true]{color:#fff!importa
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.15 Codex",
+  "version": "V7.16 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
   "generated_at": "static-snapshot (내보낼 때 갱신)",
@@ -4607,7 +4607,7 @@ html body #nvLab .nvHead .subRail80>button[aria-pressed=true]{color:#fff!importa
       <path d="M7 27C12 4 39 -2 54 16Q22 14 7 35Z" fill="#fff" opacity=".16"/>
       <path d="M8 17A29 29 0 0 1 39 4M58 44Q53 55 41 59" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.8"/>
     </svg><span class="word79">유성기어 시뮬레이터</span></h1>
-    <small class="version-tag"><b>V7.15</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
+    <small class="version-tag"><b>V7.16</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
   </header>
 
   <div class="top-controls">
@@ -7560,7 +7560,7 @@ html body #nvLab .nvHead .subRail80>button[aria-pressed=true]{color:#fff!importa
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.15 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.16 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -12326,7 +12326,7 @@ three/build/three.module.js:
                    lepF:4,lepR:4,cst1:4,cst2:4,a7F:6,a7M:4,a7R:4};
   var NAMES={sun:"선기어",ring:"링기어",carrier:"캐리어",planet:"피니언"};
   var COLORS={sun:"var(--sun)",ring:"var(--ring)",carrier:"var(--carrier)",planet:"var(--planet)"};
-/* V7.15 · webview-safe confirmation. Native dialog handles focus and Escape. */
+/* V7.16 · webview-safe confirmation. Native dialog handles focus and Escape. */
 window.ask712=function(message,action="확인",notice=false){
   return new Promise(resolve=>{
     const d=document.createElement("dialog"), prior=document.activeElement;
@@ -17037,6 +17037,40 @@ window.ask712=function(message,action="확인",notice=false){
             R34:one("R34","rear",a7.Zr34)};
   }
   /* 단수별 전체 데이터 (시트/오더/베어링/검증/CSV 공용) */
+  // Main gearset speeds are normalized by the input shaft. Read only the active solution.
+  window.linkNV16=()=>{
+    const mode=activeMode,h=pinionCount;
+    if(mode==="a7")return {mode,gear:solveA7().gear,reverse:a7.rev};
+    if(mode==="cst")return {mode,gear:solveCst().gear};
+    if(mode==="single"||mode==="double"){
+      const m=mode==="single"?state:dbl, p=(m.Zr-m.Zs)/(mode==="single"?2:4);
+      return {mode,input:m.input,fixed:m.fixed,z:[m.Zs,p,...(mode==="double"?[p]:[]),m.Zr,h[mode]]};
+    }
+    const sets=[],add=(name,z,p,r,n,u,c,v,sign=1)=>{
+      const m=z*(u-c);
+      if(![m,c,v].every(Number.isFinite)||Math.abs(m+sign*r*(v-c))>1e-7)return false;
+      sets.push({name,z,p,r,n,u,c,v,m:Math.abs(m)<1e-9?0:m});return true;
+    };
+    let sol,title;
+    if(mode==="simpson"){
+      sol=solveSimp();title="심슨 3단";
+      const w=sol.w;
+      add("앞 세트",simp.Zs,[sol.Zpf],simp.Zrf,h.simpsonF,w.S,w.O,w.Rf);
+      add("뒤 세트",simp.Zs,[sol.Zpr],simp.Zrr,h.simpsonR,w.S,w.Cr,w.O);
+    }else if(mode==="rav"){
+      sol=solveRav();title="라비뇨 4단";
+      const w=sol.w,t=RAV_SETS[rav.set];
+      add("작은 선 · 롱",t.Zs,[t.Zpl],t.Zr,h.rav,w.S,w.C,w.R);
+      add("큰 선 · 숏 · 롱",t.Zl,[t.Zps,t.Zpl],t.Zr,h.rav,w.L,w.C,w.R,-1);
+    }else{
+      sol=solveLep();title="레펠레티에 6단";
+      const w=sol.w,t=LEP_SETS[lep.set];
+      add("앞 감속",t.Zs1,[lepGeom.Zp1],t.Zr1,h.lepF,w.Sf,w.Cf,w.Rf);
+      add("뒤 큰 선 · 롱",t.Zlarge,[t.Zlong],t.Zring,h.lepR,w.large,w.C,w.R);
+      add("뒤 작은 선 · 숏 · 롱",t.Zsmall,[t.Zshort,t.Zlong],t.Zring,h.lepR,w.small,w.C,w.R,-1);
+    }
+    return {mode,title,gear:sol.gear,ratio:sol.ratio,sets,valid:sol.status==="gear"&&sets.length===(mode==="lep"?3:2)};
+  };
   window.nvSource=()=>({
     seven:a7GearData(),a:{...a7},counts:{...pinionCount},
     four:Object.values(CST_GEARS).map(t=>solveCstWith(t.c1,t.c2,t.b1,t.b2)),
@@ -23712,7 +23746,7 @@ window.ask712=function(message,action="확인",notice=false){
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.15_기존모드.csv";
+      a.href=url; a.download="Codex_V7.16_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -25196,7 +25230,7 @@ window.ask712=function(message,action="확인",notice=false){
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.15 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.16 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -26152,7 +26186,7 @@ window.ask712=function(message,action="확인",notice=false){
     });
     return {
       handoff_version:1,
-      version:"V7.15 Codex",
+      version:"V7.16 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
@@ -26685,7 +26719,7 @@ window.ask712=function(message,action="확인",notice=false){
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.15_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.16_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
@@ -26879,7 +26913,7 @@ window.ask712=function(message,action="확인",notice=false){
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.15",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.16",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -29160,7 +29194,7 @@ window.ask712=function(message,action="확인",notice=false){
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,table,tr{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.15　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.16　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -37491,14 +37525,7 @@ window.ask712=function(message,action="확인",notice=false){
     var mode=currentMode();
     if(mode===lastScopeMode)return;
     lastScopeMode=mode;
-    const nv=$("tabBtnNV"), blocked=["simpson","rav","lep"].includes(mode);
-    nv.disabled=blocked;
-    nv.setAttribute("aria-disabled",String(blocked));
-    nv.title=blocked?(MODE_NAMES[mode]||mode)+" 전용 NVH 분석 미지원":"NVH 분석";
-    nv.setAttribute("aria-label",nv.title);
-    nv.querySelector("span").textContent=blocked?"미지원":"위상 · 오더 · 공진";
-    if(current==="tabNV"&&blocked){showTab("tabMain");return}
-    if(current==="tabNV")window.nvLabApp?.draw();
+    if(current==="tabNV")window.nvLabApp?.sync();
     if(mainTools) mainTools.hidden=(mode==="a7"||mode==="cst");
     var kind=(mode==="cst"||mode==="a7")?mode:"other";
     TABS.forEach(function(t){
@@ -37546,7 +37573,7 @@ window.ask712=function(message,action="확인",notice=false){
         t.panel===panelId?"true":"false");
     });
     if(gearBar) gearBar.hidden=panelId==="tabMain"||panelId==="tabNV";
-    if(panelId==="tabNV")window.nvLabApp?.draw();
+    if(panelId==="tabNV")window.nvLabApp?.sync();
     syncModeScope();
     if(panelId!=="tabMain") syncGears();
     var y=scrollPos[panelId];
@@ -37579,7 +37606,7 @@ window.ask712=function(message,action="확인",notice=false){
 </script>
 
 <script>
-/* Codex FWD V7.15 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.16 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -38103,7 +38130,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.15.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.16.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -38118,7 +38145,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.15</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.16</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav" data-track80="cx-steps">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<p class="cxHint">'+hints[s]+'</p><div class="cxGrid"><div><div class="cxBar"><b>'+abc[state.active]+'안 · '+steps[s]+'</b><small id="cxCount"></small></div>'+
@@ -38144,7 +38171,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.15_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.16_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -38288,9 +38315,12 @@ function model(src){
  return src.four.map(({ratio,w,Zp1,Zp2})=>{
  const sets=[set('SET 1',c.Zs1,[Zp1],c.Zr1,h.cst1,w.S1,w.O,w.X,{geo:src.geom[0]}),
  set('SET 2',c.Zs2,[Zp2],c.Zr2,h.cst2,w.S2,w.X,w.O,{geo:src.geom[1]})];
- // The AT output drives M. T and O are one shaft. P is backdriven at -M/P.
- const {P,M,T,O,D}=v, ext=(name,z,r,u)=>sets.push({ext:true,name,z,r,u,v:-u*z/r,m:u*z,c:0});
- if(P&&M)ext('P–M',P,M,-w.O*M/P);
+ // P–I–M uses two external meshes. T and O share a shaft.
+ const {P,I,M,T,O,D}=v, ext=(name,z,r,u)=>sets.push({ext:true,name,z,r,u,v:-u*z/r,m:u*z,c:0});
+ if(P&&I&&M){
+   ext('P–I',P,I,w.O*M/P);
+   ext('I–M',I,M,-w.O*M/I);
+ }else if(P&&M)ext('P–M',P,M,-w.O*M/P);
  if(M&&T)ext('M–T',M,T,w.O);
  if(M&&T&&O&&D)ext('O–D',O,D,-w.O*M/T);
  return {ratio,sets};
@@ -38630,7 +38660,7 @@ function phase(){
  (!p.fit?note('배치 위상 또는 입력값을 확인하십시오. 위상 합산은 보류합니다.'):card('정규화 위상 합성계수 |H|',tb(['기준','1×','2×','3×','4×','5×'],[g.z,g.r,...(g.large?[g.large]:[])].map(z=>[z+'T',...seq(5).map(k=>fmt(p.H(z,k+1)))]))+note('0은 이상적인 스칼라 상쇄, 1은 동위상 합산입니다. 실제 방사소음은 전달경로와 구조 응답에 따라 달라집니다.')+tb(['그룹','선 1×','링 1×'],p.a.map((x,i)=>['P'+(i+1),fmt(x*g.z%360,2)+'°',fmt(x*g.r%360,2)+'°']))));
 }
 // All frequencies here are normalized to the input shaft.
-function bands(g,i,p=positions(g,i)){
+function bands(g,i,p=g.ext?null:positions(g,i)){
  const rows=[],m=abs(g.m),c=abs(g.c);
  if(!m||g.ext)return rows;
  const push=(name,u,type,h)=>{if(abs(u)>1e-9)rows.push([i,name,abs(u),type,h])};
@@ -38745,7 +38775,52 @@ function spectrum(){
  }).join('')+row.sets.map((g,i)=>'<text fill="var(--ink)" x="5" y="'+(Y(i+1)+4)+'" font-size="12">'+g.name+'</text>').join('')+'<path stroke="var(--ink)" stroke-dasharray="3 4" d="M'+X(Math.min(s.target,max))+' 36V276" opacity="'+(s.target>max?0:1)+'"/>',scope+' 차수','세트')+note('청록은 GMF 1~3배, 파랑은 회전·통과, 주황은 1배의 측대역과 복합변조 후보입니다. 선 높이는 성분 구분용입니다.'))+
  card('차수 역추적 · '+matches.length+'개',note('검색 축과 허용 오차를 기준으로 가능한 원인을 모두 표시합니다. 원인 확정에는 측정 데이터가 필요합니다.')+bar(input('target','검색 차수')+input('tol','오차 ± %'))+(matches.length?bandRows(matches):note('범위에 해당하는 성분이 없습니다.')));
 }
-function camp(){
+let linked16=null,linkNote16='';
+function sync16(){
+ const m=window.linkNV16();
+ linked16=null;linkNote16='';
+ if(m.title)linked16=m;
+ else if(m.mode==='a7'||m.mode==='cst'){
+   s.mode=m.mode==='a7'?0:1;
+   if(!m.gear)linked16={...m,title:names[s.mode],valid:false};
+   else {s.d=Number(m.gear)-1;if(m.reverse)linkNote16='후진 · 1단 역구동 · 주파수는 D1 절댓값 기준'}
+ }else{
+   const ids=['sun','ring','carrier'],op=combos.findIndex(([a,b])=>ids[a]===m.input&&ids[b]===m.fixed);
+   if(op<0)linked16={...m,title:'직결',valid:false,locked:true};
+   else{
+     s.mode=m.mode==='single'?2:3;s.op=op;s[m.mode]=m.z;s.d=0;
+     linkNote16='메인 잇수·운전 조합을 가져왔습니다. 여기서 수정하면 독립 계산합니다.';
+   }
+ }
+ s.q=0;draw();
+}
+function hit16(i){
+ const g=row.sets[Math.floor(i/3)],h=i%3+1,k=abs(g.m)*h;
+ if(!k||!s.fn)return;
+ const n=s.fn*60/k;
+ const target=root.querySelector('#hit16');
+ if(!target)return;
+ target.innerHTML='<strong>'+g.name+' · '+h+'× GMF · '+fmt(k,3)+'차</strong>'+
+  '<p>기준 '+fmt(s.fn,2)+' Hz · 입력 '+fmt(n,1)+' rpm · 출력 '+fmt(n/abs(row.ratio),1)+' rpm</p>'+
+  '<p>현재 '+fmt(s.rpm,1)+' rpm에서 '+fmt(k*s.rpm/60,2)+' Hz · 기준 대비 '+fmt(k*s.rpm/60-s.fn,2)+' Hz</p>'+
+  '<p>주파수 교차 후보입니다. 실측 공진·진폭은 NOT TESTED입니다.</p>';
+ target.scrollIntoView({block:'nearest'});
+}
+function compound16(x){
+ all=[];row=null;
+ let html='<div class="nvHead"><div><small>NVH · 메인 연동</small><h2>'+x.title+(x.gear?' · '+(x.gear==='R'?'후진':'D'+x.gear):'')+'</h2></div></div>';
+ if(!x.valid){
+   root.innerHTML=html+note(x.locked?'전체 잠금 · 상대 회전이 없어 GMF는 0 Hz입니다.':'유효한 단수를 선택하세요. 기어비와 치합 오더는 NOT TESTED입니다.');return;
+ }
+ row=x;all=[x];pg=x.sets;frequency=s.rpm/60;ratio=x.ratio;
+ html+=bar(input('rpm','입력 rpm'))+
+ card('입력축 기준 치합 오더',tb(['경로','잇수','입력 차수','출력 차수','GMF Hz','통과 Hz'],x.sets.map((g,i)=>[dot(g,i),teeth(g),fmt(abs(g.m),3),fmt(abs(g.m*ratio),3),fmt(abs(g.m)*frequency),fmt(abs(g.c)*g.n*frequency)]))+
+ note('입력 차수 = 선 잇수 × |선 속도 − 캐리어 속도| ÷ 입력 속력. 링 기준 교차 확인. 공통 링의 같은 GMF는 한 주파수에 겹치며 진폭을 더하지 않습니다. 통과 Hz는 등간격 가정입니다.'))+
+ card('요소별 속도와 고조파',tb(['경로','선 rpm','캐리어 rpm','링 rpm','2× Hz','3× Hz'],x.sets.map(g=>[g.name,fmt(g.u*s.rpm),fmt(g.c*s.rpm),fmt(g.v*s.rpm),fmt(2*abs(g.m)*frequency),fmt(3*abs(g.m)*frequency)])))+
+ camp(true)+note('NOT TESTED · 실측 진폭, 사이드밴드 세기, 모달 강성 및 실제 공진. 단수 변경은 메인에서 합니다.');
+ root.innerHTML=html;
+}
+function camp(orderOnly=false){
  const mx=Math.max(1,s.fn+s.band,...row.sets.map(g=>abs(g.m)*s.max/20))*1.05;
  const hits=[];
  const plot=graph(s.max,mx,(X,Y)=>{
@@ -38756,13 +38831,13 @@ function camp(){
  for(let h=1;h<=3;h++){
  const k=abs(g.m)*h/60,n=s.fn/k;
  out+='<path stroke="'+colors[i]+'" stroke-width="3" stroke-dasharray="'+['','9 4','2 4'][h-1]+'" d="M70 276L770 '+Y(k*s.max)+'"/>';
- if(s.fn&&n<=s.max){hits.push([g.name,h,fmt(n,1),fmt(Math.max(0,(s.fn-s.band)/k),1)+' – '+fmt(Math.min(s.max,(s.fn+s.band)/k),1)]);out+='<circle cx="'+X(n)+'" cy="'+Y(s.fn)+'" r="4" fill="var(--nv-amber)"/>'}
+ if(s.fn&&n<=s.max){hits.push([g.name,h,'<button type="button" data-hit16="'+(i*3+h-1)+'">'+fmt(n,1)+'</button>',fmt(Math.max(0,(s.fn-s.band)/k),1)+' – '+fmt(Math.min(s.max,(s.fn+s.band)/k),1)]);out+='<circle data-hit16="'+(i*3+h-1)+'" cx="'+X(n)+'" cy="'+Y(s.fn)+'" r="6" stroke="transparent" stroke-width="16" style="cursor:pointer" fill="var(--nv-amber)"/>'}
  }
  });
  return out;
  },'입력 rpm','Hz');
- return bar(input('max','최대 입력 rpm')+input('fn','도표 기준 Hz · 0 해제')+input('band','검토폭 ± Hz'))+waterfall()+card('Campbell · 회전수별 가진 주파수',plot+bar(row.sets.map((g,i)=>'<span>'+dot(g,i)+'</span>').join(''))+note('실선 1×　긴 파선 2×　점선 3× · 단수 고정 기구학 스윕입니다. 축별 허용속도는 별도 검토하십시오.'))+
- card('도표 기준 주파수 교차 후보',!s.fn?note('시험 또는 해석에서 확보한 고유주파수를 입력하십시오.'):hits.length?tb(['세트','배수','입력 rpm','검토 구간 rpm'],hits):note('범위 안에 중심 교차점이 없습니다.'));
+ return bar(input('max','최대 입력 rpm')+input('fn','도표 기준 Hz · 0 해제')+input('band','검토폭 ± Hz'))+(orderOnly?'':waterfall())+card('Campbell · 회전수별 가진 주파수',plot+bar(row.sets.map((g,i)=>'<span>'+dot(g,i)+'</span>').join(''))+note('실선 1×　긴 파선 2×　점선 3× · 단수 고정 기구학 스윕입니다. 축별 허용속도는 별도 검토하십시오.'))+
+ card('도표 기준 주파수 교차 후보',!s.fn?note('시험 또는 해석에서 확보한 고유주파수를 입력하십시오.'):hits.length?tb(['세트','배수','입력 rpm','검토 구간 rpm'],hits):note('범위 안에 중심 교차점이 없습니다.'))+'<div id="hit16" aria-live="polite"></div>';
 }
 function tracking(){
  const ns=[s.rpm,s.r2,s.r3];
@@ -38786,7 +38861,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.15.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.16.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -39115,6 +39190,7 @@ function showProbe(svg,x,y){
   '<div>'+fmt(r,1)+' rpm　'+fmt(f,2)+' Hz</div><div>'+(unit==='µm'?'치합 변위':'상대진폭')+'　<b>'+Number(v.toPrecision(5))+(unit==='µm'?' µm':'')+'</b></div>'+
   '<hr><b class="'+(near?'nvNear':'')+'">'+(near?'공진 검토폭 이내':'최근접 모드 검토폭 밖')+'</b>'+
   '<div>'+o.title+' ('+(o.d?'SEQ':'IP')+') · '+fmt(o.hz,2)+' Hz</div>'+
+  '<div>입력 '+fmt(h*m,3)+'차 · 교차 '+fmt(60*o.hz/(h*m),1)+' rpm · 현재 대비 '+fmt(60*o.hz/(h*m)-r,1)+' rpm</div>'+
   '<div>편차 '+fmt(delta,2)+' Hz　검토폭 ±'+fmt(band,2)+' Hz</div>'+
   (s.relative&&s.resOn?'<div>시스템 '+fmt(s.resHz,1)+' Hz · '+(abs(f-s.resHz)<=s.width?'대역 내':'대역 밖')+' · '+fmt(model.factor(f,h),2)+'배</div>':'')+
   (near?'<p>'+reason+' 주파수 근접만으로 공진이 확정되지는 않습니다.</p>':'');
@@ -39377,17 +39453,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.15</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.16</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.15</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.16</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.15_Report.html';
+ a.download='Codex_NVH_V7.16_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -39419,17 +39495,18 @@ function groupNvChoices80(root){
 }
 function draw(){
  cancelAnimationFrame(frame);renderWater=null;drag=null;
+ if(linked16)return compound16(linked16);
  src=window.nvSource();all=model(src);
  if(!all[s.d])s.d=0;
  row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
- const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.15</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
- let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
+ const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.16</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ let html=header+(linkNote16?note(linkNote16):"")+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');groupNvChoices80(root);return}
- const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
+ const p=row.sets.find(g=>g.name==='P–I'||g.name==='P–M'),p3=p&&abs(p.u);
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
- if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　P3 '+fmt(p3*s.rpm,1)+' rpm'+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+['P–M','M–T','O–D'].filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
+ if(s.mode===1)html+=note('전륜 '+plan()+'안 · 컨셉 검토용 가정 포함　|　M = 4속 출력 · T = O　|　'+(v.I?'P–I–M · ':'기존 P–M 직결 · 아이들 NOT TESTED · ')+'P3 '+(p?fmt(p3*s.rpm,1)+' rpm':'아이들 경로 미정 · NOT TESTED')+(p3&&v.max&&p3*s.rpm>v.max?' · <b>P3 상한 초과</b>':'')+'　|　'+(v.I?['P–I','I–M','M–T','O–D']:['P–M','M–T','O–D']).filter(t=>!row.sets.some(g=>g.name===t)).map(t=>t+' 미평가').join(' · ')+'　메인 4속에서 잇수와 A/B/C안을 변경합니다.');
  if(s.mode===3&&s.tab===2)html+=phaseGuide(photoIndex);
  if(s.mode===3&&[0,1,2].includes(s.tab)){
    const pos=positions(choice,s.q),sign=s.mirror?-1:1;
@@ -39442,8 +39519,11 @@ function draw(){
  if(s.tab===8)animateModes();
 }
 root.addEventListener('click',e=>{
+ const hit=e.target.closest('[data-hit16]');
+ if(hit){hit16(+hit.dataset.hit16);return}
  const {key,v}=e.target.dataset;if(!key)return;
  if(['phaseFit','calibrated','relative','resOn','hideA','hideB','hideC'].includes(key)){s[key]=+v;draw();return}
+ if(key==='mode'||key==='d'||key==='opTeeth')linkNote16='';
  if(key==='photo'){photoIndex=+v;draw();return}
  if(key==='report'){exportReport();return}
  if(key==='toCompare'){s.tab=6;draw();return}
@@ -39467,7 +39547,7 @@ root.addEventListener('click',e=>{
  if(key==='opTeeth'){s.double[2]=+v;draw();return}
  if(key==='pin')base[s.mode]=snapshot();
  else if(key==='reset')delete s.edits[positions(choice,s.q).key];
- else if(key==='p3'){const g=row.sets.find(g=>g.name==='P–M');s.rpm=src.fwd.plans[src.fwd.active].values.n/abs(g.u)}
+ else if(key==='p3'){const g=row.sets.find(g=>g.name==='P–I'||g.name==='P–M');s.rpm=src.fwd.plans[src.fwd.active].values.n/abs(g.u)}
  else if(['d','mode','q','tab','output'].includes(key)){s[key]=+v;if(key==='mode')s.d=s.q=0}
  draw();
 });
@@ -39504,7 +39584,7 @@ root.addEventListener('change',e=>{
  else s[k]=x;
  draw();
 });
-window.nvLabApp={draw,save:()=>state,read:()=>all,reset(){
+window.nvLabApp={draw,sync:sync16,save:()=>state,read:()=>all,reset(){
  photoIndex=-1;restoreWarning=false;Object.assign(s,JSON.parse(defaults));for(const k of Object.keys(base))delete base[k];
  if(!root.parentElement.hidden)requestAnimationFrame(draw);
 }};
