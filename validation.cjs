@@ -260,13 +260,23 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     }
     await click('#view2dBtn');
     if(['simpson','rav','lep'].includes(m)){
-      await click('#tabBtnNV');assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&document.querySelector('#tabNV').hidden));
+      await click('#tabBtnNV');
+      const detail=await p.evaluate(()=>{const x=linkNV16();return [x.title,x.gear,x.valid,nvLabApp.read()[0]?.sets.map(g=>g.m),document.documentElement.scrollWidth-innerWidth]});
+      console.log('TEST compound',detail);assert(detail[2]&&detail[3]?.length>=2&&!detail[4]);
+      const fn=p.locator('#nvLab [data-in=fn]');await fn.fill('150');await fn.press('Tab');
+      if(await p.locator('#nvLab button[data-hit16]').count()){await p.locator('#nvLab button[data-hit16]').first().click();assert((await p.locator('#hit16').innerText()).includes('rpm'))}
+      await click('#tabBtnMain');
     }
    }
    await click('.mode-main[data-mode=cst]');await click('#tabBtnNV');await click('.mode-main[data-mode=rav]');
-   assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&!document.querySelector('#tabMain').hidden));
+   assert(await p.evaluate(()=>!document.querySelector('#tabNV').hidden&&document.querySelector('#nvLab').innerText.includes('라비뇨')));
    await click('.mode-main[data-mode=cst]');assert(await p.isEnabled('#tabBtnNV'));
-   console.log('TEST NVH disabled and main navigation OK');
+   const paths=await p.evaluate(()=>{
+      const d=cxFwd.snapshot();const a=d.plans[d.active];Object.assign(a.values,{P:22,I:36,M:69,T:44,O:31,D:80});for(const k of ['P','I','M','T','O','D'])a.status[k]=1;
+      cxFwd.load(cxFwd.validate(d));tabBtnMain.click();document.querySelector('#cPresets [data-gear="2"]').click();tabBtnNV.click();
+      return [nvLabApp.save().d,nvLabApp.read()[1].sets.filter(g=>g.ext).map(g=>[g.name,g.m,g.u,g.v])];
+   });
+   console.log('TEST NVH P3',JSON.stringify(paths));assert.equal(paths[0],1);assert.equal(paths[1].length,4);assert(Math.abs(paths[1][0][1]+paths[1][1][1])<1e-8);assert(paths[1][0][2]>0&&paths[1][0][3]<0);
   }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);
