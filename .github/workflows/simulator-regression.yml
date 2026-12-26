@@ -1,7 +1,7 @@
 name: Simulator offline regression
 on:
   push:
-    branches: [development/v6.8]
+    branches: [development]
     paths: [index.html, 'snapshots/Codex/**', '.github/workflows/simulator-regression.yml']
 permissions:
   contents: read

@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const endpoint = "repos/kslee017640/MUSE_Panetary_Gear_Simulator/contents/index.html?ref=development%2Fv6.8"
+const endpoint = "repos/kslee017640/MUSE_Panetary_Gear_Simulator/contents/index.html?ref=development"
 const raw = "application/vnd.github.raw+json"
 const meta = "application/vnd.github+json"
 
@@ -116,7 +116,7 @@ func run() error {
 	if shortcut(exe) != nil {
 		fmt.Println("바로가기 생성 실패. 폴더에서 직접 실행할 수 있습니다.")
 	}
-	fmt.Println("MUSE Gear | development/v6.8 업데이트 확인 중")
+	fmt.Println("MUSE Gear | development 업데이트 확인 중")
 	msg, err := update(file, api)
 	if err != nil {
 		fmt.Println("업데이트 확인 또는 적용 실패. 저장된 버전을 엽니다.")
