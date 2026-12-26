@@ -40,7 +40,37 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    return {count:all.length,bad};
   });
   console.log('HELP',JSON.stringify(help));if(!old&&help.bad.length)issues.push(help.bad);
+  const states=await p.evaluate(()=>{
+   const controls=[...document.querySelectorAll('#cClutches [data-el],#cBrakes [data-el]')];
+   const bad=[],missing=[],titles=new Set();
+   for(let j=0;j<16;j++){
+    const mask=j^(j>>1);
+    controls.forEach((b,k)=>{if((b.getAttribute('aria-pressed')==='true')!==Boolean(mask&(1<<k)))b.click()});
+    document.querySelector('[data-help=cstGear]').click();
+    const title=document.querySelector('#modeHelpTitle').textContent;
+    const summary=document.querySelector('#cExplain').textContent;
+    if(!title||/undefined|null/.test(title))bad.push(j);
+    if(!summary||/undefined|null/.test(summary))missing.push(j);
+    titles.add(title);
+    document.querySelector('#modeHelpClose').click();
+   }
+   document.querySelector('#cPresets button').click();
+   return {controls:controls.length,bad,missing,titles:[...titles]};
+  });
+  console.log('STATES',file,JSON.stringify(states));
+  if(!old&&(states.controls!==4||states.bad.length||states.missing.length))issues.push(states);
   await p.evaluate(()=>{document.getElementById('modeMenu').open=true});
+  for(const px of [16,19]){
+   const style=await p.addStyleTag({content:'#modeMenu .mode-main,#modeMenu .mode-main span{font-size:'+px+'px!important}'});
+   const checks=await p.evaluate(()=>[...document.querySelectorAll('#modeMenu .mode-main')].map(el=>{
+    const b=el.getBoundingClientRect(),q=el.nextElementSibling.getBoundingClientRect();
+    const r=document.createRange();r.selectNodeContents(el);
+    const bad=[...r.getClientRects()].some(x=>x.left<b.left-1||x.right>b.right+1||x.bottom>b.bottom+1||x.right>q.left+1&&x.bottom>q.top&&x.top<q.bottom);
+    return bad?el.dataset.mode:null;
+   }).filter(Boolean));
+   console.log('LARGE',file,px,JSON.stringify(checks));if(!old&&checks.length)issues.push(checks);
+   await style.evaluate(s=>s.remove());
+  }
   for(const colorScheme of old?['dark']:['dark','light']){
    await p.emulateMedia({colorScheme});
    for(const width of [360,390,430]){
@@ -59,7 +89,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   }
   if(!old){
    await p.evaluate(()=>document.querySelector('#modeMenu').open=false);
-   for(const width of [360,390,430]){
+   for(const theme of ['dark','light'])for(const width of [360,390,430]){
+    await p.emulateMedia({colorScheme:theme});
     await p.setViewportSize({width,height:844});
     for(const tab of ['Detail','Parts','Opt','NV','Data','Main']){
      await p.evaluate(t=>document.getElementById('tabBtn'+t).click(),tab);
@@ -67,7 +98,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
      const overflow=await p.evaluate(()=>Math.max(...[document.documentElement,document.querySelector('.wrap')].map(e=>e.scrollWidth-e.clientWidth)));
      if(overflow)issues.push({width,tab,overflow});
     }
-    console.log('TABS',width,JSON.stringify(issues));
+    console.log('TABS',theme,width,JSON.stringify(issues));
    }
    await p.waitForTimeout(1000);
   }
