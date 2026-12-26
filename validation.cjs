@@ -278,6 +278,23 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    });
    console.log('TEST NVH P3',JSON.stringify(paths));assert.equal(paths[0],1);assert.equal(paths[1].length,4);assert(Math.abs(paths[1][0][1]+paths[1][1][1])<1e-8);assert(paths[1][0][2]>0&&paths[1][0][3]<0);
   }
+  if(!old){
+    const history=await p.evaluate(async()=>{
+      tabBtnMain.click();
+      let d=structuredClone(cxFwd.snapshot());d.step=0;
+      delete d.schema;delete d.plans[d.active].note;delete d.plans[d.active].status;
+      d.plans[d.active].values.v=210;d.plans[d.active].values.r=370;
+      cxFwd.load(cxFwd.validate(d));
+      const el=document.getElementById('cx_v');el.value='190';
+      for(const type of ['input','change'])el.dispatchEvent(new Event(type,{bubbles:true}));
+      await Promise.resolve();
+      const delta=cxDelta.textContent;
+      const speed=()=>cxFwd.snapshot().plans[d.active].values.v;
+      const now=speed();cxUndo.click();const prev=speed();cxRedo.click();
+      return [now,prev,speed(),delta];
+    });
+    console.log('TEST edits',history);assert.deepEqual(history.slice(0,3),[190,210,190]);assert(history[3].includes('휠'));
+  }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);
   await p.close();
