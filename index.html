@@ -38660,7 +38660,7 @@ function phase(){
  (!p.fit?note('배치 위상 또는 입력값을 확인하십시오. 위상 합산은 보류합니다.'):card('정규화 위상 합성계수 |H|',tb(['기준','1×','2×','3×','4×','5×'],[g.z,g.r,...(g.large?[g.large]:[])].map(z=>[z+'T',...seq(5).map(k=>fmt(p.H(z,k+1)))]))+note('0은 이상적인 스칼라 상쇄, 1은 동위상 합산입니다. 실제 방사소음은 전달경로와 구조 응답에 따라 달라집니다.')+tb(['그룹','선 1×','링 1×'],p.a.map((x,i)=>['P'+(i+1),fmt(x*g.z%360,2)+'°',fmt(x*g.r%360,2)+'°']))));
 }
 // All frequencies here are normalized to the input shaft.
-function bands(g,i,p=positions(g,i)){
+function bands(g,i,p=g.ext?null:positions(g,i)){
  const rows=[],m=abs(g.m),c=abs(g.c);
  if(!m||g.ext)return rows;
  const push=(name,u,type,h)=>{if(abs(u)>1e-9)rows.push([i,name,abs(u),type,h])};
