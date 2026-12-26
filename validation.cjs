@@ -86,7 +86,11 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
       .replace('function verifyExtra(){','function verifyExtra(){window.calls.verifyExtra=(calls.verifyExtra||0)+1;')
       .replace('function runSelfCheck(verification){','function runSelfCheck(verification){window.calls.runSelfCheck=(calls.runSelfCheck||0)+1;')
       .replace('if(lite&&twistRate)','if(lite)window.lite++;if(lite&&twistRate)')
-      .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={measure:()=>{
+      .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={cache:()=>{
+ const arr=[];
+ glScenes[activeMode].group.traverse(o=>{if(o.geometry)arr.push(o.geometry)});
+ return [recent18.size,small18()?2:4,arr.length,new Set(arr).size];
+},measure:()=>{
   const c=gl.renderer.domElement.getBoundingClientRect(),l=gl.legend712.getBoundingClientRect(),s=gl.wrap.closest('.stage').getBoundingClientRect();
   const n=gl.legend712.children.length;
   return {ok:!glLabels.visible&&n>0&&n===glLabels.children.length&&l.top>=c.bottom-1&&l.bottom<=s.bottom+1&&l.right<=s.right+1&&document.documentElement.scrollWidth===innerWidth,n,gap:l.top-c.bottom,space:s.bottom-l.bottom}
@@ -255,6 +259,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     await click('.mode-main[data-mode='+m+']');await click('#view3dBtn');await wait(400);
     for(const colorScheme of ['dark','light']){
       await p.emulateMedia({colorScheme});await wait(100);
+      const cache=await p.evaluate(()=>probe.cache());console.log('TEST buffers',m,cache);
+      assert(cache[0]<=cache[1]);if(m==='a7')assert(cache[2]>cache[3]);
       const dims=await p.evaluate(()=>probe.measure());console.log('TEST geometry',m,colorScheme,dims);
       if(!dims.ok)issues.push([m,colorScheme,dims]);
     }
