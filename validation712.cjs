@@ -16,7 +16,23 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
       .replace('function verifyExtra(){','function verifyExtra(){window.calls.verifyExtra=(calls.verifyExtra||0)+1;')
       .replace('function runSelfCheck(verification){','function runSelfCheck(verification){window.calls.runSelfCheck=(calls.runSelfCheck||0)+1;')
       .replace('if(lite&&twistRate)','if(lite)window.lite++;if(lite&&twistRate)')
-      .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={verify:verifyAll,labels:()=>glLabels.children.map(s=>s.scale.x),snapshot:()=>({mode:activeMode,view:view3D,gear:a7.gear,lite:window.lite,cam:gl.camera.position.toArray()})};function visibleVerify712(){`);
+      .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={measure:()=>{
+  const {renderer:r,camera:c,scene}=gl;
+  const w=r.domElement.width,h=r.domElement.height;
+  glLabels.visible=false;r.render(scene,c);
+  const ctx=r.getContext(),buf=new Uint8Array(w*h*4);
+  ctx.readPixels(0,0,w,h,ctx.RGBA,ctx.UNSIGNED_BYTE,buf);
+  glLabels.visible=true;r.render(scene,c);
+  return glLabels.children.map(s=>{
+    let v=s.position.clone().project(c),x=w*(1+v.x)/2,y=h*(1+v.y)/2;
+    const k=h/(2*Math.tan(c.fov*Math.PI/360)*-s.position.clone().applyMatrix4(c.matrixWorldInverse).z);
+    let a=s.scale.x*k/2,b=s.scale.y*k/2,cover=0,total=0;
+    for(let i=Math.floor(y-b);i<=y+b;i++)for(let j=Math.floor(x-a);j<=x+a;j++){
+      total++;if(buf[(i*w+j)*4+3]>90)cover++;
+    }
+    return [Math.round(x),Math.round(y),Math.round(a),Math.round(b),Math.round(cover*100/total),x<a||x+a>w||y<b||y+b>h]
+  })
+},verify:verifyAll,labels:()=>glLabels.children.map(s=>s.scale.x),snapshot:()=>({mode:activeMode,view:view3D,gear:a7.gear,lite:window.lite,cam:gl.camera.position.toArray()})};function visibleVerify712(){`);
   }
   const path='/tmp/qa712-'+old+'.html';fs.writeFileSync(path,src);
   await p.goto('file://'+path);await p.waitForTimeout(1000);
@@ -137,22 +153,25 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     await wait(800);
     console.log('TEST calls',await p.evaluate(()=>window.calls));assert.deepEqual(await p.evaluate(()=>calls),{verifyAll:1});
     await click('#view3dBtn');await wait(600);
-    const labels=await p.evaluate(()=>probe.labels());console.log('TEST labels',colorScheme,JSON.stringify(labels));assert(labels.length&&labels.every(x=>[105,162].includes(x)));
+    const labels=await p.evaluate(()=>probe.labels());console.log('TEST cover',JSON.stringify(await p.evaluate(()=>probe.measure())));console.log('TEST labels',colorScheme,JSON.stringify(labels));assert(labels.length&&labels.every(x=>[105,162].includes(x)));
     await click('#view2dBtn');
    }
    await p.evaluate(()=>{window.calls={};document.querySelector('#handoffDownloadBtn').click()});await wait(600);
    console.log('TEST export',await p.evaluate(()=>calls));
    assert.deepEqual(await p.evaluate(()=>calls),{verifyAll:1,verifyExtra:1,runSelfCheck:1});
    await click('.mode-main[data-mode=a7]');await click('#a7Presets [data-gear="4"]');await click('#view3dBtn');await wait(800);
+   console.log('TEST A7cover',JSON.stringify(await p.evaluate(()=>probe.measure())));
+   await p.evaluate(()=>document.querySelector('.gl-wrap canvas').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true})));await wait(900);
    const pre=await p.evaluate(()=>probe.snapshot());console.log('TEST A7',pre);
    await p.reload();await wait(1800);
    const post=await p.evaluate(()=>probe.snapshot());console.log('TEST reload',post);
-   assert(post.mode==='a7'&&post.view&&post.gear==='4'&&post.lite>0);
+   assert(Math.hypot(...post.cam.map((v,i)=>v-pre.cam[i]))<1);assert(post.mode==='a7'&&post.view&&post.gear==='4'&&post.lite>0);
    await click('#view2dBtn');await click('.mode-main[data-mode=cst]');await click('#plans73 [data-choice="1"]');
-   await p.evaluate(()=>{let e=document.querySelector('#cS1Teeth');e.value=40;for(const t of ['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))});
+   await p.evaluate(()=>{let e=document.querySelector('#cS1Teeth');e.value=42;for(const t of ['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))});
+   await click('#apply69');console.log('TEST applied',await p.evaluate(()=>[gear69.read(),document.querySelector('#toothMsg69').textContent]));
    await click('#cPresets [data-gear="3"]');await wait(600);await p.reload();await wait(1400);
    const back=await p.evaluate(()=>[gear69.read().z,cxFwd.snapshot().active,document.querySelector('#cPresets [aria-pressed=true]')?.dataset.gear]);
-   console.log('TEST B',JSON.stringify(back));assert(back[0][0]===40&&back[1]===1&&back[2]==='3');
+   console.log('TEST B',JSON.stringify(back));assert(back[0][0]===42&&back[1]===1&&back[2]==='3');
    await click('#resetDefaultsBtn');await click('#ask712 button:last-child');await wait(700);
    assert.equal(await p.evaluate(()=>gear69.read().z[0]),38);
   }

@@ -2765,7 +2765,8 @@ html body #modeMenu .mode-help{
 
 /* V7.12 */
 html body #nvLab .nvHead .subRail80{
- background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--on74:white;
+ background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--fg74:#fff;
+ --key74:#394957;--base74:#233446;--edge74:#ffffff65;--glint74:#ffffff52;--halo74:#9eb2f72b;
  box-shadow:inset 0 1px 4px #0005,0 1px #ffffff20!important
 }
 html body #nvLab .nvHead .subRail80>button[aria-pressed=false]{color:#d5deeb!important}
@@ -29537,6 +29538,7 @@ window.ask712=function(message,action="확인",notice=false){
         catch(e){design68Apply(before,design68Check(before));throw e}
         if(!plan.onlyFwd&&!impact68Base){impact68Base=impact68Read(d.design?.baseline);impact68Draw()}
         design68Message('불러오기 완료 · '+scope+(d.design?' · 후보 '+d.design.candidates.length+'개':''));
+        scheduleHandoff();
       }catch(e){design68Message('불러오기 실패 · '+(e instanceof SyntaxError?'JSON 문법을 확인하세요.':e.message||'파일 형식을 확인하세요.'))}
     };
   }
@@ -36625,7 +36627,7 @@ window.ask712=function(message,action="확인",notice=false){
     tex.anisotropy=4;
     var sp=new THREE.Sprite(new THREE.SpriteMaterial(
       {map:tex,depthTest:false,transparent:true}));
-    var w=(big?216:140)*(innerWidth<=360?.75:1);
+    var w=(big?216:140)*(innerWidth<=360 ? .75 : 1);
     sp.scale.set(w,w*112/340,1);
     sp.renderOrder=30;
     return sp;
