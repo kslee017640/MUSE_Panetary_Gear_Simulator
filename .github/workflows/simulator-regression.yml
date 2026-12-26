@@ -1,0 +1,33 @@
+name: Simulator offline regression
+on:
+  push:
+    branches: [development/v6.8]
+    paths: [index.html, 'snapshots/Codex/**', '.github/workflows/simulator-regression.yml']
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Browser test dependencies
+        run: |
+          google-chrome --version
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          if ! fc-list :lang=ko | grep -q .; then
+            sudo apt-get update -qq -o Acquire::Retries=1 -o Acquire::http::Timeout=12 || true
+            sudo apt-get install -y fonts-noto-cjk
+          fi
+      - name: Offline mobile and cross-checks
+        run: |
+          version=$(grep -m1 '<title>' index.html | grep -oE 'V[0-9]+\.[0-9]+')
+          folder="snapshots/Codex/$version"
+          cmp index.html "snapshot/index_muse_$version.html"
+          cmp index.html "$folder/Codex_FWD_$version.html"
+          test -s "docs/yuseonggieo-${version,,}-validation.md"
+          test -s "docs/yuseonggieo-${version,,}-summary.md"
+          (cd "$folder" && node audit.cjs)
+          NODE_PATH="$RUNNER_TEMP/qa/node_modules" node "$folder"/validation*.cjs
