@@ -43,11 +43,13 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
      const row=await page.evaluate(t=>{
        const rect=s=>document.querySelector(s).getBoundingClientRect();
        const n=rect('#homeNav'),g=rect('#cPresets'),r=rect('#'+(t==='motion'?'homeLayout':t==='form'?'homeForm':t));
+       const wrap=document.querySelector('.wrap');
+       const stickyY=wrap.getBoundingClientRect().top+parseFloat(getComputedStyle(wrap).paddingTop)+parseFloat(getComputedStyle(document.querySelector('#homeNav')).top);
        const actual=document.elementFromPoint(n.x+n.width/2,n.y+n.height/2);
-       return [n.top,n.bottom,g.top,g.bottom,r.top,document.querySelector('#homeNav [aria-pressed=true]').dataset.home,!!actual.closest('#homeNav'),document.documentElement.scrollWidth-innerWidth]
+       return [n.top,n.bottom,g.top,g.bottom,r.top,document.querySelector('#homeNav [aria-pressed=true]').dataset.home,!!actual.closest('#homeNav'),document.documentElement.scrollWidth-innerWidth,stickyY]
      },target);
      console.log('TEST sticky',width,target,JSON.stringify(row));
-     if(row[0]<0||row[5]!==target||!row[6]||row[7]||target!=='motion'&&row[0]>14||target!=='motion'&&target!=='form'&&(row[2]<row[1]||row[4]<row[3]-1))issues.push([width,target,row]);
+     if(row[0]<0||row[5]!==target||!row[6]||row[7]||target!=='motion'&&!(Math.abs(row[0]-row[8])<=1)||target!=='motion'&&target!=='form'&&(row[2]<row[1]||row[4]<row[3]-1))issues.push([width,target,row]);
    }
    if(width===1366||width===360){
      await tap('#view2dBtn');await page.reload();await page.waitForTimeout(1000);
