@@ -1,0 +1,207 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--enable-unsafe-swiftshader']});
+ try{
+ let base,issues=[];
+ for(const file of ['snapshot/index_muse_V7.11.html','index.html']){
+  const old=file!=='index.html';
+  const p=await browser.newPage({viewport:{width:360,height:844},isMobile:true,hasTouch:true,offline:true,colorScheme:'dark'});
+  const errors=[];
+  p.on('pageerror',e=>console.log('TEST exception',e.stack.slice(0,320))||errors.push(e.message));
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  p.setDefaultTimeout(90000);
+  let src=fs.readFileSync(file,'utf8');
+  if(!old){
+    src=src.replace('function verifyAll(){','function verifyAll(){window.calls.verifyAll=(calls.verifyAll||0)+1;')
+      .replace('function verifyExtra(){','function verifyExtra(){window.calls.verifyExtra=(calls.verifyExtra||0)+1;')
+      .replace('function runSelfCheck(verification){','function runSelfCheck(verification){window.calls.runSelfCheck=(calls.runSelfCheck||0)+1;')
+      .replace('if(lite&&twistRate)','if(lite)window.lite++;if(lite&&twistRate)')
+      .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={measure:()=>{
+  const c=gl.renderer.domElement.getBoundingClientRect(),l=gl.legend712.getBoundingClientRect(),s=gl.wrap.closest('.stage').getBoundingClientRect();
+  const n=gl.legend712.children.length;
+  return {ok:!glLabels.visible&&n>0&&n===glLabels.children.length&&l.top>=c.bottom-1&&l.bottom<=s.bottom+1&&l.right<=s.right+1&&document.documentElement.scrollWidth===innerWidth,n,gap:l.top-c.bottom,space:s.bottom-l.bottom}
+},verify:verifyAll,labels:()=>glLabels.children.map(s=>s.scale.x),snapshot:()=>({mode:activeMode,view:view3D,gear:a7.gear,lite:window.lite,cam:gl.camera.position.toArray()})};function visibleVerify712(){`);
+  }
+  const path='/tmp/qa712-'+old+'.html';fs.writeFileSync(path,src);
+  await p.goto('file://'+path);await p.waitForTimeout(1000);
+  if(!old)await p.evaluate(()=>document.querySelector('#tabBtnData').click());
+  await p.waitForFunction(()=>document.querySelector('#verifySummary')?.textContent.includes('FAIL'));
+  await p.waitForTimeout(1500);
+  const data=await p.evaluate(()=>{
+    const text=e=>{const t=e.cloneNode(true);t.querySelectorAll('button').forEach(n=>n.remove());return t.textContent.trim()};
+    const rows=[...document.querySelectorAll('#verifyExtraBody tr')].map(r=>[...r.cells].map(text));
+    return {rows,ratios:[...document.querySelectorAll('#cPresets span')].map(x=>parseFloat(x.textContent)),
+     a7:text(document.querySelector('#a7VerifySummary')),a7table:text(document.querySelector('#a7VerifyTables')),
+     summary:text(document.querySelector('#verifySummary')),span:rows.some(r=>r[2]?.includes('8.1005'))};
+  });
+  console.log('CALC',file,data.summary,data.a7,data.rows.length,data.ratios.join('/'),data.span);
+  if(old)base=data;
+  else {
+   assert.deepEqual(data.ratios,[3.684,1.723,1,.731]);
+   assert(data.span&&data.a7table.length>100&&data.rows.length>=134);
+   assert.deepEqual(data,base);
+   console.log('IDENTICAL rows and A7 tables');
+  }
+  if(!old)await p.evaluate(()=>document.querySelector('#tabBtnMain').click());
+  const help=await p.evaluate(()=>{
+   const all=[...new Map([...document.querySelectorAll('button[data-help]')].map(b=>[b.dataset.help,b])).values()];
+   const bad=[];
+   for(const b of all){
+    b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+    const h=document.querySelector('#modeHelpTitle').textContent;
+    if(!h||document.querySelector('#modeHelpPop').hidden||/undefined|null/.test(h))bad.push([b.dataset.help,h]);
+    document.querySelector('#modeHelpClose').click();
+   }
+   return {count:all.length,bad};
+  });
+  console.log('HELP',JSON.stringify(help));if(!old&&help.bad.length)issues.push(help.bad);
+  const states=await p.evaluate(()=>{
+   const controls=[...document.querySelectorAll('#cClutches [data-el],#cBrakes [data-el]')];
+   const bad=[],missing=[],titles=new Set();
+   for(let j=0;j<16;j++){
+    const mask=j^(j>>1);
+    controls.forEach((b,k)=>{if((b.getAttribute('aria-pressed')==='true')!==Boolean(mask&(1<<k)))b.click()});
+    document.querySelector('[data-help=cstGear]').click();
+    const title=document.querySelector('#modeHelpTitle').textContent;
+    const summary=document.querySelector('#cExplain').textContent;
+    if(!title||/undefined|null/.test(title))bad.push(j);
+    if(!summary||/undefined|null/.test(summary))missing.push(j);
+    titles.add(title);
+    document.querySelector('#modeHelpClose').click();
+   }
+   document.querySelector('#cPresets button').click();
+   return {controls:controls.length,bad,missing,titles:[...titles]};
+  });
+  console.log('STATES',file,JSON.stringify(states));
+  if(!old&&(states.controls!==4||states.bad.length||states.missing.length))issues.push(states);
+  await p.evaluate(()=>{document.getElementById('modeMenu').open=true});
+  for(const px of [16,19]){
+   const style=await p.addStyleTag({content:'#modeMenu .mode-main,#modeMenu .mode-main span{font-size:'+px+'px!important}'});
+   const checks=await p.evaluate(()=>[...document.querySelectorAll('#modeMenu .mode-main')].map(el=>{
+    const b=el.getBoundingClientRect(),q=el.nextElementSibling.getBoundingClientRect();
+    const r=document.createRange();r.selectNodeContents(el);
+    const bad=[...r.getClientRects()].some(x=>x.left<b.left-1||x.right>b.right+1||x.bottom>b.bottom+1||x.right>q.left+1&&x.bottom>q.top&&x.top<q.bottom);
+    return bad?el.dataset.mode:null;
+   }).filter(Boolean));
+   console.log('LARGE',file,px,JSON.stringify(checks));if(!old&&checks.length)issues.push(checks);
+   await style.evaluate(s=>s.remove());
+  }
+  for(const colorScheme of old?['dark']:['dark','light']){
+   await p.emulateMedia({colorScheme});
+   for(const width of [360,390,430]){
+    await p.setViewportSize({width,height:844});await p.waitForTimeout(250);
+    const result=await p.evaluate(()=>{
+     const el=document.querySelector('[data-mode=lep]'),b=el.getBoundingClientRect(),q=el.nextElementSibling.getBoundingClientRect();
+     const r=document.createRange();r.selectNodeContents(el.firstChild);
+     const rects=[...r.getClientRects()];
+     const clipped=rects.some(x=>x.left<b.left-.5||x.right>b.right+.5||x.bottom>b.bottom+.5||x.right>q.left+.5&&x.bottom>q.top&&x.top<q.bottom);
+     return {clipped,label:el.firstChild.textContent,lines:rects.length,overflow:Math.max(...[document.documentElement,document.querySelector('.wrap'),document.querySelector('#modeMenu')].map(e=>e.scrollWidth-e.clientWidth)),active:document.querySelector('#modeTitle').textContent};
+    });
+    console.log('MENU',colorScheme,width,JSON.stringify(result));
+    if(!old&&(result.overflow||result.clipped||!result.lines))issues.push(result);
+    await p.screenshot({path:'/tmp/'+colorScheme+width+'.png'});
+   }
+  }
+  if(!old){
+   await p.evaluate(()=>document.querySelector('#modeMenu').open=false);
+   for(const theme of ['dark','light'])for(const width of [360,390,430]){
+    await p.emulateMedia({colorScheme:theme});
+    await p.setViewportSize({width,height:844});
+    for(const tab of ['Detail','Parts','Opt','NV','Data','Main']){
+     await p.evaluate(t=>document.getElementById('tabBtn'+t).click(),tab);
+     await p.waitForTimeout(250);
+     const overflow=await p.evaluate(()=>Math.max(...[document.documentElement,document.querySelector('.wrap')].map(e=>e.scrollWidth-e.clientWidth)));
+     if(overflow)issues.push({width,tab,overflow});
+    }
+    console.log('TABS',theme,width,JSON.stringify(issues));
+   }
+   await p.waitForTimeout(1000);
+  }
+  if(!old){
+   const click=sel=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)throw Error(s);e.click()},sel);
+   const wait=ms=>p.waitForTimeout(ms);
+   for(const colorScheme of ['light','dark']){
+    await p.emulateMedia({colorScheme});await p.setViewportSize({width:360,height:844});
+    await click('#tabBtnNV');
+    for(let i=1;i<=9;i++){
+     await click('#nvLab nav button:nth-child('+i+')');await wait(100);
+     const x=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,getComputedStyle(document.querySelector('.nvHead .subRail80')).backgroundColor,document.querySelector('#nvLab nav [aria-pressed=true]')?.textContent]);
+     console.log('TEST NV',colorScheme,i,x);assert.equal(x[0],0);assert(x[2]);
+    }
+    await click('#tabBtnMain');
+    await click('#open70');assert(await p.locator('#drive70[open]').count());await p.evaluate(()=>document.querySelector('#drive70').close());
+    await click('#resetDefaultsBtn');await click('#ask712 button:first-child');
+    await click('[data-v24-act=hev3759]');await click('#ask712 button:first-child');
+    await click('#q68report');await wait(500);
+    console.log('TEST report',await p.locator('#review68[open]').count());
+    await p.evaluate(()=>document.querySelector('#review68')?.close());
+    await wait(500);
+    const v=await p.evaluate(()=>{window.calls={};document.querySelector('#cPresets [data-gear="2"]').click();return window.probe.verify()});
+    console.log('TEST residue',v.rows.length,v.max_residual);assert(v.ok&&v.rows.length===7&&v.max_residual<1e-9);
+    await wait(800);
+    console.log('TEST calls',await p.evaluate(()=>window.calls));assert.deepEqual(await p.evaluate(()=>calls),{verifyAll:1});
+    await click('#view3dBtn');await wait(600);
+    const labels=await p.evaluate(()=>probe.labels());console.log('TEST cover',JSON.stringify(await p.evaluate(()=>probe.measure())));console.log('TEST labels',colorScheme,JSON.stringify(labels));assert(labels.length&&labels.every(x=>[105,162].includes(x)));
+    await click('#view2dBtn');
+   }
+   await p.evaluate(()=>{window.calls={};document.querySelector('#handoffDownloadBtn').click()});await wait(600);
+   console.log('TEST export',await p.evaluate(()=>calls));
+   assert.deepEqual(await p.evaluate(()=>calls),{verifyAll:1,verifyExtra:1,runSelfCheck:1});
+   await click('.mode-main[data-mode=a7]');await click('#a7Presets [data-gear="4"]');await click('#view3dBtn');await wait(800);
+   console.log('TEST A7cover',JSON.stringify(await p.evaluate(()=>probe.measure())));
+   await p.evaluate(()=>document.querySelector('.gl-wrap canvas').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true})));await wait(900);
+   const pre=await p.evaluate(()=>probe.snapshot());console.log('TEST A7',pre);
+   await p.reload();await wait(1800);
+   const post=await p.evaluate(()=>probe.snapshot());console.log('TEST reload',post);
+   assert(Math.hypot(...post.cam.map((v,i)=>v-pre.cam[i]))<1);assert(post.mode==='a7'&&post.view&&post.gear==='4'&&post.lite>0);
+   await click('#view2dBtn');await click('.mode-main[data-mode=cst]');await click('#plans73 [data-choice="1"]');
+   await p.evaluate(()=>{let e=document.querySelector('#cS1Teeth');e.value=42;for(const t of ['input','change'])e.dispatchEvent(new Event(t,{bubbles:true}))});
+   await click('#apply69');console.log('TEST applied',await p.evaluate(()=>[gear69.read(),document.querySelector('#toothMsg69').textContent]));
+   await click('#cPresets [data-gear="3"]');await wait(600);await p.reload();await wait(1400);
+   const back=await p.evaluate(()=>[gear69.read().z,cxFwd.snapshot().active,document.querySelector('#cPresets [aria-pressed=true]')?.dataset.gear]);
+   console.log('TEST B',JSON.stringify(back));assert(back[0][0]===42&&back[1]===1&&back[2]==='3');
+   await click('#resetDefaultsBtn');await click('#ask712 button:last-child');await wait(700);
+   assert.equal(await p.evaluate(()=>gear69.read().z[0]),38);
+   for(const sel of ['#cxLab [data-action=demo]','#cxLab [data-action=clear]','#cxLab [data-copy]']){
+    await click(sel);await click('#ask712 button:first-child');
+   }
+   const sample=await p.evaluate(()=>JSON.stringify(cxFwd.snapshot()));
+   for(const sel of ['#specImportFile','#cxFile']){
+     await p.setInputFiles(sel,{name:'review.json',mimeType:'application/json',buffer:Buffer.from(sample)});
+     await p.waitForSelector('#ask712[open]',{timeout:3500});await click('#ask712 button:last-child');
+   }
+   await p.evaluate(()=>document.querySelector('[data-v24="veh.tireR"]').setAttribute('aria-invalid','true'));
+   await click('#handoffDownloadBtn');await click('#ask712 button:last-child');
+   await p.evaluate(()=>document.querySelector('[data-v24="veh.tireR"]').removeAttribute('aria-invalid'));
+   console.log('TEST modal cancel, imports and warnings OK');
+   await click('#tabBtnMain');
+   await click('.homeNav button:last-child');
+   for(let i=0;i<7;i++){
+    await click('#cxLab [data-step="'+i+'"]');await wait(120);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+   }
+   await click('[data-home=motion]');
+   for(const m of ['single','double','simpson','rav','lep','cst','a7']){
+    await click('.mode-main[data-mode='+m+']');await click('#view3dBtn');await wait(400);
+    for(const colorScheme of ['dark','light']){
+      await p.emulateMedia({colorScheme});await wait(100);
+      const dims=await p.evaluate(()=>probe.measure());console.log('TEST geometry',m,colorScheme,dims);
+      if(!dims.ok)issues.push([m,colorScheme,dims]);
+    }
+    await click('#view2dBtn');
+    if(['simpson','rav','lep'].includes(m)){
+      await click('#tabBtnNV');assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&document.querySelector('#tabNV').hidden));
+    }
+   }
+   await click('.mode-main[data-mode=cst]');await click('#tabBtnNV');await click('.mode-main[data-mode=rav]');
+   assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&!document.querySelector('#tabMain').hidden));
+   await click('.mode-main[data-mode=cst]');assert(await p.isEnabled('#tabBtnNV'));
+   console.log('TEST NVH disabled and main navigation OK');
+  }
+  console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
+  if(!old&&errors.length)issues.push(errors.length);
+  await p.close();
+ }
+ assert.deepEqual(issues,[]);console.log('MOBILE PASS');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.stack.slice(0,1000));process.exitCode=1});
