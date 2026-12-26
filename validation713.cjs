@@ -217,7 +217,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    console.log('TEST first A7 ISO',width);
    const base=await positions();
    if(width>=1024){
-     const line=await page.evaluate(()=>[...document.querySelectorAll('.mode-main')].map(b=>[b.dataset.mode,b.offsetWidth,b.getBoundingClientRect().top,b.getBoundingClientRect().right,b.scrollWidth-b.clientWidth]));
+     assert.equal(base[0][2],0);const line=await page.evaluate(()=>[...document.querySelectorAll('.mode-main')].map(b=>[b.dataset.mode,b.offsetWidth,b.getBoundingClientRect().top,b.getBoundingClientRect().right,b.scrollWidth-b.clientWidth]));
      console.log('TEST desktop',width,JSON.stringify(line));
      assert(line.length===7&&line[6][0]==='cst'&&line.every((x,i)=>x[2]===line[0][2]&&x[1]>0&&(!i||x[3]>line[i-1][3])&&x[4]===0));
      for(const mode of ['rav','a7','cst']){
