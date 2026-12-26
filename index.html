@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.19 Codex</title>
+<title>유성기어 시뮬레이터 V7.20 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1290,6 +1290,13 @@
   .a7-lever-card{margin-top:18px}
   .a7-lever-card .lever-fig{margin-top:8px}
   .a7-power-note{font-weight:800;color:var(--ink)}
+  #a7SchPowerNote{flex:1 0 100%;box-sizing:border-box;display:grid;gap:2px;
+    border-radius:12px;line-height:1.45;font-variant-numeric:tabular-nums}
+  #a7SchPowerNote small{font-size:inherit;font-weight:600;color:var(--muted)}
+  #a7SchGear{white-space:normal;overflow-wrap:anywhere}
+  #tabMain .lever-panel .lever-head{margin-bottom:4px}
+  #tabMain .lever-panel .lever-note{order:1;flex-basis:100%}
+  #tabMain .lever-panel .collapse-btn{margin-left:0}
   .a7-thrust-gears{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
   .a7-thrust-gears button{border:1.5px solid var(--line);
     background:var(--panel2);color:var(--ink);border-radius:999px;
@@ -1788,7 +1795,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.19 • engineering workspace */
+/* V7.20 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2177,7 +2184,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.19 · controls are separated from the moving diagram. */
+/* V7.20 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2761,7 +2768,7 @@ html body #modeMenu .mode-help{
  position:static;transform:none;align-self:center;justify-self:center;
  width:34px;height:34px;min-width:34px;min-height:34px
 }
-/* V7.19 · Keep the trigger in flow, float only the choices. */
+/* V7.20 · Keep the trigger in flow, float only the choices. */
 html body .wrap>.top-controls{position:relative;flex-wrap:nowrap}
 html body #modeMenu{position:relative}
 html body #modeMenu summary{
@@ -2820,7 +2827,7 @@ html body .tab-bar #tabBtnNV:disabled{opacity:.52!important;cursor:not-allowed!i
  .gl-wrap .gl-hint{font-size:11px;padding:4px 6px;left:4px}
  .gl-wrap .gl-reset{right:4px;padding:4px 7px}
 }
-/* V7.19 */
+/* V7.20 */
 html body #nvLab .nvHead .subRail80{
  background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--fg74:#fff;
  --key74:#394957;--base74:#233446;--edge74:#ffffff65;--glint74:#ffffff52;--halo74:#9eb2f72b;
@@ -2903,7 +2910,7 @@ html body #nvLab .dock19 .shift19 button[aria-pressed=true]{font-weight:850;text
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.19 Codex",
+  "version": "V7.20 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
   "generated_at": "static-snapshot (내보낼 때 갱신)",
@@ -4610,7 +4617,7 @@ html body #nvLab .dock19 .shift19 button[aria-pressed=true]{font-weight:850;text
     "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다",
     "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것",
     "A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것",
-    "A7 선도 표시 유지: 동력 선도(구조도)는 메인에 항상 보이고 레버 선도 3패널은 그 아래 기본 접힘 아코디언으로 둔다. 전역 구조도·레버 토글로 A7 선도를 숨기지 말 것. 스러스트는 크기만 표시하지 말고 F1~F5 부호 방향(→ 출력측 + / ← 입력측 −)을 단면도 화살표와 표에 단수별로 함께 표시할 것",
+    "A7 선도 표시 유지: 동력 선도(구조도)는 메인에 항상 보이고 레버 선도 3패널은 그 아래 처음부터 펼쳐 둔다. 전역 구조도·레버 토글로 A7 선도를 숨기지 말 것. 스러스트는 크기만 표시하지 말고 F1~F5 부호 방향(→ 출력측 + / ← 입력측 −)을 단면도 화살표와 표에 단수별로 함께 표시할 것",
     "A7 축력 부호 규약(V3.6): ⊙/P/→ 출력측 +, ⊗/N/← 입력측 −, 무부하 —. 스러스트 표시 수식은 계산 계수와 파싱 대조 검사를 통과해야 하며 D6·D7 F5=−F3인 W/T5/T1/T2/T4를 F3로 단순화하거나 D7 T3 +F3 예외를 임의 통일하지 말 것. REAR 롱 피니언 축력은 숏 −faD·S3 +faS·링 +faR 합 0(S3를 −faS로 되돌리면 D5~D7 같은 방향). MID set hand 기준 기어는 Pin(근거: 시트 MID 1·5단 ⊙/⊗+Fa1·F2 부호, S2 총합 F2·R2 총합 −F2. S2 기준으로 되돌리면 P/N↔⊙/⊗ 작용·반작용 깨짐). 입력토크 칸은 편집 중 DOM 노드·커서 보존(type=number+전체 재렌더 금지, 소수점 중간 상태 461. 확정 변환 금지·재렌더 change 무시 — V3.7). 음수 배율 마찰 용량 절댓값, 배율 변경 시 계산시트 P/N 동기화, 0% 무부하 undefined 금지. 후진 계수 0.60036은 힘 재현용이며 동력·마찰 미적용 검토 필요 표시 유지. 최대 스러스트·마찰 최대 집계는 후진 포함 절댓값(a7ThrustMax/a7FricBest 공유 — 요약·히트맵·상세·CSV 후진 열을 D1~D7로 되돌리면 전진 0Nm·후진만 있을 때 무부하 오판정, V3.8). 후진 토크 부호 설명은 실제 입력·유효 토크값 연동(배율 0% 무부하·음수 반전, 정적 음수 문구 금지)",
     "후진 토크 부호·무부하 표시(V3.9): 후진 부호 설명은 입력토크 자체 음수와 토크 배율 음수를 구분해 실제 입력토크·배율·유효토크 부호로 만들고(둘 다 음수면 이중 반전으로 유효토크 음수, 입력 0·배율 0%는 원인별 무부하), 유효토크 양수를 무조건 배율 음수 탓으로 적지 말 것. 전 단수 하중 0N이면 최대 하중 단수와 해당 상대회전수는 —(a7MaxRelRpmText), 현재 상대회전수는 실제값 유지 — 최대 단수가 D1로 남아 그 rpm을 보여주면 회귀 실패",
     "기준 시트 검증 격리(V4.0): 시트 대조 구간에서는 잇수·제원·토크·배율·피니언 수와 함께 revCoef도 기본값 0.60036(A7_REV_COEF_DEF)으로 임시 복원하고 finally에서 사용자 입력값을 정확히 복원한다. 사용자 보정계수가 시트 대조에 섞이면 후진 ΣFs 대조가 거짓 FAIL — 계수 0·0.60036·1에서 시트 대조 PASS·실제 하중 사용자 계수 비례·복원값 일치가 회귀 기준이며 A7 전용·공통·CSV 검증 모두 동일하게 적용한다. 실제 하중·CSV 실제값은 사용자 계수를 유지하고, 검증이 사용자 상태를 바꾸면 회귀 실패다",
@@ -4650,7 +4657,7 @@ html body #nvLab .dock19 .shift19 button[aria-pressed=true]{font-weight:850;text
       <path d="M7 27C12 4 39 -2 54 16Q22 14 7 35Z" fill="#fff" opacity=".16"/>
       <path d="M8 17A29 29 0 0 1 39 4M58 44Q53 55 41 59" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.8"/>
     </svg><span class="word79">유성기어 시뮬레이터</span></h1>
-    <small class="version-tag"><b>V7.19</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
+    <small class="version-tag"><b>V7.20</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
   </header>
 
   <div class="top-controls">
@@ -5886,16 +5893,16 @@ html body #nvLab .dock19 .shift19 button[aria-pressed=true]{font-weight:850;text
     </section>
 
     <section class="card pad sheet a7-lever-card" id="a7LeverPanel" aria-label="A7TR1H 레버 선도">
-      <div class="detail-panel" data-collapsed="true">
+      <div class="detail-panel" data-collapsed="false">
         <div class="sec-head">
-          <h2>레버 선도 <span style="color:var(--muted);font-weight:600">FRT 싱글 · MID 더블 · RR 라비뉴</span></h2>
+          <h2>레버 선도 <span style="color:var(--muted);font-weight:600">FRT 싱글 · MID 더블 · RR 라비뇨</span></h2>
           <button type="button" class="help-btn" data-help="lever" aria-label="레버 선도 읽는 법" aria-haspopup="dialog" aria-expanded="false">?</button>
-          <button type="button" class="collapse-btn" data-collapse data-label="A7TR1H 레버 선도 패널" aria-expanded="false" aria-controls="a7LeverBody" aria-label="A7TR1H 레버 선도 패널 펼치기">+</button>
+          <button type="button" class="collapse-btn" data-collapse data-label="A7TR1H 레버 선도 패널" aria-expanded="true" aria-controls="a7LeverBody" aria-label="A7TR1H 레버 선도 패널 접기">−</button>
         </div>
         <p class="detail-summary" id="a7LeverSummary">세 레버 · 입력 +1.000 · 0점·스케일 고정 (전 단수 최대 속도 기준)</p>
-        <div class="detail-body" id="a7LeverBody" hidden>
+        <div class="detail-body" id="a7LeverBody">
           <div class="lever-fig" id="leverA7" role="img" aria-label="A7TR1H 레버 선도"></div>
-          <p class="hint">요소점 높이가 입력 +1.000 기준 속도예요. 연결선은 각 세트 레버, 역할 표시는 체결·고정·입력·출력을 나타냅니다. 0점과 스케일은 전 단수 최대 절대속도(D7 자유 S4 +3.118 포함)로 고정돼 단수를 바꿔도 축이 움직이지 않아요.</p>
+          <p class="hint">세로축은 입력 회전속도에 대한 비율입니다. 0은 정지, +1은 입력과 같은 속도, −1은 반대 방향의 같은 속도입니다. 모든 단수에 같은 눈금 간격을 적용합니다.</p>
         </div>
       </div>
     </section>
@@ -7603,7 +7610,7 @@ html body #nvLab .dock19 .shift19 button[aria-pressed=true]{font-weight:850;text
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.19 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.20 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -12369,7 +12376,7 @@ three/build/three.module.js:
                    lepF:4,lepR:4,cst1:4,cst2:4,a7F:6,a7M:4,a7R:4};
   var NAMES={sun:"선기어",ring:"링기어",carrier:"캐리어",planet:"피니언"};
   var COLORS={sun:"var(--sun)",ring:"var(--ring)",carrier:"var(--carrier)",planet:"var(--planet)"};
-/* V7.19 · webview-safe confirmation. Native dialog handles focus and Escape. */
+/* V7.20 · webview-safe confirmation. Native dialog handles focus and Escape. */
 window.ask712=function(message,action="확인",notice=false){
   return new Promise(resolve=>{
     const d=document.createElement("dialog"), prior=document.activeElement;
@@ -13034,6 +13041,29 @@ window.ask712=function(message,action="확인",notice=false){
     }
     return m;
   }
+  // The SVG scale is shared across gears. Warning rows above it can change
+  // height. Preserve the visible zero line, including on touchscreen shifts.
+  const leverAnchors20=new WeakMap();
+  document.addEventListener("click",function(event){
+    if(!event.target.closest(".gear-overlay button, #tabMain :is([data-gear],[data-el],[data-input],[data-fixed])"))return;
+    const main=$("tabMain");
+    if(main.hidden)return;
+    const box=main.closest(".wrap");
+    const fig=Array.from(main.querySelectorAll(".lever-fig")).find(el=>el.getClientRects().length);
+    const axis=fig?.querySelector(".lv-axis");
+    if(!box||!axis)return;
+    const top=axis.getBoundingClientRect().top, bounds=box.getBoundingClientRect();
+    if(top>=bounds.top&&top<bounds.bottom)leverAnchors20.set(event,{box,fig,top});
+  },true);
+  window.addEventListener("click",function(event){
+    const anchor=leverAnchors20.get(event);
+    if(!anchor)return;
+    const {box,fig,top}=anchor;
+    const axis=fig.querySelector(".lv-axis");
+    if(!axis?.getClientRects().length)return;
+    const delta=axis.getBoundingClientRect().top-top;
+    if(Math.abs(delta)>.5)box.scrollTop+=delta;
+  });
   function renderLever(id,panels,ariaText,halfRange){
     var box=$(id); if(!box) return;
     if(ariaText) box.setAttribute("aria-label",ariaText);
@@ -17471,7 +17501,7 @@ window.ask712=function(message,action="확인",notice=false){
          v:v("R2",a7.b7?0:undefined),color:COLORS.ring},
         {label:"C2",role:c2Role,x:kM,
          v:v("C2",a7.b26?0:undefined),color:COLORS.carrier}]},
-      {title:"RR 라비뉴",active:gear,status:status,nodes:[
+      {title:"RR 라비뇨",active:gear,status:status,nodes:[
         {label:"S3",role:"C2 연결",x:0,
          v:v("S3",a7.b26?0:undefined),color:"var(--sun2)"},
         {label:"C34",role:c34Role,x:beta,
@@ -17935,12 +17965,10 @@ window.ask712=function(message,action="확인",notice=false){
           bestP=Math.abs(cur.flow[fk2]); bestKey=fk2;
         }
       }
-      powerNote.textContent=bestKey
-        ? "현재 최대 동력 구간 "+(flowLabels[bestKey]||bestKey)+" "+
-          fmt(bestP,3)+(bestP>1.0005
-            ? " — 입력 1.000보다 굵은 순환동력 구간이에요"
-            : " (입력 1.000 기준)")
-        : "현재 동력 흐름 없음";
+      const path=document.createElement("span"), info=document.createElement("small");
+      path.textContent=bestKey?"최대 동력 · "+(flowLabels[bestKey]||bestKey)+" · "+fmt(bestP,3):"현재 동력 흐름 없음";
+      info.textContent=bestP>1.0005?"입력 동력 1.000 초과 · 순환동력 구간":"입력 동력 1.000 기준";
+      powerNote.replaceChildren(path,info);
     }
     var scale=$("a7SchScale");
     if(scale) scale.textContent=
@@ -23789,7 +23817,7 @@ window.ask712=function(message,action="확인",notice=false){
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.19_기존모드.csv";
+      a.href=url; a.download="Codex_V7.20_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -25273,7 +25301,7 @@ window.ask712=function(message,action="확인",notice=false){
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.19 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.20 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -26229,7 +26257,7 @@ window.ask712=function(message,action="확인",notice=false){
     });
     return {
       handoff_version:1,
-      version:"V7.19 Codex",
+      version:"V7.20 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
@@ -26762,7 +26790,7 @@ window.ask712=function(message,action="확인",notice=false){
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.19_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.20_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
@@ -26956,7 +26984,7 @@ window.ask712=function(message,action="확인",notice=false){
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.19",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.20",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -29241,7 +29269,7 @@ window.ask712=function(message,action="확인",notice=false){
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}table{break-inside:auto}tr,thead{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.19　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.20　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -37519,30 +37547,22 @@ window.ask712=function(message,action="확인",notice=false){
     });
   });
 
-  /* 메인: 구조도·레버 선도 기본 접힘 토글.
-     A7은 동력 선도를 항상 보이고 레버는 자체 아코디언(기본 접힘)
-     으로 두므로 전역 토글 대상에서 제외한다. */
-  var main=$("tabMain");
-  var mainTools=document.createElement("div");
-  mainTools.className="tab-tools";
-  mainTools.innerHTML='<button type="button" id="mainDetailToggle" '+
-    'aria-expanded="false">구조도 · 레버 선도 펼치기</button>';
-  main.insertBefore(mainTools,main.firstChild);
-  var detailEls=[];
-  // The four-speed diagrams remain visible and have their own navigation.
-  Array.prototype.forEach.call(
-    main.querySelectorAll(".lever-panel,.lever-card"),function(el){
-      if(!el.closest("#modeA7,#modeCst")) detailEls.push(el);
-    });
-  detailEls.forEach(function(el){ el.hidden=true; });
-  var toggleBtn=$("mainDetailToggle");
-  toggleBtn.addEventListener("click",function(){
-    var show=toggleBtn.getAttribute("aria-expanded")!=="true";
-    detailEls.forEach(function(el){ el.hidden=!show; });
-    toggleBtn.setAttribute("aria-expanded",show?"true":"false");
-    toggleBtn.textContent=show?"구조도 · 레버 선도 접기"
-                              :"구조도 · 레버 선도 펼치기";
-    window.dispatchEvent(new Event("resize"));
+  // Each model opens with its own lever visible. Folding one does not affect another.
+  document.querySelectorAll("#tabMain .lever-panel").forEach(panel=>{
+    const fig=panel.querySelector(".lever-fig"),header=panel.querySelector(".lever-head");
+    if(!fig||!header)return;
+    const toggle=document.createElement("button");
+    toggle.type="button";toggle.className="collapse-btn";
+    toggle.setAttribute("aria-controls",fig.id);
+    function show(open){
+      fig.hidden=!open;
+      header.querySelector(".lever-note").hidden=!open;
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.setAttribute("aria-label","레버 선도 "+(open?"접기":"펼치기"));
+      toggle.textContent=open?"−":"+";
+    }
+    toggle.addEventListener("click",()=>show(fig.hidden));
+    header.append(toggle);show(true);
   });
 
   /* 단수 바 동기화 (기존 방식 유지) */
@@ -37619,7 +37639,7 @@ window.ask712=function(message,action="확인",notice=false){
     if(limited&&["tabDetail","tabParts","tabOpt"].includes(current))showTab("tabMain");
     if(current==="tabNV")window.nvLabApp?.sync();
     if(gearBar)gearBar.hidden=current==="tabMain"||current==="tabNV"||limited;
-    if(mainTools) mainTools.hidden=(mode==="a7"||mode==="cst");
+
     var kind=(mode==="cst"||mode==="a7")?mode:"other";
     TABS.forEach(function(t){
       var banner=banners[t.panel];
@@ -37699,7 +37719,7 @@ window.ask712=function(message,action="확인",notice=false){
 </script>
 
 <script>
-/* Codex FWD V7.19 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.20 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -38223,7 +38243,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.19.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.20.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -38305,7 +38325,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.19</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.20</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav" data-track80="cx-steps">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<div class="cxBar undo17"><button type="button" data-action="undo17" id="cxUndo">↶ 실행 취소</button><button type="button" data-action="redo17" id="cxRedo">↷ 다시 실행</button><small>전륜 A/B/C 편집 · 최대 40회</small></div><div id="cxDelta" aria-live="polite"></div>'+
@@ -38316,7 +38336,7 @@ function draw(){
  root.querySelectorAll('[data-source]').forEach(t=>t.value=p.sources[t.dataset.source]||'');$('Note').value=p.note;$('Msg').textContent=msg;results();history17()
 }
 function pack(){
- return {kind:'Codex-FWD',schema:1,version:'7.19',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
+ return {kind:'Codex-FWD',schema:1,version:'7.20',saved:new Date().toISOString(),...snapshot(),results:state.plans.map(evaluate),search:recent,fields:defs,statusLabels:labels,steps,flow:flowFor(active().values),limitations:guide,next:'Muse 인수인계 · cxLab 및 codex_fwd 참조. 기어별 포켓과 Z 구간, 공통 원형 하우징, 이끝원 반경, 3쌍 거리 제한을 유지. 기존 예시와 분리. 확정값 보존. 모터 맵, 지지부 유격, LTCA와 윤활 자료 확인 후 상세 검증.'};
 }
 function restore(o){
  // Earlier exports can lack view state, notes, or status on raw numeric inputs.
@@ -38341,7 +38361,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.19_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.20_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -39080,7 +39100,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.19.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.20.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -39672,17 +39692,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.19</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.20</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.19</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.20</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.19_Report.html';
+ a.download='Codex_NVH_V7.20_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
