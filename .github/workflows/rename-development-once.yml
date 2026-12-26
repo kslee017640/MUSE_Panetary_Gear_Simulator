@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   rename:
-    if: github.repository == 'kslee017640/MUSE_Panetary_Gear_Simulator' && github.event.before == 'c7027921151257ec294bc960a8035f15094ae9ed'
+    if: github.repository == 'kslee017640/MUSE_Panetary_Gear_Simulator' && github.event.before == 'f5563d5c6028cedeab37b91c00977c9457f00291'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -20,6 +20,10 @@ jobs:
           old='development%2Fv6.8'
           sha='581c3a1a34839807ba6ae11d38e4c4befda37237'
           test "$(gh api "$api/branches/$old" --jq '.commit.sha')" = "$sha"
-          gh api "$api/git/trees/$sha?recursive=1" --jq '.tree[].path | select(startswith("launcher/") or startswith(".github/") or endswith(".zip"))'
-          gh api --method POST "$api/branches/$old/rename" -f new_name=development --jq '.name'
+          gh api --method POST "$api/branches/$old/rename" -f new_name=muse-development-migration-581c3a1 --jq '.name'
+          test "$(gh api "$api/branches/muse-development-migration-581c3a1" --jq '.commit.sha')" = "$sha"
+          if ! gh api --method POST "$api/branches/muse-development-migration-581c3a1/rename" -f new_name=development --jq '.name'; then
+            gh api --method POST "$api/branches/muse-development-migration-581c3a1/rename" -f new_name=development/v6.8 --jq '.name'
+            exit 1
+          fi
           test "$(gh api "$api/branches/development" --jq '.commit.sha')" = "$sha"
