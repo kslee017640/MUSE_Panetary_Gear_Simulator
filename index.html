@@ -2793,6 +2793,19 @@ html body #cPresets.gear-pinned{top:var(--gearTop713,64px)}
 #modeCst :is(#cSchematic,#homeLever,#tooth69){scroll-margin-top:calc(var(--gearTop713,64px) + 76px)}
 #homeForm #cxLab{scroll-margin-top:var(--gearTop713,64px)}
 
+@media(min-width:1024px){
+ html body .wrap>.top-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ html body #modeMenu summary{display:none}
+ html body #modeMenu[open] .mode-seg{
+  position:static;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+  max-height:none;overflow:visible;animation:none;padding:4px;gap:3px;
+  background:var(--bar74);box-shadow:inset 0 1px 3px #0002
+ }
+ html body #modeMenu .mode-item:has([data-mode=cst]){order:0}
+ html body .top-controls .view-seg{justify-self:start}
+ html body .top-controls .view-seg button{min-width:96px;min-height:44px}
+}
+
 
 html body .tab-bar #tabBtnNV:disabled{opacity:.52!important;cursor:not-allowed!important;text-decoration:line-through}
 /* Small screens keep label text outside the interactive canvas. */
@@ -4608,12 +4621,12 @@ html body #nvLab .nvHead .subRail80>button[aria-pressed=true]{color:#fff!importa
         <button type="button" class="mode-help" data-help="lep" aria-label="레펠레티에 6단 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button>
       </div>
       <div class="mode-item">
-        <button type="button" class="mode-main" data-mode="cst" aria-pressed="true">4단 P2/P3 컨셉<span>예시값 · 탐색 중</span></button>
-        <button type="button" class="mode-help" data-help="cst" aria-label="4단 P2/P3 컨셉 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button>
-      </div>
-      <div class="mode-item">
         <button type="button" class="mode-main" data-mode="a7" aria-pressed="false">A7TR1H 7단<span>설계 완료 · 레퍼런스</span></button>
         <button type="button" class="mode-help" data-help="a7" aria-label="A7TR1H 7단 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button>
+      </div>
+      <div class="mode-item">
+        <button type="button" class="mode-main" data-mode="cst" aria-pressed="true">4단 P2/P3 컨셉<span>예시값 · 탐색 중</span></button>
+        <button type="button" class="mode-help" data-help="cst" aria-label="4단 P2/P3 컨셉 설명 보기" aria-haspopup="dialog" aria-expanded="false">?</button>
       </div>
     </div>
     </details>
@@ -37079,7 +37092,7 @@ window.ask712=function(message,action="확인",notice=false){
         if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&Math.hypot(...p)>0)
           glCam[k]=new THREE.Vector3(...p);
       }
-      if(saved.view3D===true)setView3D(true);
+      return saved.view3D!==false;
     }
   }
   function visibleVerify712(){
@@ -37089,7 +37102,11 @@ window.ask712=function(message,action="확인",notice=false){
   document.addEventListener("visibilitychange",()=>{if(document.hidden)save712()});
   setTimeout(()=>{
     init3D();
-    try{restore712()}catch{} // Ignore corrupt or unavailable local state.
+    let openISO=true;
+    try{openISO=restore712()!==false}catch{} // Missing or unavailable storage uses ISO.
+    if(gl&&openISO){
+      try{setView3D(true)}catch{setView3D(false)}
+    }
     ready712=hoRestoreDone=true;
     if(gl)gl.controls.addEventListener("change",queueSave712);
     visibleVerify712();
@@ -39413,20 +39430,25 @@ if(!root.parentElement.hidden)draw();
   const id=s=>document.getElementById(s),menu=id('modeMenu'),nav=id('homeNav');
   const layout=id('homeLayout'),form=id('homeForm');
   const trigger=menu.querySelector('summary');
+  const wide=matchMedia('(min-width:1024px)');
+  function syncModeMenu(){menu.open=wide.matches}
+  wide.addEventListener('change',syncModeMenu);
+  syncModeMenu();
   function closeModes(focus){
+    if(wide.matches)return;
     menu.open=false;
     if(focus)trigger.focus({preventScroll:true});
   }
   document.addEventListener('pointerdown',e=>{
-    if(menu.open&&!menu.contains(e.target)&&id('modeHelpPop').hidden)closeModes(false);
+    if(!wide.matches&&menu.open&&!menu.contains(e.target)&&id('modeHelpPop').hidden)closeModes(false);
   },true);
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&menu.open&&id('modeHelpPop').hidden){
+    if(!wide.matches&&e.key==='Escape'&&menu.open&&id('modeHelpPop').hidden){
       e.preventDefault();closeModes(true);
     }
   },true);
   document.addEventListener('focusin',e=>{
-    if(menu.open&&!menu.contains(e.target)&&!id('modeHelpPop').contains(e.target))closeModes(false);
+    if(!wide.matches&&menu.open&&!menu.contains(e.target)&&!id('modeHelpPop').contains(e.target))closeModes(false);
   });
 
 

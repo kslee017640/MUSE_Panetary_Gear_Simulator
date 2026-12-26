@@ -24,7 +24,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   }
   const path='/tmp/qa712-'+old+'.html';fs.writeFileSync(path,src);
   await p.goto('file://'+path);await p.waitForTimeout(1000);
-  if(!old)await p.evaluate(()=>document.querySelector('#tabBtnData').click());
+  if(!old)await p.evaluate(()=>{document.querySelector('#view2dBtn').click();document.querySelector('#tabBtnData').click()});
   await p.waitForFunction(()=>document.querySelector('#verifySummary')?.textContent.includes('FAIL'));
   await p.waitForTimeout(1500);
   const data=await p.evaluate(()=>{
@@ -202,7 +202,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   if(!old&&errors.length)issues.push(errors.length);
   await p.close();
  }
- for(const width of [1366,768,360,390]){
+ for(const width of [1366,1024,768,360,390]){
    const small=width<700;
    const page=await browser.newPage({viewport:{width,height:small?800:860},isMobile:small,hasTouch:small,offline:true,colorScheme:small?'dark':'light'});
    page.setDefaultTimeout(5500);
@@ -213,7 +213,19 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    const positions=()=>page.evaluate(()=>['#modeMenu summary','.view-seg','.tab-bar','#homeNav','#cPresets'].map(sel=>{
      const {x,y,width,height}=document.querySelector(sel).getBoundingClientRect();return [x,y,width,height]
    }));
+   assert(await page.evaluate(()=>view3dBtn.getAttribute("aria-pressed")==="true"&&document.querySelector("#stage3d-cst canvas")?.clientWidth>0));
+   console.log('TEST first ISO',width);
    const base=await positions();
+   if(width>=1024){
+     const line=await page.evaluate(()=>[...document.querySelectorAll('.mode-main')].map(b=>[b.dataset.mode,b.offsetWidth,b.getBoundingClientRect().top,b.getBoundingClientRect().right,b.scrollWidth-b.clientWidth]));
+     console.log('TEST desktop',width,JSON.stringify(line));
+     assert(line.length===7&&line[6][0]==='cst'&&line.every((x,i)=>x[2]===line[0][2]&&x[1]>0&&(!i||x[3]>line[i-1][3])&&x[4]===0));
+     for(const mode of ['rav','a7','cst']){
+       await tap('.mode-main[data-mode='+mode+']');
+       assert(await page.evaluate(m=>modeMenu.open&&document.querySelector('.mode-main[aria-pressed=true]').dataset.mode===m,mode));
+       assert.deepEqual((await positions()).slice(0,3),base.slice(0,3));
+     }
+   }else{
    await tap('#modeMenu summary');const opened=await positions();
    const panel=await page.locator('#modeMenu .mode-seg').boundingBox();
    console.log('TEST dropdown',width,JSON.stringify({base,opened,panel}));
@@ -223,6 +235,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    await tap('#modeMenu summary');await page.keyboard.press('Escape');assert(await page.evaluate(()=>!modeMenu.open));
    await tap('#modeMenu summary');await tap('#view2dBtn');assert(await page.evaluate(()=>!modeMenu.open));
    await tap('#modeMenu summary');await tap('.mode-main[data-mode=cst]');
+   }
    for(const target of ['cSchematic','homeLever','form','motion']){
      await tap('#homeNav [data-home='+target+']');
      if(target==='form'){await page.evaluate(()=>document.querySelector('.wrap').scrollTop=650);await page.waitForTimeout(260)}
@@ -235,7 +248,19 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
      console.log('TEST sticky',width,target,JSON.stringify(row));
      if(row[0]<0||row[5]!==target||!row[6]||row[7]||target!=='motion'&&row[0]>14||target!=='motion'&&target!=='form'&&(row[2]<row[1]||row[4]<row[3]-1))issues.push([width,target,row]);
    }
+   if(width===1366||width===360){
+     await tap('#view2dBtn');await page.reload();await page.waitForTimeout(1000);
+     assert(await page.evaluate(()=>view2dBtn.getAttribute('aria-pressed')==='true'));
+     console.log('TEST restored 2D',width);
+   }
    await page.close();
+ }
+ {
+  const page=await browser.newPage({offline:true,viewport:{width:360,height:800}});
+  await page.addInitScript(()=>{const ctx=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(kind,...args){return kind.includes('webgl')?null:ctx.call(this,kind,...args)}});
+  await page.goto('file://'+process.cwd()+'/index.html');await page.waitForTimeout(1100);
+  assert(await page.evaluate(()=>view3dBtn.disabled&&view2dBtn.getAttribute('aria-pressed')==='true'));
+  console.log('TEST 2D fallback OK');await page.close();
  }
  console.log('TEST issues',JSON.stringify(issues));assert.deepEqual(issues,[]);console.log('MOBILE PASS');
  }finally{await browser.close()}
