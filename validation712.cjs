@@ -17,21 +17,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
       .replace('function runSelfCheck(verification){','function runSelfCheck(verification){window.calls.runSelfCheck=(calls.runSelfCheck||0)+1;')
       .replace('if(lite&&twistRate)','if(lite)window.lite++;if(lite&&twistRate)')
       .replace('function visibleVerify712(){',`window.calls={};window.lite=0;window.probe={measure:()=>{
-  const {renderer:r,camera:c,scene}=gl;
-  const w=r.domElement.width,h=r.domElement.height;
-  glLabels.visible=false;r.render(scene,c);
-  const ctx=r.getContext(),buf=new Uint8Array(w*h*4);
-  ctx.readPixels(0,0,w,h,ctx.RGBA,ctx.UNSIGNED_BYTE,buf);
-  glLabels.visible=true;r.render(scene,c);
-  return glLabels.children.map(s=>{
-    let v=s.position.clone().project(c),x=w*(1+v.x)/2,y=h*(1+v.y)/2;
-    const k=h/(2*Math.tan(c.fov*Math.PI/360)*-s.position.clone().applyMatrix4(c.matrixWorldInverse).z);
-    let a=s.scale.x*k/2,b=s.scale.y*k/2,cover=0,total=0;
-    for(let i=Math.floor(y-b);i<=y+b;i++)for(let j=Math.floor(x-a);j<=x+a;j++){
-      total++;if(buf[(i*w+j)*4+3]>90)cover++;
-    }
-    return [Math.round(x),Math.round(y),Math.round(a),Math.round(b),Math.round(cover*100/total),x<a||x+a>w||y<b||y+b>h]
-  })
+  const c=gl.renderer.domElement.getBoundingClientRect(),l=gl.legend712.getBoundingClientRect(),s=gl.wrap.closest('.stage').getBoundingClientRect();
+  const n=gl.legend712.children.length;
+  return {ok:!glLabels.visible&&n>0&&n===glLabels.children.length&&l.top>=c.bottom-1&&l.bottom<=s.bottom+1&&l.right<=s.right+1&&document.documentElement.scrollWidth===innerWidth,n,gap:l.top-c.bottom,space:s.bottom-l.bottom}
 },verify:verifyAll,labels:()=>glLabels.children.map(s=>s.scale.x),snapshot:()=>({mode:activeMode,view:view3D,gear:a7.gear,lite:window.lite,cam:gl.camera.position.toArray()})};function visibleVerify712(){`);
   }
   const path='/tmp/qa712-'+old+'.html';fs.writeFileSync(path,src);
@@ -174,6 +162,38 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    console.log('TEST B',JSON.stringify(back));assert(back[0][0]===42&&back[1]===1&&back[2]==='3');
    await click('#resetDefaultsBtn');await click('#ask712 button:last-child');await wait(700);
    assert.equal(await p.evaluate(()=>gear69.read().z[0]),38);
+   for(const sel of ['#cxLab [data-action=demo]','#cxLab [data-action=clear]','#cxLab [data-copy]']){
+    await click(sel);await click('#ask712 button:first-child');
+   }
+   const sample=await p.evaluate(()=>JSON.stringify(cxFwd.snapshot()));
+   for(const sel of ['#specImportFile','#cxFile']){
+     await p.setInputFiles(sel,{name:'review.json',mimeType:'application/json',buffer:Buffer.from(sample)});
+     await p.waitForSelector('#ask712[open]',{timeout:3500});await click('#ask712 button:last-child');
+   }
+   await p.evaluate(()=>document.querySelector('[data-v24="veh.tireR"]').setAttribute('aria-invalid','true'));
+   await click('#handoffDownloadBtn');await click('#ask712 button:last-child');
+   await p.evaluate(()=>document.querySelector('[data-v24="veh.tireR"]').removeAttribute('aria-invalid'));
+   console.log('TEST modal cancel, imports and warnings OK');
+   await click('#tabBtnMain');
+   await click('.homeNav button:last-child');
+   for(let i=0;i<7;i++){
+    await click('#cxLab [data-step="'+i+'"]');await wait(120);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+   }
+   await click('[data-home=motion]');
+   for(const m of ['single','double','simpson','rav','lep','cst','a7']){
+    await click('.mode-main[data-mode='+m+']');await click('#view3dBtn');await wait(400);
+    for(const colorScheme of ['dark','light']){
+      await p.emulateMedia({colorScheme});await wait(100);
+      const dims=await p.evaluate(()=>probe.measure());console.log('TEST geometry',m,colorScheme,dims);
+      if(!dims.ok)issues.push([m,colorScheme,dims]);
+    }
+    await click('#view2dBtn');
+    if(['simpson','rav','lep'].includes(m)){
+      await click('#tabBtnNV');assert(await p.locator('.nvScope712').count());await click('#tabBtnMain');
+    }
+   }
+   await click('.mode-main[data-mode=cst]');
   }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);

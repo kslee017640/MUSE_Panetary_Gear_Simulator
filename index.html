@@ -2763,6 +2763,18 @@ html body #modeMenu .mode-help{
 }
 @media(max-width:340px){html body #modeMenu .mode-seg{grid-template-columns:minmax(0,1fr)}}
 
+/* Small screens keep label text outside the interactive canvas. */
+.gl-key712,.gl-dot712{display:none}
+@media(max-width:360px){
+ .stage3d:not([hidden]){margin-bottom:var(--key-height712,0px)}
+ .gl-wrap .gl-key712{position:absolute;top:100%;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px 2px;box-sizing:border-box}
+ .gl-key712 span{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;color:var(--fg74);line-height:1.35;overflow-wrap:anywhere}
+ .gl-key712 b,.gl-wrap .gl-dot712{display:grid;place-items:center;border:1px solid #ffffffba;color:white;background:#1c2735;box-shadow:0 1px 3px #0005;border-radius:50%;width:17px;height:17px;flex:none;font:700 11px/1 sans-serif}
+ .gl-wrap .gl-dot712{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+ .gl-wrap .gl-dot712[hidden]{display:none}
+ .gl-wrap .gl-hint{font-size:11px;padding:4px 6px;left:4px}
+ .gl-wrap .gl-reset{right:4px;padding:4px 7px}
+}
 /* V7.12 */
 html body #nvLab .nvHead .subRail80{
  background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--fg74:#fff;
@@ -15610,6 +15622,7 @@ window.ask712=function(message,action="확인",notice=false){
     else if(activeMode==="a7"){ a7Refresh(); a7Draw(); }
     else{ cstRefresh(); cstDraw(); }
     onModeChanged3D();
+    if(!$("tabNV").hidden)window.nvLabApp?.draw();
   });
 
   /* 심슨 시작 */
@@ -36697,9 +36710,45 @@ window.ask712=function(message,action="확인",notice=false){
     }
     return list;
   }
+  // Keep the anchor dots attached during rotation. The names stay in reading order.
+  function compactLabels712(list){
+    gl.wrap.querySelectorAll(".gl-key712,.gl-dot712").forEach(n=>n.remove());
+    glLabels.visible=innerWidth>360;
+    gl.dots712=[];
+    const host=gl.wrap.parentElement;
+    if(glLabels.visible){host.style.removeProperty("--key-height712");return}
+    const legend=document.createElement("div");
+    legend.className="gl-key712";
+    list.forEach((l,i)=>{
+      const row=document.createElement("span"),num=document.createElement("b");
+      num.textContent=String(i+1);
+      row.append(num,document.createTextNode(l.text));legend.append(row);
+      const dot=num.cloneNode(true);dot.className="gl-dot712";dot.setAttribute("aria-hidden","true");
+      gl.wrap.append(dot);gl.dots712.push({dot,point:new THREE.Vector3(),x:0,y:0});
+    });
+    gl.wrap.append(legend);gl.legend712=legend;
+    host.style.setProperty("--key-height712",legend.offsetHeight+"px");
+  }
+  function placeDots712(){
+    if(glLabels.visible)return;
+    const dots=gl.dots712;
+    dots.forEach((d,i)=>{
+      const v=d.point.copy(glLabels.children[i].position).project(gl.camera);
+      d.x=Math.round((1+v.x)*gl.w/2);d.y=Math.round((1-v.y)*gl.h/2);
+      d.dot.hidden=Math.abs(v.z)>1||d.x<0||d.x>gl.w||d.y<0||d.y>gl.h;
+      if(d.dot.hidden)return;
+      d.x=Math.max(11,Math.min(gl.w-11,d.x));d.y=Math.max(11,Math.min(gl.h-56,d.y));
+      for(let j=0;j<i;j++){
+        const other=dots[j];
+        if(!other.dot.hidden&&Math.abs(other.x-d.x)<20&&Math.abs(other.y-d.y)<20)
+          d.y=other.y+(other.y+21>gl.h-56?-21:21);
+      }
+      d.dot.style.transform="translate("+(d.x-9)+"px,"+(d.y-9)+"px)";
+    });
+  }
   function updateLabels(){
     var list=currentLabels();
-    var key=activeMode+(innerWidth<=360?"small":"large")+"|"+list.map(function(l){
+    var key=activeMode+(innerWidth<=360?"small"+gl.w:"large")+"|"+list.map(function(l){
       return l.text+"/"+l.kind+"/"+l.a.join(","); }).join("|");
     if(key===glLabelKey) return false;
     glLabelKey=key;
@@ -36714,6 +36763,7 @@ window.ask712=function(message,action="확인",notice=false){
       sp.position.set(l.a[0],l.a[1],l.a[2]);
       glLabels.add(sp);
     });
+    compactLabels712(list);
     return true;
   }
 
@@ -36801,9 +36851,11 @@ window.ask712=function(message,action="확인",notice=false){
     var camMoved=gl.controls.update();
     glCam[activeMode]=gl.camera.position.clone();
     if(!state.playing&&!rebuilt&&!labelsChanged&&!camMoved&&!gl.forceRender) return;
+    const force712=gl.forceRender;
     gl.forceRender=false;
     var t0=performance.now();
     gl.renderer.render(gl.scene,gl.camera);
+    if(force712||camMoved||labelsChanged||rebuilt)placeDots712();
     var dt=performance.now()-t0;
     gl.slowFrames=dt>70?(gl.slowFrames||0)+1:0;
     if(gl.slowFrames>=3&&gl.renderer.getPixelRatio()>1){
@@ -39224,7 +39276,10 @@ function draw(){
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
  const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.12</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
- let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
+ const mainMode=document.querySelector('.mode-main[aria-pressed=true]')?.dataset.mode;
+ const independent={rav:'라비뇨',simpson:'심슨',lep:'레펠레티에'}[mainMode];
+ const notice=independent?'<p class="nvScope712" role="status"><b>'+independent+' 전용 NVH 분석은 아직 지원하지 않습니다.</b><br>아래 결과는 '+names[s.mode]+' 기준이며 메인의 단수와 잇수는 연동되지 않습니다.</p>':'';
+ let html=header+notice+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');groupNvChoices80(root);return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));
