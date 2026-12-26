@@ -303,6 +303,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     console.log('TEST edits',history);assert.deepEqual(history.slice(0,3),[190,210,190]);assert(history[3].includes('휠'));
   }
   if(!old){
+    const click=sel=>p.evaluate(s=>document.querySelector(s).click(),sel);
     for(const [m,n,rev] of [['rav',4,true],['simpson',3,true],['lep',6,true],['a7',7,true],['cst',4,false],['single',0,false],['double',0,false]]){
      await click('.mode-main[data-mode='+m+']');await click('#tabBtnNV');
      const details=await p.evaluate(({m,n,rev})=>{
@@ -330,12 +331,19 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
      if(n){
        await p.locator('[data-shift="1"]').click();
        assert.equal(await p.evaluate(()=>linkNV16().gear),'1');
-       await p.locator('.open19').click();await p.locator('#nvMenu19 [data-v="5"]').click();
+       await p.locator('.open19').tap();await p.locator('#nvMenu19 [data-v="5"]').tap();
        await p.locator('[data-shift="2"]').click();
        assert.equal(await p.locator('#nvMenu19 [aria-pressed=true]').textContent(),'Campbell');
        await click('[data-key=main19]');assert.equal(await p.evaluate(()=>nvPresets19().querySelector('[aria-pressed=true]').dataset.gear),'2');
      }else await click('#tabBtnMain');
     }
+  }
+  if(!old){
+   await p.setViewportSize({width:1366,height:860});
+   await p.evaluate(()=>{document.querySelector('.mode-main[data-mode=a7]').click();tabBtnNV.click()});
+   await p.locator('#nvMenu19 [data-v="5"]').click();
+   const pc=await p.evaluate(()=>[document.querySelectorAll('#nvMenu19 button').length,document.querySelectorAll('#nvLab [data-key=mode]').length,document.documentElement.scrollWidth-innerWidth]);
+   console.log('TEST desktop NVH',pc);assert.deepEqual(pc,[9,0,0]);
   }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);
