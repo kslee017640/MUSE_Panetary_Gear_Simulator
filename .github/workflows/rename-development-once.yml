@@ -1,4 +1,4 @@
-name: Rename simulator development branch
+name: Validate and build Windows launcher for development
 on:
   push:
     branches: [validation/v7.14-18]
@@ -6,24 +6,28 @@ on:
 permissions:
   contents: write
 jobs:
-  rename:
-    if: github.repository == 'kslee017640/MUSE_Panetary_Gear_Simulator' && github.event.before == 'f5563d5c6028cedeab37b91c00977c9457f00291'
+  build:
+    if: github.repository == 'kslee017640/MUSE_Panetary_Gear_Simulator' && github.event.before == '9456a2f24fc7ad9c94d391a9d667212bb7e117ad'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - name: Check source and rename only development/v6.8
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test updater and build Windows x64
+        working-directory: launcher
+        run: |
+          set -eu
+          go test -v .
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o MUSE-Gear.exe .
+          cp ../snapshot/index_muse_V7.0.html V7.0.html
+          zip -q "$RUNNER_TEMP/launcher.zip" README.md MUSE-Gear.exe V7.0.html
+          unzip -t "$RUNNER_TEMP/launcher.zip"
+      - name: Store verified package as a Git blob
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -eu
-          api="repos/$GITHUB_REPOSITORY"
-          old='development%2Fv6.8'
-          sha='581c3a1a34839807ba6ae11d38e4c4befda37237'
-          test "$(gh api "$api/branches/$old" --jq '.commit.sha')" = "$sha"
-          gh api --method POST "$api/branches/$old/rename" -f new_name=muse-development-migration-581c3a1 --jq '.name'
-          test "$(gh api "$api/branches/muse-development-migration-581c3a1" --jq '.commit.sha')" = "$sha"
-          if ! gh api --method POST "$api/branches/muse-development-migration-581c3a1/rename" -f new_name=development --jq '.name'; then
-            gh api --method POST "$api/branches/muse-development-migration-581c3a1/rename" -f new_name=development/v6.8 --jq '.name'
-            exit 1
-          fi
-          test "$(gh api "$api/branches/development" --jq '.commit.sha')" = "$sha"
+          set -euo pipefail
+          git hash-object "$RUNNER_TEMP/launcher.zip"
+          base64 -w0 "$RUNNER_TEMP/launcher.zip" | jq -Rs '{content: ., encoding: "base64"}' | gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq '.sha'
+          gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/" --jq '.[] | [.ref,.object.sha] | @tsv'
