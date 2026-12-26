@@ -2763,6 +2763,7 @@ html body #modeMenu .mode-help{
 }
 @media(max-width:340px){html body #modeMenu .mode-seg{grid-template-columns:minmax(0,1fr)}}
 
+html body .tab-bar #tabBtnNV:disabled{opacity:.52!important;cursor:not-allowed!important;text-decoration:line-through}
 /* Small screens keep label text outside the interactive canvas. */
 .gl-key712,.gl-dot712{display:none}
 @media(max-width:360px){
@@ -15622,7 +15623,7 @@ window.ask712=function(message,action="확인",notice=false){
     else if(activeMode==="a7"){ a7Refresh(); a7Draw(); }
     else{ cstRefresh(); cstDraw(); }
     onModeChanged3D();
-    if(!$("tabNV").hidden)window.nvLabApp?.draw();
+
   });
 
   /* 심슨 시작 */
@@ -37351,6 +37352,14 @@ window.ask712=function(message,action="확인",notice=false){
     var mode=currentMode();
     if(mode===lastScopeMode)return;
     lastScopeMode=mode;
+    const nv=$("tabBtnNV"), blocked=["simpson","rav","lep"].includes(mode);
+    nv.disabled=blocked;
+    nv.setAttribute("aria-disabled",String(blocked));
+    nv.title=blocked?(MODE_NAMES[mode]||mode)+" 전용 NVH 분석 미지원":"NVH 분석";
+    nv.setAttribute("aria-label",nv.title);
+    nv.querySelector("span").textContent=blocked?"미지원":"위상 · 오더 · 공진";
+    if(current==="tabNV"&&blocked){showTab("tabMain");return}
+    if(current==="tabNV")window.nvLabApp?.draw();
     if(mainTools) mainTools.hidden=(mode==="a7"||mode==="cst");
     var kind=(mode==="cst"||mode==="a7")?mode:"other";
     TABS.forEach(function(t){
@@ -37388,6 +37397,7 @@ window.ask712=function(message,action="확인",notice=false){
   var scrollPos={}, current="tabMain";
   var scroller=document.querySelector(".wrap");
   function showTab(panelId){
+    if(panelId==="tabNV"&&$("tabBtnNV").disabled)return;
     scrollPos[current]=scroller?scroller.scrollTop:window.scrollY;
     current=panelId;
     TABS.forEach(function(t){
@@ -39276,10 +39286,7 @@ function draw(){
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
  const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.12</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
- const mainMode=document.querySelector('.mode-main[aria-pressed=true]')?.dataset.mode;
- const independent={rav:'라비뇨',simpson:'심슨',lep:'레펠레티에'}[mainMode];
- const notice=independent?'<p class="nvScope712" role="status"><b>'+independent+' 전용 NVH 분석은 아직 지원하지 않습니다.</b><br>아래 결과는 '+names[s.mode]+' 기준이며 메인의 단수와 잇수는 연동되지 않습니다.</p>':'';
- let html=header+notice+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
+ let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');groupNvChoices80(root);return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
  html+=bar(all.map((_,j)=>button('d',j,'D'+(j+1),s.d===j)).join('')+input('rpm','입력 A rpm')+button('csv',0,'CSV ↓')+button('report',0,'NVH 보고서 ↓')+(p3&&v.n?button('p3',0,'P3 '+v.n+' rpm 적용'):''));

@@ -190,10 +190,13 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     }
     await click('#view2dBtn');
     if(['simpson','rav','lep'].includes(m)){
-      await click('#tabBtnNV');assert(await p.locator('.nvScope712').count());await click('#tabBtnMain');
+      await click('#tabBtnNV');assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&document.querySelector('#tabNV').hidden));
     }
    }
-   await click('.mode-main[data-mode=cst]');
+   await click('.mode-main[data-mode=cst]');await click('#tabBtnNV');await click('.mode-main[data-mode=rav]');
+   assert(await p.evaluate(()=>document.querySelector('#tabBtnNV').disabled&&!document.querySelector('#tabMain').hidden));
+   await click('.mode-main[data-mode=cst]');assert(await p.isEnabled('#tabBtnNV'));
+   console.log('TEST NVH disabled and main navigation OK');
   }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);
