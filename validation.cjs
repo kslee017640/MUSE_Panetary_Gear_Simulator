@@ -16,6 +16,9 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    }));
    assert(await page.evaluate(()=>view3dBtn.getAttribute("aria-pressed")==="true"&&document.querySelector("#stage3d-a7 canvas")?.clientWidth>0));
    console.log('TEST first A7 ISO',width);
+   await tap('#a7Presets [data-gear="2"]');
+   assert(await page.evaluate(()=>document.querySelector('.flow15 [data-role=out]')&&document.querySelector('.flow15 [data-role=fixed]')&&!!document.querySelector('.flow15 [data-role=inn]')));
+   console.log('TEST shift',width);
    const base=await positions();
    if(width>=1024){
      assert.equal(base[0][2],0);const line=await page.evaluate(()=>[...document.querySelectorAll('.mode-main')].map(b=>[b.dataset.mode,b.offsetWidth,b.getBoundingClientRect().top,b.getBoundingClientRect().right,b.scrollWidth-b.clientWidth]));
