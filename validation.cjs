@@ -199,7 +199,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     await click('#tabBtnNV');
     for(let i=1;i<=9;i++){
      await click('#nvLab nav button:nth-child('+i+')');await wait(100);
-     const x=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,getComputedStyle(document.querySelector('.nvHead .subRail80')).backgroundColor,document.querySelector('#nvLab nav [aria-pressed=true]')?.textContent]);
+     const x=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,getComputedStyle(document.querySelector('.dock19 .shift19')).backgroundColor,document.querySelector('#nvLab nav [aria-pressed=true]')?.textContent]);
      console.log('TEST NV',colorScheme,i,x);assert.equal(x[0],0);assert(x[2]);
     }
     await click('#tabBtnMain');
@@ -269,6 +269,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
       await click('#tabBtnNV');
       const detail=await p.evaluate(()=>{const x=linkNV16();return [x.title,x.gear,x.valid,nvLabApp.read()[0]?.sets.map(g=>g.m),document.documentElement.scrollWidth-innerWidth]});
       console.log('TEST compound',detail);assert(detail[2]&&detail[3]?.length>=2&&!detail[4]);
+      await click('#nvMenu19 [data-v="5"]');
       const fn=p.locator('#nvLab [data-in=fn]');await fn.fill('150');await fn.press('Tab');
       if(await p.locator('#nvLab button[data-hit16]').count()){await p.locator('#nvLab button[data-hit16]').first().click();assert((await p.locator('#hit16').innerText()).includes('rpm'))}
       await click('#tabBtnMain');
@@ -300,6 +301,41 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
       return [now,prev,speed(),delta];
     });
     console.log('TEST edits',history);assert.deepEqual(history.slice(0,3),[190,210,190]);assert(history[3].includes('휠'));
+  }
+  if(!old){
+    for(const [m,n,rev] of [['rav',4,true],['simpson',3,true],['lep',6,true],['a7',7,true],['cst',4,false],['single',0,false],['double',0,false]]){
+     await click('.mode-main[data-mode='+m+']');await click('#tabBtnNV');
+     const details=await p.evaluate(({m,n,rev})=>{
+       const root=document.querySelector('#nvLab'),box=document.querySelector('.wrap'),list=()=>[...root.querySelectorAll('[data-shift]')];
+       const failures=[];
+       if(root.querySelector('[data-key=mode]')||list().length!==n+Number(rev))failures.push('rail');
+       if(!n)return [m,failures,root.textContent.slice(0,60)];
+       for(const b of list()){
+          const k=b.dataset.shift;
+          root.querySelector('[data-shift="'+k+'"]').click();
+          const selected=root.querySelector('[data-shift][aria-pressed=true]')?.dataset.shift;
+          const main=nvPresets19().querySelector('[aria-pressed=true]')?.dataset.gear;
+          const info=linkNV16(),actual=info.reverse?'R':info.gear;
+          if(k!==selected||k!==actual||main!==k||!nvLabApp.read().length)failures.push([k,selected,main,actual]);
+       }
+       root.querySelector('[data-shift="2"]').click();
+       box.scrollTop=box.scrollHeight;
+       const dock=root.querySelector('.dock19').getBoundingClientRect(),bounds=box.getBoundingClientRect();
+       const pos=list()[1].getBoundingClientRect();
+       const top=document.elementFromPoint(pos.x+pos.width/2,pos.y+pos.height/2)?.closest('[data-shift]')?.dataset.shift;
+       if(dock.top<bounds.top-1||dock.bottom>bounds.bottom||top!=='2'||document.documentElement.scrollWidth>innerWidth)failures.push([dock.top,dock.bottom,bounds.top,top]);
+       box.scrollTop=0;
+       return [m,failures,dock.top,dock.height];
+     },{m,n,rev});console.log('TEST dock',JSON.stringify(details));assert.deepEqual(details[1],[]);
+     if(n){
+       await p.locator('[data-shift="1"]').click();
+       assert.equal(await p.evaluate(()=>linkNV16().gear),'1');
+       await p.locator('.open19').click();await p.locator('#nvMenu19 [data-v="5"]').click();
+       await p.locator('[data-shift="2"]').click();
+       assert.equal(await p.locator('#nvMenu19 [aria-pressed=true]').textContent(),'Campbell');
+       await click('[data-key=main19]');assert.equal(await p.evaluate(()=>nvPresets19().querySelector('[aria-pressed=true]').dataset.gear),'2');
+     }else await click('#tabBtnMain');
+    }
   }
   console.log('ERRORS',file,JSON.stringify(errors.slice(0,5)),errors.length);
   if(!old&&errors.length)issues.push(errors.length);
