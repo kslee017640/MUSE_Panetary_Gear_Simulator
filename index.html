@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>유성기어 시뮬레이터 V7.11 Codex</title>
+<title>유성기어 시뮬레이터 V7.12 Codex</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -1788,7 +1788,7 @@
 #cxLab svg{width:100%;height:auto;display:block}
 #cxLab .cxFoot{margin:0}
 @media(max-width:800px){#cxLab .cxGrid{grid-template-columns:minmax(0,1fr)}#cxLab .cxNav button{padding:6px;font-size:12px}#cxLab input{font-size:16px}}
-/* V7.11 • engineering workspace */
+/* V7.12 • engineering workspace */
 :root{--shadow:0 6px 24px #102d4910;--accent:#00746e}
 body{background:linear-gradient(147deg,#e2ebf1,transparent 55%),var(--bg);font-variant-numeric:tabular-nums}
 .wrap>header{max-width:100%;padding:2px 1px 5px}
@@ -2177,7 +2177,7 @@ body:has(#drive70[open]){overflow:hidden}
  #homeRoles span{font-size:13px;padding:5px 6px}
  .top-controls .view-seg button{min-height:34px}
 }
-/* V7.11 · controls are separated from the moving diagram. */
+/* V7.12 · controls are separated from the moving diagram. */
 #planBar69{display:flex;gap:6px;align-items:center;margin-bottom:7px}
 #planBar69 select,#basis69,.toothActions button,#tooth69 input,.gearTable69 input{
   min-height:44px;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 9px}
@@ -2762,22 +2762,58 @@ html body #modeMenu .mode-help{
  width:34px;height:34px;min-width:34px;min-height:34px
 }
 @media(max-width:340px){html body #modeMenu .mode-seg{grid-template-columns:minmax(0,1fr)}}
+
+html body .tab-bar #tabBtnNV:disabled{opacity:.52!important;cursor:not-allowed!important;text-decoration:line-through}
+/* Small screens keep label text outside the interactive canvas. */
+.gl-key712,.gl-dot712{display:none}
+@media(max-width:360px){
+ .stage3d:not([hidden]){margin-bottom:var(--key-height712,0px)}
+ .gl-wrap .gl-key712{position:absolute;top:100%;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px 2px;box-sizing:border-box}
+ .gl-key712 span{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;color:var(--fg74);line-height:1.35;overflow-wrap:anywhere}
+ .gl-key712 b,.gl-wrap .gl-dot712{display:grid;place-items:center;border:1px solid #ffffffba;color:white;background:#1c2735;box-shadow:0 1px 3px #0005;border-radius:50%;width:17px;height:17px;flex:none;font:700 11px/1 sans-serif}
+ .gl-wrap .gl-dot712{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+ .gl-wrap .gl-dot712[hidden]{display:none}
+ .gl-wrap .gl-hint{font-size:11px;padding:4px 6px;left:4px}
+ .gl-wrap .gl-reset{right:4px;padding:4px 7px}
+}
+/* V7.12 */
+html body #nvLab .nvHead .subRail80{
+ background:rgba(4,12,23,.52)!important;--off74:#d5deeb;--fg74:#fff;
+ --key74:#394957;--base74:#233446;--edge74:#ffffff65;--glint74:#ffffff52;--halo74:#9eb2f72b;
+ box-shadow:inset 0 1px 4px #0005,0 1px #ffffff20!important
+}
+html body #nvLab .nvHead .subRail80>button[aria-pressed=false]{color:#d5deeb!important}
+html body #nvLab .nvHead .subRail80>button[aria-pressed=true]{color:#fff!important}
+#ask712{position:fixed;inset:0;margin:auto;width:min(360px,90vw);max-height:85dvh;overflow:auto;box-sizing:border-box;
+ padding:22px;border:1px solid #ffffff66;border-radius:24px;background:#fafafdf5;color:#202129;
+ backdrop-filter:blur(18px);box-shadow:inset 0 1px 2px #fff8,0 16px 64px #0004;z-index:100000}
+#ask712::backdrop{background:#08091085}
+#ask712 h2{margin:0;font-size:18px;color:inherit}
+#ask712 p{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.55;color:inherit;margin:12px 0 20px}
+#ask712 footer{display:flex;gap:9px}
+#ask712 button{flex:1;min-height:46px;border-radius:15px;background:#81819224;color:inherit;font-weight:650}
+#ask712 button[hidden]{display:none}
+#ask712 button:last-child{background:#252630;color:white}
+@media(prefers-color-scheme:dark){
+ #ask712{background:#23242bf5;color:#f9faff}
+ #ask712 button:last-child{background:#f4f4f8;color:#191a21}
+}
 </style></head>
 <body>
 <script type="application/json" id="handoff-data">
 {
   "handoff_version": 1,
-  "version": "V7.11 Codex",
+  "version": "V7.12 Codex",
   "codex_fwd":{"schema":1,"note":"cxLab · 7단계 FWD 설계. 입력은 런타임에 생성. 기존 예시와 독립."},
   "version_date": "2026-12-23",
-  "generated_at": "static-snapshot (페이지 열면 현재 입력으로 자동 갱신)",
+  "generated_at": "static-snapshot (내보낼 때 갱신)",
   "generated_at_local": "기본값 스냅샷",
-  "note": "이 JSON은 페이지가 열려 있는 동안 입력 변경 시마다 자동 갱신된다. 다른 AI가 이 HTML 파일을 받으면 화면을 보기 전에 이 블록(id=handoff-data)부터 읽고 이어서 작업할 것.",
+  "note": "이 JSON은 핸드오프를 내보낼 때 현재 입력으로 갱신된다. 다른 AI가 이 HTML 파일을 받으면 화면을 보기 전에 이 블록(id=handoff-data)부터 읽고 이어서 작업할 것.",
   "project": {
     "name": "유성기어 시뮬레이터",
     "overview": "유성기어 7개 모드(싱글/더블/Simpson/Ravigneaux/Lepelletier 6단/사용자 4속 이중 세트/A7TR1H 7단 HEV)를 2D 도식과 ISO 3D로 돌려 보며 기어비·요소 속도/토크·동력 흐름과 레버 선도(속도 레버)를 확인하고, 4속 세트에 P2/P3 하이브리드 전륜·후륜 레이아웃, 하우징 반력(Fx/Fy/Fz), 치근 벤딩/치면 Hertz 간이 응력, 마이크로지오메트리 치폭 하중분포, 맞물림 상대동력 기반 전달 효율·손실, P2·P3 모터 토크-속도 외피(성능맵), 클러치-투-클러치 변속 과도응답 간이 모델, A7TR1H 계산시트·오더 분석·니들베어링/스러스트 하중(가속 조건 시트 기준)까지 계산하는 단일 HTML 도구.",
     "default_mode": "cst (4속 이중 세트)",
-    "file_structure": "단일 index.html (인라인 CSS/JS, classic script). three.js는 실행 태그 script#three-lib에 인라인 1부만 포함되어 외부 파일·CDN 없이 단독 파일로 오프라인 실행된다(base64 중복 없음). 서버/DB 없음, 입력값은 브라우저에 자동 저장되지 않으므로 스냅샷은 이 JSON과 핸드오프 다운로드가 담당한다. 맨 아래 기본값 리셋 버튼(두 번 눌러 실행)으로 모든 입력을 초기값으로 되돌릴 수 있다.",
+    "file_structure": "단일 index.html (인라인 CSS/JS, classic script). three.js는 실행 태그 script#three-lib에 인라인 1부만 포함되어 외부 파일·CDN 없이 단독 파일로 오프라인 실행된다(base64 중복 없음). 서버/DB 없음, 작업 화면과 내부 잇수만 이 브라우저에 기억하므로 스냅샷은 이 JSON과 핸드오프 다운로드가 담당한다. 맨 아래 기본값 리셋 버튼(확인 후 실행)으로 모든 입력을 초기값으로 되돌릴 수 있다.",
     "code_map": {
       "state_objects": "state(싱글) dbl(더블) simp(Simpson) rav(Ravigneaux) lep(Lepelletier) cst(4속) a7(A7TR1H 7단: 잇수·체결·후진·제원·단수별 입력토크) hyb(하이브리드 운전조건) force(반력 설정) stress(기어별 제원) micro(마이크로지오메트리) adv(효율 μ·모터 제원·변속 조건)",
       "solvers": "solve / solveDbl / solveSimp / solveRav / solveLep / solveCstWith(c1,c2,b1,b2) / cstTorque / solveA7With(els)·a7Torque·a7Slip·a7Spin·a7Mesh·a7Thrust·a7ForceData / computeFwdForce / stressMeshCalc / microMeshCalc / effData / motorAllow·motorPoint / shiftData",
@@ -4377,7 +4413,7 @@ html body #modeMenu .mode-help{
       "mn·αn은 맞물림 쌍 단위 동기화, 평균 계산 없음 (β 공통량만 평균 βm 근사)",
       "반력 축 배치 각도 입력 제공 (기본 90/-90/-90° 수직 일렬)",
       "소프트웨어 WebGL 감지 시 3D 세그먼트 경량화 (isSoft3D)",
-      "입력값 브라우저 자동 저장 없음 — 보존은 핸드오프 다운로드와 설계안 JSON 저장/불러오기, 초기화는 기본값 리셋 버튼",
+      "모드·단수·내부 잇수·시점만 브라우저에 기억 — 보존은 핸드오프 다운로드와 설계안 JSON 저장/불러오기, 초기화는 기본값 리셋 버튼",
       "접선력은 제원 연동 작동 피치원 기준 통일, 기준반경은 명시적 덮어쓰기+차이율 표시",
       "피니언 개수 입력과 조립 조건·간격 편차 표시, 복합 세트는 위상 조건 별도 명시",
       "피니언 속도는 절대 각속도와 캐리어 상대 자전속도를 분리 표기",
@@ -4514,7 +4550,7 @@ html body #modeMenu .mode-help{
       <path d="M7 27C12 4 39 -2 54 16Q22 14 7 35Z" fill="#fff" opacity=".16"/>
       <path d="M8 17A29 29 0 0 1 39 4M58 44Q53 55 41 59" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.8"/>
     </svg><span class="word79">유성기어 시뮬레이터</span></h1>
-    <small class="version-tag"><b>V7.11</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
+    <small class="version-tag"><b>V7.12</b><time datetime="2026-12-26" aria-label="배포일 2026년 12월 26일">2026.12.26</time></small>
   </header>
 
   <div class="top-controls">
@@ -7466,7 +7502,7 @@ html body #modeMenu .mode-help{
     <div class="detail-panel" data-collapsed="true">
     <div class="sec-head"><h2>변경 이력</h2>
       <button type="button" class="collapse-btn" data-collapse data-label="변경 이력 패널" aria-expanded="false" aria-controls="changelogBody" aria-label="변경 이력 패널 펼치기">+</button></div>
-    <p class="detail-summary">V7.11 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
+    <p class="detail-summary">V7.12 Codex · 독립 운전 조합 및 피니언 배치 검토</p><p class="detail-summary">V5.5.2 Codex · NVH 다크모드 및 위상각 입력 보호</p><p class="detail-summary">V5.5.1 Codex · 기어 배치도, 레버 선도, 하모닉 위상, 응답 예시 및 RPM 비교 그래프 추가</p><p class="detail-summary">V5.4 Codex · 전륜 4속 배치 및 회전수 판정, 사유별 집계와 CSV 추가. 마찰요소 용량 패널 삭제. V5.0의 V4.9 검증 지적 4건 수정 이력(신규 기능·UI 추가 없음, 추력 계산·헬릭스 방향·축간거리·기어비·4단 P2/P3 불변): (1) MID 헬릭스 자동검증 기대값을 a7HandList() 순서 기준 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH(Short RH·Long LH·R34 LH)로 정정 — 실제 계산값은 정상이라 검증 기대값만 수정. (2) A7_BEAR_ROWS의 W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 축방향 배치 순서 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 쓰이지 않는 표시·대조 전용값으로 구분(생성 입력은 OUT DIA·WHOLE DEPTH·치폭·헬릭스·설계 축간거리, 치면은 사다리꼴 근사)하고 기하 패널·자동검증에 명시. (4) 오더 -0.000 표시는 0.000으로 정리(화면·CSV 동일).</p>
     <p class="detail-summary">V4.9 · 2026-12-20 — A7TR1H 7단을 원본 설계자료 기준으로 정합: 2D/3D 피니언 중심을 설계 축간거리(FRONT 47.2 · MID 41.6/29.8/49.0 · REAR 47.4/37.7/59.9mm)에 배치하고 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준을 S2 RH로 통일해 추력 P/N 원본 일치(D1 선 P/링 N, D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 오더 0인 MID D3·D5·REAR D3 사이드밴드 – 처리, 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 제원표 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 구간 대조. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575 등, REAR 롱-링 전위 역산 차이)는 임의 확정 없이 경고로 남김. 기어비·회전수·반력토크·4단 P2/P3 불변.</p>
     <p class="detail-summary">V4.8 · 2026-12-20 — A7TR1H 7단 애니메이션 제원표 보완: 잇수·기어별 치폭 유지, 3D bevel로 전체 치폭이 약 1.02mm 커지던 문제 수정(생성 형상 z 길이=치폭), 표시 기준 PCD와 하중 계산용 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형과 실제 헬릭스각·좌우 방향 3D 반영, 롱 피니언 15/35는 맞물림 구간으로 표시하고 전체 길이는 미확정으로 정리. 12종 생성 형상 치수 실측 검증 추가. 스러스트·토크 계산식과 4단 설계 불변.</p>
     <p class="detail-summary">V4.7 · 2026-12-20 — 세트 간격 슬라이드 위치 이동: 상단 보기 전환 옆에서 현재 모드 애니메이션 바로 아래로 옮겼어요(모드를 바꿔도 그 모드 애니메이션 아래에 붙어요). 범위·기본값 0=실제 제원 배치·계산식·제원 불변.</p>
@@ -12232,7 +12268,34 @@ three/build/three.module.js:
                    lepF:4,lepR:4,cst1:4,cst2:4,a7F:6,a7M:4,a7R:4};
   var NAMES={sun:"선기어",ring:"링기어",carrier:"캐리어",planet:"피니언"};
   var COLORS={sun:"var(--sun)",ring:"var(--ring)",carrier:"var(--carrier)",planet:"var(--planet)"};
-
+/* V7.12 · webview-safe confirmation. Native dialog handles focus and Escape. */
+window.ask712=function(message,action="확인",notice=false){
+  return new Promise(resolve=>{
+    const d=document.createElement("dialog"), prior=document.activeElement;
+    d.id="ask712";d.setAttribute("aria-labelledby","askTitle712");d.setAttribute("aria-describedby","askBody712");
+    d.innerHTML='<h2 id="askTitle712"></h2><p id="askBody712"></p><footer><button type="button">취소</button><button type="button"></button></footer>';
+    d.querySelector("h2").textContent=notice?"안내":"변경 확인";
+    d.querySelector("p").textContent=message;
+    const [cancel,ok]=d.querySelectorAll("button");
+    cancel.hidden=notice;ok.textContent=action;
+    let done=false;
+    function finish(value){
+      if(done)return;done=true;
+      if(d.open&&d.close)d.close();
+      d.remove();prior?.focus?.({preventScroll:true});resolve(value);
+    }
+    cancel.onclick=()=>finish(false);ok.onclick=()=>finish(true);
+    d.oncancel=e=>{e.preventDefault();finish(false)};
+    d.onclose=()=>finish(false);
+    document.body.appendChild(d);
+    if(d.showModal)d.showModal();
+    else{
+      d.setAttribute("open","");d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");
+      d.onkeydown=e=>{if(e.key==="Escape")finish(false)};
+    }
+    (notice?ok:cancel).focus();
+  });
+};
   var state={
     Zs:24, Zr:60,
     fixed:"ring", input:"sun",
@@ -15316,7 +15379,7 @@ three/build/three.module.js:
     "NOT TESTED를 PASS로 읽으면 안 돼요. 추가 제원이 필요하다는 뜻이에요."],
    ["jsonCsv","JSON · CSV · 핸드오프",["JSON","CSV","핸드오프"],
     "JSON은 설정값을 저장·복원하는 파일, CSV는 표를 엑셀에서 여는 파일, 핸드오프는 설정이 심긴 단독 실행 HTML이에요.",
-    "브라우저 자동 저장이 없어서 보존은 이 파일들로 해요.",
+    "이 브라우저는 모드·단수·내부 잇수·시점을 기억해요. 전체 설계안은 파일로 저장하세요.",
     "저장→값 변경→복원이 원래대로 돌아오는지 왕복 검증으로 확인해요."],
    ["assembly","조립성 · 위상 조건",["조립성","위상"],
     "피니언들을 실제로 끼워 넣을 수 있는 배치각이 존재하는지 검사해요. 이빨 위상(이-홈)이 맞아야 해요.",
@@ -15560,6 +15623,7 @@ three/build/three.module.js:
     else if(activeMode==="a7"){ a7Refresh(); a7Draw(); }
     else{ cstRefresh(); cstDraw(); }
     onModeChanged3D();
+
   });
 
   /* 심슨 시작 */
@@ -23590,7 +23654,7 @@ three/build/three.module.js:
         {type:"text/csv;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
-      a.href=url; a.download="Codex_V7.11_기존모드.csv";
+      a.href=url; a.download="Codex_V7.12_기존모드.csv";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
       var st=$("handoffStatus");
@@ -25074,7 +25138,7 @@ three/build/three.module.js:
         var str=String(v===null||v===undefined?"":v);
         return /[",\n]/.test(str)?'"'+str.replace(/"/g,'""')+'"':str;
       }).join(",")); }
-    lines.push("유성기어 시뮬레이터 V7.11 Codex 기존 모드 계산 결과,2026-12-20");
+    lines.push("유성기어 시뮬레이터 V7.12 Codex 기존 모드 계산 결과,2026-12-20");
     sec("4속 기어비·속도·토크");
     row("단수","기어비","출력 rpm","C1","C2","B1","B2");
     ["1","2","3","4"].forEach(function(g){
@@ -25898,7 +25962,7 @@ three/build/three.module.js:
   /* 자동 검산: 다운로드 시점과 핸드오프 생성 시 실행해 결과를 JSON에 남긴다.
      Willis 잔차, 작동표-솔버 일치, 동력 평형, 잇수 기하, 조립 조건,
      접선력 기준 차이, 라이브러리 중복을 검사한다. */
-  function runSelfCheck(){
+  function runSelfCheck(verification){
     var checks=[];
     function add(name,ok,detail){
       checks.push({name:name,ok:!!ok,detail:detail}); }
@@ -25931,7 +25995,7 @@ three/build/three.module.js:
       add("잇수 기하 (피니언 잇수 양의 정수)",geomOk,
           "싱글 Zp="+(state.Zr-state.Zs)/2+" · 4속 Zp1="+
           (cst.Zr1-cst.Zs1)/2+" Zp2="+(cst.Zr2-cst.Zs2)/2);
-      var va=verifyAll();
+      var va=verification;
       add("전 단수 자동 검증 (Willis·기어비·토크/동력 평형)",va.ok,
         "최대 잔차 "+va.max_residual.toExponential(2)+
         " · 자유 요소 과속 "+va.overspeed_count+"건(기준 "+
@@ -25999,6 +26063,7 @@ three/build/three.module.js:
   }
   function buildHandoff(){
     var now=new Date();
+    const verification=verifyAll();
     /* 작동표 전체 기어비는 토글을 임시로 바꿔 솔버로 직접 구한다 */
     function withToggles(obj,keys,vals,fn){
       var save={},i;
@@ -26029,18 +26094,18 @@ three/build/three.module.js:
     });
     return {
       handoff_version:1,
-      version:"V7.11 Codex",
+      version:"V7.12 Codex",
       codex_fwd:window.cxFwd?.pack(),
       nvh:window.nvLabApp?.save(),
       version_date:"2026-12-23",
       generated_at:now.toISOString(),
       generated_at_local:now.toLocaleString("ko-KR"),
-      note:"이 JSON은 페이지가 열려 있는 동안 입력 변경 시마다 자동 갱신된다. 다른 AI가 이 HTML 파일을 받으면 화면을 보기 전에 이 블록(id=handoff-data)부터 읽고 이어서 작업할 것.",
+      note:"이 JSON은 핸드오프를 내보낼 때 현재 입력으로 갱신된다. 다른 AI가 이 HTML 파일을 받으면 화면을 보기 전에 이 블록(id=handoff-data)부터 읽고 이어서 작업할 것.",
       project:{
         name:"유성기어 시뮬레이터",
         overview:"유성기어 7개 모드(싱글/더블/Simpson/Ravigneaux/Lepelletier 6단/사용자 4속 이중 세트/A7TR1H 7단 HEV)를 2D 도식과 ISO 3D로 돌려 보며 기어비·요소 속도/토크·동력 흐름과 레버 선도(속도 레버)를 확인하고, 4속 세트에 P2/P3 하이브리드 전륜·후륜 레이아웃, 하우징 반력(Fx/Fy/Fz), 치근 벤딩/치면 Hertz 간이 응력, 마이크로지오메트리 치폭 하중분포, A7TR1H 계산시트·오더 분석·니들베어링/스러스트 하중(가속 조건 시트 기준)까지 계산하는 단일 HTML 도구.",
         default_mode:"cst (4속 이중 세트)",
-        file_structure:"단일 index.html (인라인 CSS/JS, classic script). three.js는 실행 태그 script#three-lib에 인라인 1부만 포함되어 외부 파일·CDN 없이 단독 파일로 오프라인 실행된다(base64 중복 없음). 서버/DB 없음, 입력값은 브라우저에 자동 저장되지 않으므로 스냅샷은 이 JSON과 핸드오프 다운로드가 담당한다. 맨 아래 기본값 리셋 버튼(두 번 눌러 실행)으로 모든 입력을 초기값으로 되돌릴 수 있다.",
+        file_structure:"단일 index.html (인라인 CSS/JS, classic script). three.js는 실행 태그 script#three-lib에 인라인 1부만 포함되어 외부 파일·CDN 없이 단독 파일로 오프라인 실행된다(base64 중복 없음). 서버/DB 없음, 작업 화면과 내부 잇수만 이 브라우저에 기억하므로 스냅샷은 이 JSON과 핸드오프 다운로드가 담당한다. 맨 아래 기본값 리셋 버튼(확인 후 실행)으로 모든 입력을 초기값으로 되돌릴 수 있다.",
         code_map:{
           state_objects:"state(싱글) dbl(더블) simp(Simpson) rav(Ravigneaux) lep(Lepelletier) cst(4속) a7(A7TR1H 7단: 잇수·체결·후진·제원·단수별 입력토크) hyb(하이브리드 운전조건) force(반력 설정) stress(기어별 제원) micro(마이크로지오메트리) adv(효율 μ·모터 제원·변속 조건)",
           solvers:"solve / solveDbl / solveSimp / solveRav / solveLep / solveCstWith(c1,c2,b1,b2) / cstTorque / solveA7With(els)·a7Torque·a7Slip·a7Spin·a7Mesh·a7Thrust·a7ForceData / computeFwdForce / stressMeshCalc / microMeshCalc / effData / motorAllow·motorPoint / shiftData",
@@ -26368,7 +26433,7 @@ three/build/three.module.js:
           "mn·αn은 맞물림 쌍 단위 동기화, 평균 계산 없음 (β 공통량만 평균 βm 근사)",
           "반력 축 배치 각도 입력 제공 (기본 90/-90/-90° 수직 일렬)",
           "소프트웨어 WebGL 감지 시 3D 세그먼트 경량화 (isSoft3D)",
-          "입력값 브라우저 자동 저장 없음 — 보존은 핸드오프 다운로드와 설계안 JSON 저장/불러오기, 초기화는 기본값 리셋 버튼",
+          "모드·단수·내부 잇수·시점만 브라우저에 기억 — 보존은 핸드오프 다운로드와 설계안 JSON 저장/불러오기, 초기화는 기본값 리셋 버튼",
           "접선력은 제원 연동 작동 피치원 기준 통일, 기준반경은 명시적 덮어쓰기+차이율 표시",
           "피니언 개수 입력과 조립 조건·간격 편차 표시, 복합 세트는 위상 조건 별도 명시",
           "피니언 속도는 절대 각속도와 캐리어 상대 자전속도를 분리 표기",
@@ -26397,8 +26462,8 @@ three/build/three.module.js:
          detail:"피니언 하중분담(하중분담 계수·핀 위치 오차·부유 요소·캐리어 강성 분리 표시), 니들베어링·핀 하중, 캐리어 베어링 하중, 헬릭스 추력, 마찰요소 용량. 손실은 전체 효율 계수가 아니라 맞물림별 상대동력 기반 추정(4속 2단 내부 동력 순환 1.138 주의). 내구는 운전 조건별 토크/회전수·단수별 사용 비율·하중 사이클·재료/열처리·온도/윤활 연결이 전제. 마이크로지오메트리는 prescribed misalignment Winkler 모델이며 축·베어링·하우징 변형에서 오정렬을 산출해 되먹이는 닫힌 고리는 향후 과제"},
         {title:"코덱스 검토 하위 항목 후속 (후보)",
          detail:"효율·손실(상대동력×μ), P2·P3 성능맵(토크-속도 외피), 변속 과도응답(토크/관성 단계+P3 필) 1차 구현 완료. 후속 후보: 모터 효율맵 등고선 연동, 외접기어·베어링·교반 손실 추가, 변속 모델에 마찰재 슬립·유압 지연·엔진 토크 개입 반영. 우선순위는 사용자가 정한다"}],
-      self_check:runSelfCheck(),
-      gear_verification:verifyAll(),
+      self_check:runSelfCheck(verification),
+      gear_verification:verification,
       changelog:["2026-12-19 싱글/더블 작동 정보를 구조화된 operation_table(전 조합 7행, 실시간 비율·속도)로 교체", "2026-12-19 여섯 모드 레버 선도 추가, 위치는 애니메이션→구조도→레버 선도→나머지 패널", "2026-12-19 피클 검토 반영: 감속비↔잇수비 경고·동기화 버튼, 아웃풋 반경비를 실제 치제원 지름비로 수정, mn·αn 쌍 동기화(평균 제거), 축 배치 각도 입력, 소프트웨어 WebGL 세그먼트 경량화, 기본값 리셋 버튼", "2026-12-19 메타AI 검토 반영: three.js 고정 id(script#three-lib) 한 부만 유지·다운로드 중복 제거·핸드오프 data URI 차단, 접선력 기준을 제원 연동 작동 피치원으로 통일(덮어쓰기는 명시적 선택+차이율), mn·αn 불일치 부적합 경고, 피니언 개수 입력·조립 조건·간격 편차 표시, 피니언 절대/상대 속도 정의 분리, 목표 대비 편차 칩·후륜 간략 모델 표시, 다운로드 자동 검산, 라비뇨·레펠레티에 전 세트 작동표, 설계안 JSON 저장/불러오기", "2026-12-19 레버 선도 y축 0점 고정: 기본 ±1.6 대칭 고정 스케일, 초과 시 대칭 확장(0점 불변), 전 모드 공통 renderLever", "2026-12-19 레버 선도 스케일 전 단수 고정: 현재 단수 기준 대칭 확장이 4속 4단(S1 +2.357)·더블 OD(1.667)·라비뇨 1단(S 2.471)·레펠레티에 6단(작은선 2.219)에서 축을 바꿔 눈금 간격이 달라지던 문제 수정. 여섯 모드 모두 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 고정 범위(최소 ±1.6, 초과 시 최대값+0.18)를 leverHalfRange 캐시로 잇수 변경 시에만 재계산, 단수 전환 시 0점·눈금 불변 검증. 단수표 밖 자유 조합은 경계 클램프+속 빈 점", "2026-12-19 코덱스 검토 상위 5개 반영: (1) 복합 세트 피니언 위상 계산 수정 — 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2·(Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2·(Zlarge+Zsmall)x 조건식(x=배치각/2pi)으로 compoundPhi0가 등간격 ±25° 안에서 배치각을 조정해 겹침 제거. 조건을 만족하는 배치각이 없는 잇수·개수 조합(레펠레티에 뒤 기본 세트 4쌍 등)은 등간격 유지+위상 오차(피치 단위) 경고 표시. (2) 피니언 간섭 검사 일반화 — 전 세트 맞물림 쌍을 제외한 모든 피니언 쌍 팁원(0.85모듈 이끝) 여유 최소값을 조립 칩에 표시, 음수면 간섭 경고. (3) 전 단수 자동 검증 패널(맨 아래, 기본 접힘+요약) — 전 모드 전 단수 Willis 잔차·닫힌형 기어비/작동표 오차·토크/동력 평형 잔차를 현재 잇수로 실시간 검사, 결과는 핸드오프 gear_verification에도 기록. (4) 축 노드 토크·동력 평형 — T=A^T·λ(자유 요소 토크 0, 입력 동력 1 정규화)로 노드 토크 합·동력 합·출력 토크=-기어비 잔차 계산, 4속은 cstTorque a1·a2와 대조. (5) 자유 요소 과속 경고 — 입력 2.0배 초과 시 모드 범례 칩+검증 패널 목록(4속 4단 S1 +2.357 등)", "2026-12-19 다음 작업 3개 구현: (1) 전달 효율·손실 패널 — 세트 상대동력 T선·(ω선−ω캐리어) 기준 메시당 손실 계수 μ(기본 1.0%, 숫자 입력)로 단수별 효율·손실 kW 추정, X 노드 순환동력(2단 1.139) 막대·점 차트와 >입력 경고. 기본 μ에서 η 1단 98.54%·2단 98.55%·3단 100%(상대속도 0)·4단 99.46%. (2) P2·P3 모터 성능맵 — 모터별 최대 토크·출력·회전수 입력, 정토크+정출력 외피 그래프와 단수별 운전점·사용률·외피 초과 판정. (3) 변속 과도응답 — 인접 단수 6방향, 변속 시간·토크 단계 비율·등가 관성 J·P3 필 상한 입력, 토크/관성 단계 구분 요소 속도·출력 토크 시간축 그래프와 필 유무 비교. 세 패널 모두 기본 접힘+한 줄 요약+? 팝업, adv 상태는 제원 JSON·리셋·핸드오프에 포함, self_check에 η≤1 검사 추가", "2026-12-19 상세 패널 별도 탭 구조: 메인 탭(모드 선택·2D/ISO·애니메이션·구조도·레버 선도·기어비 요약·클러치/잇수)과 상세 분석 탭(운전 조건·하이브리드 레이아웃·반력·응력·마이크로지오메트리·계산시트·효율/손실·모터 성능맵·변속 과도응답·전 단수 자동 검증)으로 분리. 상세 패널은 탭 안에서도 기본 접힘+한 줄 요약 유지. 상세 탭 상단에 현재 모드 단수 바 복제본을 스티키로 두어 두 탭 모두 단수 전환 가능, 탭 전환은 hidden 토글이라 입력값·현재 단수 유지. 내보내기 버튼 줄과 푸터는 두 탭 공통", "2026-12-19 V1.7: 버전 표기 V1.7·2026-12-19 상단 표시, 이후 업데이트마다 0.1씩 인상(다음 V1.8). (1) planetPhi0 직접 계산으로 교체 — 0.5 탐색 시 24/60/18T·5개 전부 0도가 되던 오류 수정. (2) compoundPhi0 정수 합동조건 전체 후보+우선순위 배정, 해 없음/탐색 실패 구분. (3) 간섭 판정 실제 배치각·중심 좌표 통합, validCombo/validDblCombo 4개 고정식 제거, 조립 판정 6구분·최소 간극 쌍 번호·모듈/mm·설계 여유 입력·추천 개수, 피니언 개수 정수만. (4) 모터 4사분면: |rpm| 허용토크, 구동/회생 토크·출력·효율 분리, 1단 역구동 운전점. (5) 효율 확장: 외접/내접 효율·베어링·교반·드래그·최종감속기·모터/인버터 손실 개별 on/off(기본 꺼짐, 기존 결과 재현), 입력/출력/상대/순환/손실/평형 오차 표. (6) 4속 잇수 자동 최적화 신규: 목표·범위·가중치 입력, 해석식 교차 검증, i2=1+(i1-1)(1-i4) 구조 제약 안내, 비동기 분할 탐색+진행률+취소, 상위 20개와 현재 모델 적용, 현재안 비교. (7) 마찰요소 용량 신규: C1/C2/B1/B2 단수별·최대·설계 토크, 체결력·유압·요구 마찰면·사용률·여유율, 균일 마모/압력 선택, 정상/과도 구분. (8) 과속 분석 신규: 전 요소 절대/상대, 피니언 공전/절대/상대/베어링 속도, 최대 입력 기준 최대 단수 표. (9) 과도응답 강화: 체결/해제측 슬립 rpm·토크, Pslip=|T·Δω|, 누적 슬립 에너지, 출력토크 변동률, P2/P3 보상 비교, 가정 프로파일 명시. (10) 자동 검증 강화: 기준 기어비·출력 rpm·배치 각도·개수별 조립·직결 상대속도·0/음수 rpm·회생·동력 평형·중립/타이업·중복 배치·NaN·저장 호환·2D/3D 동기화 PASS/FAIL/WARNING. (11) UI: 상세 탭 그룹 제목(조립성/하이브리드·토크동력/효율/모터/과도/마찰/과속/최적화/검증), CSV 내보내기, 설정 JSON v2(6판 하위 호환 병합), 예시값 명시","2026-12-19 V1.8: 회생 동력 평형 부호 수정(Pout=Pin-Ploss, 회귀 -31.4159/0.4578/-31.8737kW), 경계별 하이브리드 에너지 보존·Sankey, 최적화 무효화·다목적·Pareto·비교·복원, 입력 검증 통합, 마찰요소 독립 설계(B1 강조), 유성기어 강도·피니언 베어링·슬립 열해석, 5탭 UI(메인/상세/부품/최적화/NVH/검증·데이터), 검증 PASS/FAIL/WARNING/NOT TESTED, JSON v3(v1/v2 호환). 다음 V1.9","2026-12-19 V1.9: A7TR1H 7단 HEV 모드(7번째) 추가 — FRONT 싱글(S1 고정·R1 입력·C1 0.6212)+MID 더블(S2=C1·C2=S3)+REAR 라비뇨(R34 출력), D1~D7 기어비 4.587/2.596/1.610/1.159/0.832/0.653/0.566·스팬 8.1005, 후진 D1 역구동. 2D/ISO 3D(세 세트 축방향), 구조도(체결 녹색·입출력 빨강·점선 속도/토크·동력 흐름 점), 레버 선도 3패널 고정 스케일, 작동표 클릭 전환, 잇수·제원 실시간 재계산, 계산시트(상대속도/반력토크/절대속도·토크·동력·피니언 스핀·메시·추력 방향), 오더 분석(사이드밴드), 베어링 하중·스러스트력(가속 조건·단수별 토크·1000rpm 기준, 비례 재계산), 자동 검증·핸드오프·CSV·제원 JSON 연동. 다음 V1.10","2026-12-19 V2.0: 탭 모드별 전환 — A7 전용 상세(동력·효율·계산시트·오더)/부품(마찰 용량·강도·베어링/스러스트·과속)/최적화(목표 기어비 표, 탐색 준비 중)/검증(A7 시트 대조), 4속 기존 유지, 그 외 모드는 메인만 지원 안내. 탭 상단 현재 모드 배너. 다음 V2.1","2026-12-19 V2.1: A7 메인 동력 선도 상시 표시 + 레버 3패널 기본 접힘 아코디언, 스러스트 단면 배치도·방향 화살표·표 방향·벡터 그룹 강조. 다음 V2.2","2026-12-19 V2.2: Codex 검토 계산 오류 수정 — (1) A7 헬릭스 방향과 축력 통합: 공통 MeshForce 엔진(Fa=sh·Ft·tanβ)으로 계산시트 추력·F1~F5·스러스트·단면도·Heatmap·CSV·검증이 같은 부호를 쓰고, 세트 hand 반전 시 해당 축력만 반전·절댓값 유지(기본 F1 +3306N 유지). 기어별 hand 자동 연동 표시. (2) 헬릭스 select JS 오류 수정: adv 이벤트를 [data-adv]로 분리, adv path 검사 추가. (3) A7 음의 손실 수정: Ploss=|Pin|·loss, Pout=Pin−Ploss, 4사분면 판정, 후진 행 추가. (4) 4속 최적화 피니언 최대 RPM 전 단수 운동방정식으로 수정(기본 최대 7046rpm 4단). (5) 최적화 후보 모듈-강도 연동: 후보 전용 제원으로 전 단수 선/피니언/링 굽힘·외접/내접 접촉 평가, 적용/복원에 모듈 포함. (6) 스러스트 Heatmap·베어링 상세·정격 입력, 축방향 평형 모드 A/B(NOT TESTED 명시), 헬릭스 8조합×64조건 자동 비교(적용/복원, 참고용 근사 표시), 요소별 허용 rpm·단수별 운전 rpm 과속 판정, 후진 토크 계수 0.60036 근거 표시·변경 가능. 중복 함수 (effData/optEta/optSetCandidates/runOptSearch/renderOptResults/applyOptResult/advValid/frictionData/buildCsv) 통합, 공통 엔진 GearKinematics/GearTorque/MeshForce/AxialForce/BearingReaction/PowerBalance/GearStrength/Optimization/Validation. 다음 V2.3","2026-12-19 V2.3: GearGeometry/AxialEquilibrium/BearingLife 엔진 추가. 헬리컬 외경 β 반영(Douter=df+2trim, 362.108mm 재현), 작용 중심거리·동축·표준 관계 경고(A7 FRONT/REAR 전위 확인 필요), 내접 접촉 d1=피니언(454.214MPa), 해석 하중 조건 6종 통일+SF 병기, JSON V4(target 복원·모드/단수/지지/운전빈도/후보), 하우징 반력 vs 부호합 지표 구분, Mode A/B/C 자유물체도·접촉 해석, 하중 경로도, 헬릭스 방향+각도 최적화(32768×8, Mode1/2/3, Pareto, A/B/C), 운전빈도 누적 수명. 다음 V2.4","2026-12-19 V2.4: 4단 P2/P3 컨셉 설계 최우선 — 첫 화면 4단, 설계 최적화 탭 맨 앞 컨셉 설계(차량 요구 역산, 변수 상태/출처, i1-i4 영역, 그래프 5종, i1/i4/gp/G 동시 탐색→정수 잇수→성능 재검증, 3안 비교, 상위20/Pareto/탈락 사유, A/B/C, 적용/복원). P0: 탐색 스냅샷 전체 의존 입력(변경 취소·적용 차단), 간극 mm 실제 이끝원, B1 단수별 반력(805.263Nm 예시), 베어링 운전점 재계산(원심력 제곱비), 운전빈도 시간/빈도 택일, 동력 흐름 중립/타이업/K0/P3단독 구분·회생 방향. 7단 레퍼런스 보존·상태 불변 검증. JSON v5. 다음 V2.5","2026-12-19 V2.5: 4단 P2/P3 통합 설계·최적화 — 변수 상태 실제 연동(미정/참고 목표 오차 제외·축간거리 혼합 고정), P2/P3 상시연결 과속 기계 가능 판정 후 단수 선택(180km/h P2 3000rpm 전 단수 초과 FAIL), 후진 K0 OPEN 엔진0 P2/P3 역구동, 피크시간·연속·SOC 시간적분 간이 열모델, i1-i4 Heatmap, 외접 ZP/ZM/ZT/ZO/ZD 잇수 탐색(ZM 소거·총감속 유지), 축간거리 A/B/C Mode1~5 역산, 4축 배치·패키징 XY+Z 간섭·드래그 도면, Stage1~7 통합 최적화·구간별 후보 보존·A/B/C 비교, 7단 정규화 레퍼런스. 7단 보존·신규 최적화 금지. JSON v6. 다음 V2.6","2026-12-19 V2.6: 4단 구현 가능성·축배치 정확도 — 치합 중심거리 양방향 허용오차 탈락·치폭 중첩/유효치폭·동축 내외경 간섭·meshRows 전부 만족 시 feasible, 패키징 최적화 필수조건 통과 후보 중 최적 선정(폭382 위반 best 오류 수정·유효 없으면 최적안 없음+최근접 위반 별도), P3 합류 토크 Tjoin=T4AT_out+TP3·iP3·ηP3·Ttransfer=Tjoin·iTransfer·ηTransfer(tMain=합류 전 정의·중복 금지·구동/회생/후진/단독/동시 검증), 축좌표 역설계(메인·디프 고정 두 원 교점·P3 영역·하우징/간섭금지), 통합 최적화 복수 유효 후보·모듈/β 변형 연계·배치각 30/15/5/국부1°·취소, 정면/측면도 병렬·후보 비교 확장. 7단 레퍼런스 보존. JSON v7. 다음 V2.7","2026-12-19 V2.7: 4단 탐색·적용 정확도 — 고정축 정밀 5°+국부 1° 탐색(교점 가지 포함), 축간거리 허용오차 하한 0.5mm 제거·사용자 설정 일관 적용, 통합 후보 적용 시 잇수·모듈·헬릭스각·축간거리·배치 좌표 정확 반영+이전 상태 완전 복원, 유성 외경 후보별 실제 계산 연동 패키징 재검증, 동일 후보 모듈 배율×헬릭스 오프셋 조합 비교, 전문용어·패널·입력·지표 ? 팝업 주석(뜻/왜 중요한가/어떻게 읽나). 7단 레퍼런스 보존. JSON v8. 다음 V2.8","2026-12-19 V2.8: 오류 수정·안정화만(신규 기능 없음) — (1) 고정축 정밀 탐색: 메인·디프 좌표 고정 정밀 모드 θ1 1° 전체 각도×양쪽 교점 전수 검증(86°만 유효한 배치 누락 수정). (2) 이전 탐색 결과 무효화: 컨셉·외접·통합·잇수 최적화 스냅샷 대조, 조건 변경 시 적용 버튼 비활성, 적용 직전 현재 조건 재검증 실패 시 차단, 설정 불러오기 시 결과 무효화. (3) 강도 판정: 외접 SF/SH 요구 안전율 미만이면 종합 만족 금지, 계산 불가(허용응력·하중 부족)와 강도 미달 구분. (4) 허용오차 0mm 부동소수점 가드 1e-9mm(하한 아님). 7단 레퍼런스 보존. JSON v8 유지. 다음 V2.9","2026-12-19 V2.9: 애니메이션(2D/ISO 3D) 기본 표시를 입력 제원 실제 비율로 변경 — 세트별 d=mn·Z/cosβ(작용 피치원/작용 중심거리 입력 우선), 치폭 b는 3D 깊이, 림 제원 비율, 모듈·β·b·중심거리 변경 시 즉시 재구성, 전 모드 공통 축척(7단 R1 115.6/R2 129.1/R34 157.7mm). 표준 관계 불일치(FRONT 50/17/82·REAR 50/23/94)이고 실제 중심거리 제원이 없으면 절충 배치 칩+? 팝업 명시. 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.0","2026-12-20 V3.0: A7TR1H 하중 전달 경로 그림 재작성 — 추상 박스 나열을 버리고 입력→FRONT→MID→REAR→출력 축방향 단면 배치 위에 그림. 선기어·피니언·링기어·캐리어 단면 형상·색 구분, 베어링은 축 위 실제 순서 위치 기호+아래 엇갈린 번호·반력 라벨, F1~F5 발생 축력 화살표와 베어링→하우징 벽/상대 부품 경로 점선, 범례·한 줄 캡션·? 팝업(a7Path) 추가. 클릭 강조·상세 유지. 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.1","2026-12-20 V3.1: 그림 전체 고급 스타일 통일(스타일만) — 공통 스타일 토큰(도면판 청사진 격자·안쪽 프레임·그라데이션·그림자, 선 굵기 위계 hair1/축1.6/데이터2.6/주선4.6, 의미색 팔레트 출력측+빨강·입력측−파랑·체결초록·위반위험·미확정노랑, 라벨 폰트·헤일로, 화살표 머리 둥근 이음새, 축·그리드 스타일)을 레버 선도·동력 선도·스러스트 배치도·힘 벡터·하중 전달 경로·그래프/차트·패키징 배치도·구성도·설명 그림·애니메이션 무대 전부에 일괄 적용. 생성 SVG 기존 hex 의미색은 CSS 속성 선택자로 토큰 매핑(다크 모드 동일 의미). 패키징 도면은 드래그 좌표 때문에 패딩 없이 배경만. 계산 엔진·7단 기준값·기능 불변. JSON v8 유지. 다음 V3.2","2026-12-20 V3.2: 피니언 힘 벡터 그림 원본 복원 — 여섯 그룹 패널에 기어 라벨(S1 고정·PF·R1 / S2·Pin·Pout·R2 / S4·숏·롱·S3·R34, 비활성 점선), 맞물림점 Ft/Fr/Fa(⊙/⊗), Fh/Fv 성분, 회전 방향, 캐리어 삼각형(a·b·c·α·β·δ) 복원. 합력 각도는 ΣFh/ΣFv 성분(vec*)에서 계산해 MID 3·7·후진 ΣFo 북북서·RR 5·6·7 ΣFL 위쪽-왼쪽 반전 수정, 힘 0은 회색 점선+0N, MID 현재 단수 강조 동일 적용, 패널 아래 대표/현재 단수 합력·성분값 표시. 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.3","2026-12-20 V3.3: 피니언 힘 벡터 패널 애니메이션화 — 기어를 실제 잇수 이빨 형상으로 그리고 대표/현재 단수 캐리어 기준 상대속도(후진 반전)로 회전시켜 회전 화살표 제거, 이빨 위상은 맞물림 이-홈 맞춤. 기본은 합력 Σ만 크게, Ft·Fr·Fa·Fh/Fv 성분·투영 점선·캐리어 삼각형은 토글(기본 끔). 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.4","2026-12-20 V3.4: 애니메이션 정지·단수 바 소실 수정 — 직결 단수(D3 MID·RR, D5 MID) 상대속도 0 패널에 캐리어 회전 마커+부제 명시, 벡터 루프 DOM 캐시+IntersectionObserver 화면 밖 일시정지·점프 없는 재개, 메인 애니메이션·3D는 메인 탭 숨김 시 정지, 고정/스티키 단수 바 backdrop-filter 제거+불투명 배경, visualViewport 대응·바 교체 시 id 재탐색, 고정 요소 전수 점검(메인 바 z60·상세 바 z55·? 팝업 z90·입력 오류 z80 하단 안전영역). 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.5","2026-12-20 V3.5: 틀고정 재수정 — 실기기에서 sticky/fixed 단수 바가 사라지는 원인은 페이지 내부가 아니라 앱 셸 바깥 스크롤(고정 요소가 문서 상단에 붙음)로 보고 body 100dvh+overflow hidden, .wrap 내부 스크롤 컨테이너로 전환, 고정 JS는 document 캡처 스크롤 수신, 탭 스크롤 복원은 .wrap 기준. 입력토크 명시·편집 — 베어링 요약·벡터 제목에 현재 단수 입력토크, 스러스트 표 첫 행 D1~D7 편집칸(상단 입력표 동기화·포커스 유지), MID/Rear 피니언 표 입력 Nm 열. 기본 D1 461.07·D2~D7 529.74·후진 555.54Nm 불변, 힘은 토크 비례. 계산 엔진·7단 기준값 불변. JSON v8 유지. 다음 V3.6","2026-12-20 V3.6: A7 스러스트 표시 수식↔계산 계수 통일(D6·D7 W/T5 −F3, D7 T1/T2 −F1−F3, T4 F2−F3, T3 +F3 유지, 값 불변), REAR 롱 피니언 S3 축력 +faS 정정(평형 −faD+faS+faR=0), MID 헬릭스 기준 기어 Pin 정정(P/N·⊙/⊗ 규약 통일, F2 불변), 입력토크 편집 노드·커서 보존+양방향 동기화·전체 재계산, 후진 보정계수 적용 범위 검토 필요 표시, 하우징 노드 축력 배분 전역 평형 정정. D1 기준값·4단 P2/P3 불변. JSON v8 유지. 다음 V3.7","2026-12-20 V3.7: A7 잔여 오류 수정(신규 기능·UI 변경 없음). 입력토크 소수점 유지(461. 중간 상태 확정 변환+재렌더 중 change로 소수점 소실되던 461.07→46107 수정), 음수 배율 마찰요소 용량 절댓값, 배율 변경 계산시트 P/N 동기화, 0% 무부하 undefined 제거·잔차 P/N 임계값, MID 헬릭스 Pin 기준 근거 재검토(시트 ⊙/⊗+F2 부호) 유지. 7단 기준값·4단 P2/P3 불변. JSON v8 유지. 다음 V3.8","2026-12-20 V3.8: A7 후진 하중 잔여 오류 수정(신규 기능·UI 변경 없음). 최대 스러스트 후진 포함 절댓값 헬퍼(a7ThrustMax) 공유로 요약·히트맵·상세 일치·전진 0Nm 무부하 오판정 방지, 후진 UD/C·7L/B 요구토크 마찰 최대 포함(보정계수는 작용력·F1~F5·스러스트만, 마찰·동력 미적용), 스러스트 CSV 후진 열, 배율 0%·음수 후진 부호 설명 실제값 연동. 계산식·헬릭스·제원·4단 P2/P3 불변. JSON v8 유지. 다음 V3.9","2026-12-20 V3.9: 경미한 표시 오류 수정(신규 기능·UI 추가 없음). 후진 토크 부호 설명을 실제 입력토크·배율·유효토크 부호로 구분(입력토크 음수/배율 음수/둘 다 음수 이중 반전/입력 0·배율 0% 원인별 무부하), 전 단수 하중 0N이면 최대 하중 단수와 해당 상대회전수 — 표시(현재 상대회전수 실제값 유지, 요약 숏 피니언 최대 단수·히트맵 최대 사용률·수명 문구 무부하 정리). 스러스트 수식·헬릭스·후진 보정계수·마찰요소 계산·7단 제원·4단 P2/P3 불변, 기존 회귀시험 유지+부호 구분·무부하 — 회귀 추가. JSON v8 유지. 다음 V4.0","2026-12-20 V4.0: 자동 검증 오류만 수정(신규 기능·UI 추가 없음). 후진 보정계수를 바꿔도 기준 시트 자동 검증이 잘못 FAIL 나던 문제 수정 — A7 전용 검증·공통 검증·CSV 검증의 시트 대조 구간에서 revCoef를 기본값 0.60036으로 임시 복원하고 검증 종료 후 사용자 입력값을 정확히 복원(try/finally). 실제 하중 계산과 CSV 실제값은 사용자 입력 계수 유지. 보정계수 0·0.60036·1 회귀 추가(실제 후진 ΣFs 사용자 계수 비례·시트 대조 일정·복원값 일치). 버전 문자열 하드코딩으로 거짓 FAIL 나던 JSON 구조 검증 2건도 형식 검사로 정리. 스러스트 계산식·헬릭스 방향·마찰요소 계산·7단 설계 제원·4단 P2/P3 불변. JSON v8 유지. 다음 V4.1","2026-12-20 V4.1: 핸드오프 HTML 반복 저장 중복만 수정(신규 기능·UI·계산식·설계 제원 변경 없음). downloadHandoff()가 복제 DOM에서 실행 시 재생성되는 동적 요소를 정리하고 저장 — .gl-wrap·WebGL canvas·.tab-tools·.mode-banner·자동 ? 버튼(.help-btn.help-mini)+data-help-done·#inputError·상세 단수 버튼 제거, 탭 스크립트 래퍼(.mode-scope[data-scope=cst]·반력/응력/마이크로 section.card) unwrap. three.js는 script#three-lib 한 부만 유지(핸드오프본 인라인 1회), 입력 제원 속성과 핸드오프 JSON 보존. 동적 표·SVG 그래픽은 렌더 시 innerHTML로 교체돼 쌓이지 않으므로 유지(지우면 늦게 렌더되는 패널이 빈 화면이 될 수 있다). 저장→오프라인 재실행 반복 검증: 파일 용량 일정·3D 캔버스 1개·오프라인 ISO 3D 동작. JSON v8 유지. 다음 V4.2","2026-12-20 V4.2: V4.1 검증 오류 3건만 수정(신규 기능·UI·계산식·설계 제원 변경 없음). (1) three.js를 실행 태그 script#three-lib에 인라인 1부만 포함(외부 assets 참조 제거)해 단독 파일 오프라인 ISO 3D 실행과 핸드오프 3회 재저장 시 three-lib 1개·canvas 1개·용량 일정 검증. (2) 저장 후 재실행 시 변경한 단수별 입력토크·토크 배율·후진 보정계수를 첫 렌더 전에 계산 모델 a7.tin·a7.torqueScale·a7.revCoef에 복원(저장 DOM 입력 우선, 없으면 핸드오프 JSON current_inputs tin_Nm·rev_coef·torque_scale). (3) 4단 외접기어 CSV에서 배치조건 판정과 강도 판정(만족/미달/계산 불가)·종합 판정 분리 표기(통합 후보 포함). 4단 기어비·잇수·축간거리 미확정 유지, 7단 설계·스러스트 계산식 불변. JSON v8 유지. 다음 V4.3","2026-12-20 V4.3: V4.2 추가 검증에서 발견된 4단 컨셉 설계 저장 오류만 수정(신규 기능·UI·계산식·설계 제원 변경 없음). (1) 핸드오프 재실행 시 4단 컨셉 설계 입력값 전체를 첫 렌더 전에 계산 모델 v24에 복원 — 저장 DOM 입력(data-v24/data-v25·텍스트·상태·참고복사·시나리오·차속·탐색 모드) 우선, DOM에 없는 항목(현재 외접 잇수·축간거리 오버라이드·가중치 등)과 출처·A/B/C는 핸드오프 JSON concept_design_4speed 스냅샷으로 복원. 이전에는 표시 입력칸만 남고 첫 렌더가 기본값으로 덮어써 차량 질량·외접 모듈 등이 계산·CSV·JSON에서 기본값으로 돌아갔다. (2) 저장본에 남는 data-v24-bound·data-v25-bound가 이벤트 재연결을 차단하던 문제 수정 — 저장 시 복제 DOM에서 제거하고, 재실행 시 바인딩 여부는 JS 플래그로 판정해 구버전 저장본에서도 컨셉 입력 변경이 다시 연결된다. (3) 회귀: 저장본에서 차량 질량 1999kg·외접기어 mn1 2.4 변경 시 화면·계산·CSV·JSON 일치, 기존 예시 잇수(20/60/72/24/72·β1 20°) 기준 축간거리 A=102.16mm·B=168.57mm. 4단 기어비·잇수·축간거리 미확정 유지, 기존 계산식과 7단 설계 불변. JSON v8 유지. 다음 V4.4","2026-12-20 V4.4: V4.3 저장본 재실행 검증에서 발견된 4단 잇수 초기화 오류만 수정(신규 기능·UI·계산식·설계 제원 변경 없음). (1) 최초 updateHandoff() 실행 전에 기존 핸드오프 JSON을 보존(hoSavedData)하고 모든 입력 복원(A7 토크·4단 잇수·컨셉 설계·외접 잇수) 완료 후에만 갱신 — 이전에는 컨셉 모델 초기화 전에 JSON을 덮어써 concept_design_4speed가 null이 되고 뒤이어 실행되는 컨셉 복원이 덮어쓴 JSON을 읽었다. (2) 4단 유성기어 S1/R1/S2/R2 잇수를 첫 렌더 전에 계산 모델 cst에 복원(핸드오프 JSON modes.custom4.teeth 우선 — 슬라이더 범위 밖 잇수는 DOM 값이 잘리므로, 없으면 저장 DOM 슬라이더), 외접기어 curZp/curZm/curZt/curZo/curZd는 보존한 concept_design_4speed 스냅샷으로 복원. (3) 회귀: 시험값 S1=34T·R1=102T·외접기어 22/60/70/24/72T 저장 후 재실행 시 1단 기어비 4.000·P3 총감속비 9.5455가 화면·CSV·JSON에 유지(시험값은 설계 확정값 아님). 기존 계산식과 7단 설계 불변. JSON v8 유지. 다음 V4.5","2026-12-20 V4.5: A7TR1H 기어별 치폭(제원표 TOOTH WIDTH: FRONT 선15.7·피니언17.8·링19.9, MID 선20.4·안쪽19.8·바깥19.8·링22.8, REAR 싱글선14.6·롱15+35·링28·더블선35.3·숏33.2mm)을 a7.spec.*.face 제원 데이터로 넣고 ISO 3D 깊이에 기어별 반영(롱 전체 50mm). 공통 20mm 애니메이션 깊이 폐기, 강도 공통 b는 강도 전용 분리. 4단은 adv.gstr.set1/set2.face(null=미확정) 구조만 준비. 계산식·7단 검증값 변경 없음. 다음 V4.6","2026-12-20 V4.6: 인접 유성기어 세트 간격 슬라이드(상단, 0~320, 기본 0=실제 제원 배치) — ISO 3D에서 심슨·레펠레티에·4단·A7 인접 세트 축방향 벌어짐 조절, 연결축 자동 연장·카메라 비율 유지. 표시 전용, 계산식·제원·검증값 불변. 다음 V4.7","2026-12-20 V4.8: A7TR1H 애니메이션 제원표 보완 — 잇수·치폭 유지, bevel 치폭 증가(약 1.02mm) 보정으로 생성 형상 z 길이=치폭, 표시 기준 PCD와 하중 작용 PCD 분리, 12종 OUT DIA·WHOLE DEPTH 치형 반영, 실제 헬릭스각·제원표 좌우 방향 3D 비틀림 반영(MID 표시 방향은 스러스트 규약과 반대라 계산식 불변·검토 필요 명시), 롱 15/35는 맞물림 구간 표시·전체 길이 미확정. 12종 생성 형상 실측 검증 추가. 스러스트·토크 계산식·4단 설계 불변. JSON v8 유지. 다음 V4.9",
     "2026-12-20 V4.7: 세트 간격 슬라이드를 상단에서 현재 모드 애니메이션(.stage) 바로 아래로 이동만(단일 노드, 모드 전환 시 placeSetGap() 이동). 범위·기본값·계산식·제원 불변. 다음 V4.8","2026-12-20 V4.9: A7TR1H 원본 설계자료 정합 — 2D/3D 설계 축간거리(FRONT 47.2·MID 41.6/29.8/49.0·REAR 47.4/37.7/59.9mm, A7_CENTER) 배치와 기준/작용 PCD 구분·위상·간섭 재검증, MID 헬릭스 기준 S2 RH 통일로 추력 P/N 원본 일치(D1 선 P/링 N·D3 선 N/링 P, F1~F5·베어링 하중 불변), MAIN 0 사이드밴드 –(MID D3·D5, REAR D3), 단면 배치 W·T1~T12·N1~N11·BB1 전수 검증, 전위량(x=전위량/mn)·기초원·치폭·외경·헬릭스·롱 15/35 대조. 불일치(MID 링 OUT DIA 126.30/126.10·MID 캡쳐 중심거리 41.575 등·REAR 롱-링 전위 역산 차이 0.128)는 경고로 남기고 임의 확정 안 함. 기어비·회전수·반력토크·4단 P2/P3 불변. JSON v8 유지. 다음 V5.0","2026-12-20 V5.0: V4.9 독립 실행 검증 지적 4건만 수정 — (1) a7HandList() 순서(S1·PF·R1·S2·Pin·Pout·R2·S3·S4·Short·Long·R34) 기준 헬릭스 자동검증 기대값을 LH,RH,RH,RH,LH,RH,RH,RH,LH,RH,LH,LH로 정정(Short RH·Long LH·R34 LH, 실제 계산값·추력·헬릭스 방향 불변, A7_GEAR_SPEC 순서 기대값은 별도 유지). (2) A7_BEAR_ROWS W 와셔를 BB1 뒤에서 입력측 T1 앞으로 이동하고 배치 순서 N1→N2→W→T1→…→BB1 전체를 자동검증. (3) 전위량·기초원은 2D/3D 치형 생성에 직접 미사용인 표시·대조 전용값으로 구분 — 생성 입력은 OUT DIA(이끝)·WHOLE DEPTH(뿌리)·치폭·헬릭스각/방향·설계 축간거리, 전위 효과는 OUT DIA·축간거리에 간접 반영, 치면은 기초원 인벌류트가 아닌 사다리꼴 근사임을 기하 패널 표 머리·힌트·검증 상태와 자동검증에 명시. (4) 오더 -0.000을 0.000으로 정리(fmt 공통 정규화+CSV 오더 동일 적용). 축간거리·기어비·4단 P2/P3 불변. JSON v8 유지. 다음 V5.1"],
       no_repeat_rules:["라이브러리 중복 금지: three.js는 script#three-lib 한 부만 둔다. 핸드오프 JSON·파일 구조 설명에 라이브러리 본문이나 data URI를 넣지 말고 '인라인되었다'는 문장만 남긴다. 다운로드 시 중복 사본을 제거한다", "접선력 기준 통일: 반력·응력·마이크로지오메트리는 제원(mn·z·β·αn·x)에서 산출한 작동 피치원 dw 기준 같은 Ft를 공유한다. 기준 피치반경은 명시적 덮어쓰기 모드에서만 쓰고 제원 연동값과의 차이율을 표시한다", "mn·αn 평균 계산 금지: 맞물림 쌍 단위 동기화(①② 피니언·드라이브·드리븐 공통, ③ 아웃풋·디프 공통)가 원칙이고, 어긋난 상태는 평균 근사가 아니라 부적합(맞물림 성립 안 함) 경고로 처리한다. β 공통량만 평균 βm 근사를 허용하고 명시한다", "도식 픽셀 비율을 계산에 쓰지 않기: 2D 구성도 반경·상한·라벨 위치는 표시 전용이다. 힘·응력 계산 반경은 실제 치제원 피치원/작동 피치원에서만 구한다", "조립 조건 표시: 피니언 개수를 바꾸거나 잇수를 바꾸면 (선+링) 합 ÷ 개수 등간격 성립 여부와 실제 간격·편차를 표시한다. 더블·라비뇨·레펠레티에 뒤 세트는 위상 조건이 함께 걸리므로 단순 합산으로 판정하지 않는다", "피니언 속도 정의 분리: 작동표·범례는 절대 각속도, 계산시트 표 4는 캐리어 상대 자전속도라고 라벨과 핸드오프에 명시한다. 니들베어링 상대속도는 상대 자전속도를 쓴다", "목표 대비 편차 표시: 전륜 감속비 기본값(3.00/1.20/3.00)은 임의로 바꾸지 말고 메인 총합 목표 약 4.32·P3 총합 목표 약 10.65 대비 편차를 칩으로 표시한다", "간략 모델 명시: 후륜 합류 유성기어 요소 배정이 정해지기 전에는 결과 영역에 '간략 모델' 표시를 유지하고 임의 배정하지 않는다", "자동 검산: 다운로드 시 Willis 잔차·작동표/솔버 일치·동력 평형·잇수 기하·조립 조건·접선력 기준 차이·라이브러리 중복을 검사해 결과를 핸드오프 JSON self_check와 상태 메시지에 남긴다", "입력 보존: 브라우저 자동 저장에 의존하지 않는다. 보존은 핸드오프 HTML 다운로드와 설계안 JSON 저장/불러오기, 초기화는 기본값 리셋 버튼으로 한다", "레버 선도 스케일 고정: 현재 단수 속도 min/max 자동 스케일링 금지(4단 등에서 축이 바뀌던 버그). 0선은 화면 중앙 고정, 범위는 현재 잇수 전 단수(후진 포함) 최대 절대값을 덮는 대칭 범위(최소 ±1.6)로 단수 전환 시 불변, 잇수 변경 시에만 재계산한다. 단수표 밖 자유 조합 초과 시에는 축 확장 대신 경계 클램프+속 빈 점", "피니언 위상 조건식: 복합 세트 배치각을 등간격으로 고정하지 말 것. 더블 (Zr-Zs)x, 라비뇨 (Zs+Zr)x+Zpl/2와 (Zs+Zl)x, 레펠레티에 뒤 (Zlarge+Zring)x+Zlong/2와 (Zlarge+Zsmall)x가 모두 정수여야 치-홈이 맞는다(x=배치각/2pi, resync* 기준 위상과 한 쌍). compoundPhi0로 등간격 근처에서 풀고, 해가 없으면 잇수·개수 조합이 조립 불가한 것이므로 조용히 겹쳐 그리지 말고 위상 오차를 경고로 표시한다", "피니언 간섭 검사: 개수·잇수를 바꾸면 맞물림 쌍을 제외한 전 피니언 쌍의 팁원 여유(0.85모듈 이끝, 모듈 단위)를 판정해 표시한다. 같은 궤도 인접 쌍만 보면 긴/짧은·안/바깥 교차 간섭을 놓친다", "전 단수 검증 유지: 솔버·작동표·토크 식을 고치면 verifyAll(Willis 잔차·기어비 공식 오차·노드 토크/동력 평형 잔차)이 전 모드 전 단수에서 통과하는지 확인한다. 현재 단수만 검산하지 말 것", "자유 요소 과속 표시: 자유 요소(입력·고정·출력이 아닌 요소) 속도가 입력 2.0배를 넘으면 범례 칩과 검증 패널에 표시한다. 출력 요소 속도와 피니언 절대속도는 이 경고 대상이 아니다", "손실 모델 기준: 전체 효율 계수 하나로 뭉개지 말 것. 맞물림 손실은 캐리어 기준 상대동력에 메시당 μ를 곱해 세트별로 합산하고(선·링 메시 상대동력 크기가 같아 2·μ·|상대동력|), 내부 순환동력(X 노드, 2단 1.139)이 입력보다 클 수 있음을 표시한다. 직결에서 상대동력 0이라 η=100%로 나오는 것은 맞물림 손실만 본 간이 모델임을 명시한다", "상세 패널 기본 접힘: 세세한 입력·표·그래프는 선택사항으로 접힌 본문 안에 두고, 펼치기 전에는 제목+한 줄 요약만 보이게 한다(효율·성능맵·과도응답 포함 전 상세 패널 공통). 요약 수치는 현재 입력으로 실시간 갱신한다", "탭 구조 유지: 세세한 패널은 메인에 쌓지 말고 상세 분석 탭(#tabDetail)에 넣는다. 메인은 애니메이션·구조도·레버 선도·기어비 요약 중심. 단수 바는 메인(오버레이+틀고정)과 상세(스티키 복제본, 원래 버튼 클릭 위임) 양쪽에서 접근 가능해야 하고, 탭 전환으로 입력값·단수가 초기화되면 안 된다. 주의: 원래 modeCst는 cHybrid·계산시트까지 감싸고 계산시트 뒤 닫는 태그에서 끝났다 — 탭 경계를 옮길 때는 닫는 태그 개수를 HTML 파서로 확인해 효율·성능맵·과도응답·검증 패널이 tabDetail 안에 있는지 검증할 것", "버전 규칙: 업데이트할 때마다 버전을 0.1씩 올린다. 이번 V2.1(2026-12-19), 다음 업데이트는 V2.2. 상단 제목 옆과 핸드오프 version/version_date에 함께 기록한다", "회생 평형 부호 유지: Pout=Pin-Ploss로 고정하고 dir 부호로 손실을 뒤집지 말 것. 회생에서는 |Pout|=|Pin|+Ploss이며 -30.9582kW가 나오면 회귀 실패다","planetPhi0 직접 계산 유지: 명목 위치에서 0.5씩 탐색하는 방식으로 되돌리지 말 것(24/60/18T·5개 전부 0도 오류). offset=Zp/2-1 정수해 직접 계산이 기준이며 검증 패널 기준 각도로 회귀 검사한다", "compoundPhi0 전체 후보 유지: 고정 탐색 범위(+-0.07회전)로 되돌리지 말 것. 정수 합동조건 후보 전체에서 우선순위(위상>간섭 없음>최소 간극 최대>편차 최소)로 배정하고, 수학적 해 없음과 탐색 실패를 구분해 표시한다", "간섭 판정 실제 좌표 기준: 피니언 개수 고정식(4개 기준 sqrt2 등)으로 판정하지 말 것. 실제 배치각·피니언 중심 좌표로 비치합 쌍 전체를 검사하고 최소 간극 쌍 번호와 모듈/mm를 함께 표시한다", "모터 허용토크 절댓값 기준: rpm<=0이면 최대토크로 처리하는 방식으로 되돌리지 말 것. |omega|로 정출력 구간을 계산하고 P=T·omega 부호로 구동/회생 사분면을 구분한다", "추가 손실 기본 꺼짐: 효율 확장 손실(외접/내접/베어링/교반/드래그/최종감속기/모터)은 기본 비활성으로 기존 상대동력 모델 결과를 재현해야 한다. 켜면 입력=출력+총손실 평형을 유지한다", "잇수 최적화 구조 고정: S1=C1, R1=캐리어2=X, X=C2/B1, S2=B2, 캐리어1=R2=출력 연결을 바꾸지 말 것. 독립 변수는 k1·k2 두 개이며 i2=1+(i1-1)(1-i4) 제약을 사용자에게 표시한다","A7TR1H 기준값 유지: 잇수 FRONT 50/17/82(6개)·MID 34/18/19/82(4쌍)·REAR 50/23/34/22/94(4쌍), 연결 S1 고정·R1 입력·C1=S2·C2=S3·R34 출력, 작동표 D1 UD/C+7L/B부터 D7 OD/C+7L/B까지 임의 변경 금지. REAR 롱 피니언 23T(홀수)라 조립 위상식은 (Zs3+Zr34)x+(Zlong−1)/2 정수 조건을 쓰고 짝수 롱 피니언용 +Zlong/2 식으로 판정하지 말 것. 베어링 힘은 가속 조건 단수별 토크 기준(D2는 529.74Nm, 629.74는 최대토크 열)이며 스러스트 머리말 100Nm 표기를 그대로 적용하지 말 것","탭 내용은 현재 모드 전용: 상세/부품/최적화/검증 탭에 다른 변속기(4속) 패널을 그대로 보여주지 말 것. A7은 A7 전용 패널, 4속은 기존 패널, 그 외 모드는 메인만 지원 안내만 표시하고 각 탭 상단에 현재 모드명을 표시한다","헬릭스-축력 단일 출처: A7 축력은 MeshForce(Fa=sh·Ft·tanβ, a7AxialSign)만 쓴다. fa=ft·tanβ처럼 hand를 빼먹은 식을 다시 만들지 말 것. 세트 hand 반전 시 그 세트 F만 반전·절댓값 유지가 회귀 기준(F1 +3306→−3306N)","동력 부호 규약: Pin=Tin·ωin, Ploss≥0, Pout=Pin−Ploss 전 모델 공통(PowerBalance). lossKw=loss·pinKw처럼 음의 손실을 만들지 말 것. 사분면은 토크·rpm 부호로 판정","최적화 피니언 RPM: 1단/4단 근사식 금지. GearKinematics.cst 전 단수에서 np_rel=−(Zs/Zp)(nS−nC) 최대값+발생 단수를 쓴다(기본 7046rpm 4단, 허용 6000 탈락)","최적화 강도: 후보 모듈을 candidateSpec에 넣어 평가하고 전역 gstr.mn을 후보 평가에 쓰지 말 것. 적용/복원은 잇수·모듈·피니언수·치폭 함께","adv 이벤트 분리: .adv-input/.adv-check/.adv-select는 반드시 [data-adv] 선택자로 붙인다. A7 입력(data-a7hand 등)에 advSet(undefined)가 닿으면 split 오류가 난다","헬릭스 8조합은 참고용 근사: 시트 계수 행렬 재사용이라 지지 경로·접촉 검증 전 최종 권장 확정 금지. 축방향 평형 모드 B는 제원 부족 시 NOT TESTED 유지, 자기검증 PASS 금지","외경은 GearGeometry만: outer=m(Zr+2)+2rim처럼 β를 빼먹지 말 것. Douter=df+2trim, df=mnZr/cosβ+2.5mn (44/43/130·2.5·20°·rim5=362.108mm, 340 허용 탈락이 회귀 기준)","내접 접촉 d1=피니언: 선기어 ds를 내접에 쓰면 σH 8.97% 과소(416.815 vs 454.214MPa). 외접 d1=선, u 정의와 (u±1)/u를 함께 유지","해석 토크 단일 출처 loadBasis(): 최적화·부품·베어링·마찰·CSV가 같은 기준을 쓰고 결과 상단에 표시. 기준이 다르면 SF가 다른 게 정상이며 최대 설계 vs 현재 운전을 병기","JSON V4 전 항목: a7Tab.target·모드/단수·지지 설정·운전빈도·헬릭스 설정·후보 A/B/C 누락 금지. Round-trip(5.21 저장→4.50→복원)이 회귀 기준, 구버전 V1~V3 병합 호환 유지","하우징 반력 명칭 구분: 부호합은 '스러스트 계수 기반 부호합 지표'일 뿐 실제 하우징 반력이 아니다. 실제값은 하우징 직접 지지면 반력 합이며 국부 하중을 함께 본다. 지지 연결 기본값은 예시 모델이라 검증 완료 표시 전에는 실차 경로로 확정 금지","단방향 접촉 인장 금지: AxialEquilibrium은 Fj=max(0,k·p+Fpre)만 허용하고 구속 부족·특이행렬이면 해를 만들지 않는다. 예시 모델 결과를 실차 해석으로 표시하지 말 것","헬릭스 각도 최적화는 참고용: 지지 미검증 시 하우징 목적 비활성, 각도 변경 시 기하·강도·물림률 재계산, Mode2는 mn 재계산. 최종 권장 확정 금지","4단 컨셉 설계가 최우선: 7단은 설계 완료 레퍼런스이며 4단 탐색/적용/복원이 7단 상태(a7/a7Tab)를 바꾸면 안 된다. 7단 토크 분배·스러스트 계수·지지 구조·후진 계수·단수별 하중을 4단에 복사 금지, 선택 항목만 출처와 함께 초기 탐색 범위로 복사","4단 현재값은 예시/회귀 기준: 38/102·42/114·목표 기어비·모듈·P2/P3·FDR·피니언 개수를 확정값으로 고정 금지. 변수마다 확정/탐색/참고/미정과 출처 표시, 미정은 0·임의 PASS 금지","탐색 스냅샷 전체 의존 입력: adv.load/geom 등 하나라도 바뀌면 탐색 취소+이전 결과 적용 차단 (hfStar 1.25→1.40 외경 362.108→362.858 무효화가 회귀 기준)","B1 단수별 반력: 전체 최대토크×k1 금지. 단수별 실제 토크×반력계수, 안전율 1회, P3 토크 합산 금지 (1단200/2단450·k1=102/38·SF1.5 → 805.263Nm)","베어링 운전점 재계산: 합성하중 토크비 확대 금지. Ft/Fa는 토크, 원심력은 m·Rc·ω² (rpm 2배→4배, 무토크 회전 유지, 정지 정하중 분리)","동력 흐름 상태 구분: 중립을 1단으로 대체 금지. K0 개방/P3 단독/중립/타이업/0rpm 구분, 해 미정 이유 표시. 회생은 상류 90kW·η90%→하류 100kW·손실 10kW 방향 유지","P2/P3 과속 기계 판정: 상시 연결 모터는 토크 0이어도 회전 제한 유지, 가능 단수 중에서만 구동력 선택, 전 단수 제한 시 도달 불가·FAIL (i1 3.7/i4 0.73/gp2.2/G3.4/180km/h/P2 3000rpm 재현)","후진 K0 OPEN: 1단 역구동에서 엔진 음의 rpm·토크 금지, 엔진 전달토크 0·P2/P3 역회전만","피크·SOC 시간적분: 피크 허용시간 종료 후 연속 정격 제한, SOC=SOCinit−∫Pbatt dt/Eusable, 간이 열모델 명시","변수 상태 연동: 확정만 고정, 참고/미정 목표 기어비는 오차 점수 제외, 축간거리 미정은 자동산출·일부 고정 혼합 허용, 미정 0·임의 PASS 금지","외접 공유기어 ZM 소거: iP3_total=(ZT·ZD)/(ZP·ZO), ZM 변경 시 iP3·트랜스퍼·FDR·축간거리 변화·총감속 유지가 회귀 기준. ZP/ZT 동일 치형, ZT/ZO 다른 모듈 허용","패키징 간섭 XY+Z 동시: 축방향 분리 부품은 XY 겹침만으로 간섭 판정 금지, 정상 치합쌍은 치합 조건 별도 검증","고정축 탐색 누락 금지: 메인·디프 좌표 고정에서도 정밀 5° 주변+국부 1°(교점 가지 반전) 탐색을 적용한다. 격자만 돌리고 유효 후보 없음을 단정하지 말 것","허용오차 하한 금지: 축간거리 허용오차에 0.5mm 같은 임의 하한을 두지 말고 사용자 설정값을 표·치합·위반량에 그대로 쓴다","통합 후보 적용·복원 완전성: 잇수·모듈·헬릭스각·축간거리·배치 좌표·거리 오버라이드·유성 외경 입력까지 캡처/반영/복원한다. 일부만 반영하고 적용 완료로 표시하지 말 것","유성 외경 후보 연동: 패키징 유성기어 외경은 고정 입력값이 아니라 후보별 실제 계산 외경(mech.outer)을 쓰고, 명시 입력은 0=자동/양수=명시로 구분한다","동일 후보 변형 비교: 모듈·헬릭스 조합은 후보마다 돌아가며 하나씩 배정하지 말고 동일 잇수 후보에 전 조합을 비교한다","하중 전달 경로 단면 그림 유지: 입력→FRONT→MID→REAR→출력 축방향 단면 배치 위에 베어링 위치 기호와 발생 기어→부품→베어링→하우징 경로 화살표·점선·범례·? 설명을 그린다. 추상 박스 나열이나 라벨 겹침 배치로 되돌리지 말 것","애니메이션 실제 제원 비율 유지: 2D/ISO 3D 기본 표시는 세트별 d=mn·Z/cosβ(작용 피치원/작용 중심거리 입력 우선)·치폭 b 3D 깊이·림 제원 비율의 공통 축척으로 그린다. 링 반경 고정·공통 모듈 통일로 되돌리지 말 것(7단 R1 115.6/R2 129.1mm가 달라 보여야 함). 표준 관계 불일치이고 실제 중심거리 제원이 없으면 절충 배치 칩+? 팝업을 명시하고, 표시 비율을 계산에 쓰지 않는다","그림 스타일 토큰 유지: 새 그림·그래프를 추가할 때는 V3.1 공통 스타일 토큰(도면판 --fig-plate-bg 격자·프레임, 선 위계 --fig-w-hair/axis/data/emph, 의미색 --fig-pos/neg/ok/bad/warn, 라벨 헤일로 --fig-halo, 축 --fig-axis·격자 --fig-gridline)을 써서 기존 그림과 같은 스타일로 그린다. 검은 기본선·임의 hex 색·제각각인 라벨 크기로 새 그림을 만들지 말 것","피니언 힘 벡터 패널 유지: 기어는 원이 아니라 실제 잇수만큼 이빨을 그리고 대표/현재 단수 캐리어 기준 상대속도로 회전시켜 회전 방향을 보여준다(회전 화살표 금지, 후진은 전부 반전, 이빨 위상은 맞물림 이-홈 맞춤). 기본은 합력 Σ만 크게 표시하고 맞물림점 Ft/Fr/Fa(⊙/⊗)·Fh/Fv 성분·투영 점선·캐리어 삼각형은 토글로 켠다(기본 끔). 합력 각도는 화면 좌표 임의 배치가 아니라 ΣFh/ΣFv 성분(vecI/vecO/vecS/vecL, y=위쪽+)으로 정한다(MID 3·7·후진 ΣFo 북북서, RR 5·6·7 ΣFL 위쪽-왼쪽이 회귀 기준). 힘 0은 회색 점선+0N, 비활성 기어는 점선, 현재 단수 그룹 강조는 FR·MID·RR 모두 적용한다","직결 패널 정지 표시 금지: D3 MID·RR, D5 MID처럼 상대속도가 0인 직결 패널은 기어를 임의로 돌리지 말고(맞물림 위상이 깨진다) 부제에 직결·상대 회전 없음을 명시하고 캐리어 속도 마커(점선 원+점)로 통째 회전을 보여준다","고정 바에 backdrop-filter 금지: 애니메이션이 도는 그림 위의 fixed/sticky 단수 바에 블러를 쓰면 안드로이드 웹뷰에서 간헐적으로 사라져 보인다. 불투명 배경(var(--panel))을 쓰고, 스크롤 주체는 페이지 내부 .wrap 하나로 유지할 것(body 100dvh+overflow hidden, .wrap overflow-y auto — V3.5. 셸 바깥 스크롤로 되돌리면 실기기에서 고정 바가 문서 상단에 붙어 사라진다). .wrap 조상에 transform·filter를 넣지 말 것","숨은 애니메이션 렌더 금지: 메인 탭이 숨으면 메인 스텝·3D 렌더를 멈추고, 벡터 패널은 화면 밖에서 IntersectionObserver로 일시정지한다. 매 프레임 전체 DOM querySelectorAll 금지(캐시+isConnected 확인), 재개 시 각도 점프 금지(dt 상한·누적 시간)","A7 축력 부호 규약(V3.6): ⊙/P/→ 출력측 +, ⊗/N/← 입력측 −, 무부하 —. 표시 수식↔계산 계수 파싱 대조 필수, D7 T3 +F3 예외 유지. 롱 피니언 −faD+faS+faR=0, MID 기준 기어 Pin, 입력토크 편집 노드·커서 보존+소수점 중간 상태(461.) 확정 변환 금지·재렌더 change 무시(V3.7), 음수 배율 마찰 용량 절댓값·배율 변경 계산시트 P/N 동기화·0% 무부하 undefined 금지, 후진 계수 0.60036 힘 재현용·동력/마찰 미적용 검토 필요 표시 유지","후진 토크 부호·무부하 표시(V3.9): 후진 부호 설명은 입력토크 자체 음수와 토크 배율 음수를 구분해 실제 입력토크·배율·유효토크 부호로 만들고(둘 다 음수면 이중 반전으로 유효토크 음수, 입력 0·배율 0%는 원인별 무부하), 유효토크 양수를 무조건 배율 음수 탓으로 적지 말 것. 전 단수 하중 0N이면 최대 하중 단수와 해당 상대회전수는 —(a7MaxRelRpmText), 현재 상대회전수는 실제값 유지 — 최대 단수가 D1로 남아 그 rpm을 보여주면 회귀 실패","기준 시트 검증 격리(V4.0): 시트 대조 구간에서는 잇수·제원·토크·배율·피니언 수와 함께 revCoef도 기본값 0.60036(A7_REV_COEF_DEF)으로 임시 복원하고 finally에서 사용자 입력값을 정확히 복원한다. 사용자 보정계수가 시트 대조에 섞이면 후진 ΣFs 대조가 거짓 FAIL — 계수 0·0.60036·1에서 시트 대조 PASS·실제 하중 사용자 계수 비례·복원값 일치가 회귀 기준이며 A7 전용·공통·CSV 검증 모두 동일하게 적용한다. 실제 하중·CSV 실제값은 사용자 계수를 유지하고, 검증이 사용자 상태를 바꾸면 회귀 실패다","핸드오프 저장 정리(V4.1): downloadHandoff()는 복제 DOM에서 .gl-wrap·canvas·.tab-tools·.mode-banner·.help-btn.help-mini(+data-help-done)·#inputError·#detailGears 버튼을 제거하고 .mode-scope[data-scope=cst]와 반력/응력/마이크로 동적 section.card 래퍼를 unwrap한 뒤 저장한다. 이 요소들은 실행 시 재생성되므로 남기면 저장 횟수만큼 쌓인다(canvas·탭 도구·배너·래퍼·? 버튼). three.js는 script#three-lib 한 부만, 입력 제원·핸드오프 JSON은 보존. 동적 표·SVG는 innerHTML 교체라 쌓이지 않으니 지우지 말 것(늦게 렌더되는 패널이 빈 화면이 된다). 회귀 기준: 저장→오프라인 재실행 3회 반복해도 용량 일정·canvas 1개·three-lib 1개·오프라인 3D 동작","저장본 복원·three 인라인·CSV 판정 구분(V4.2): three.js는 실행 태그 script#three-lib에 인라인 1부만 두고 외부 파일 참조로 되돌리지 말 것(단독 파일 오프라인 3D·핸드오프 3회 재저장 시 1부 유지가 회귀 기준). 저장 후 재실행 시 단수별 입력토크·토크 배율·후진 보정계수는 표시 입력칸만이 아니라 계산 모델 a7.tin·a7.torqueScale·a7.revCoef에 첫 렌더 전에 복원할 것(저장 DOM 우선, 핸드오프 JSON current_inputs 보조). 4단 외접기어 CSV는 배치조건 판정과 강도 판정(만족/미달/계산 불가)을 합쳐 필수조건 만족으로 뭉개지 말고 종합 판정과 함께 분리 표기할 것","4단 컨셉 설계 저장본 복원·이벤트 재연결(V4.3): 핸드오프 재실행 시 컨셉 입력은 표시 입력칸만이 아니라 계산 모델 v24(inp 전체·status·refCopy·scenario·sourceMode·chartSpeed·A/B/C)에 첫 렌더 전에 복원할 것 — 저장 DOM 입력 우선, DOM에 없는 항목은 핸드오프 JSON concept_design_4speed로 채운다. data-v24-bound·data-v25-bound는 저장 시 복제 DOM에서 제거하고 바인딩 판정은 JS 플래그(v24BoundDone/v25BoundDone)로 할 것(저장된 속성으로 재연결을 막으면 구버전 저장본에서 입력 변경이 죽는다). 회귀 기준: 저장본에서 질량 1999kg·mn1 2.4 변경 시 화면·계산·CSV·JSON 일치, 예시 잇수 기준 A=102.16·B=168.57mm","4단 잇수 저장본 복원·핸드오프 보존(V4.4): 최초 updateHandoff() 전에 기존 핸드오프 JSON을 보존(hoSavedData)하고 모든 입력 복원 완료(hoRestoreDone) 후에만 갱신할 것 — 컨셉 모델 초기화 전에 갱신하면 concept_design_4speed가 null로 덮어써져 외접 잇수 curZp/curZm/curZt/curZo/curZd가 초기화된다. 4단 잇수 S1/R1/S2/R2는 첫 렌더 전에 cst에 복원(JSON modes.custom4.teeth 우선, 슬라이더 범위 밖 잇수는 DOM 값이 잘림). 회귀 기준: 시험값 S1=34·R1=102·외접 22/60/70/24/72T 저장→재실행 시 1단 4.000·P3 총감속비 9.5455 화면·CSV·JSON 유지(시험값 확정값 아님)","기어별 치폭(V4.5): A7 치폭 원본은 a7.spec.front/mid/rear.face(제원표 TOOTH WIDTH), ISO 3D 깊이는 기어마다 치폭×공통 축척. REAR 롱 15/35는 싱글선 맞물림 구간 15+주 구간 35로 해석 — 전체 길이는 미확정(V4.8)이라 도면 축방향 기준 확인 시 조정. 강도 공통 b(20mm)는 강도 전용이라 애니메이션과 섞지 말 것. 4단 adv.gstr.set1/set2.face null=미확정, 공통 b 예시 폴백, 결정 전 임의 값 금지","세트 간격 슬라이드(V4.6·위치 V4.7): setGapPx 기본 0=실제 제원 배치, ISO 3D 표시 전용 축방향 벌어짐. 심슨·레펠레티에·4단·A7 세트 z에만 더하고 계산·제원·2D에 섞지 말 것. 슬라이드는 현재 모드 애니메이션(.stage) 바로 아래, 단일 노드를 모드 전환 시 placeSetGap()으로 이동","A7 표시 형상(V4.8): 표시 피치원은 기준 PCD(mn·Z/cosβ)만 쓰고 작용 PCD(S1 70.4478·S2 54.4·S4 57.5571·S3 82.05479mm)는 a7ForceData 하중 계산 전용으로 분리할 것. 치형 이끝은 제원표 OUT DIA·뿌리는 WHOLE DEPTH(A7_GEAR_SPEC 12종), 3D 헬릭스는 제원표 기어별 방향(FRONT L/R/R·MID R/L/R/R·REAR R/L/L/L/R)으로 비틀되 스러스트 규약 hand(a7.spec.*.hand, MID Pin RH 기준)는 계산식과 함께 바꾸지 말 것(MID 표시와 규약 반대는 검토 필요 상태 유지). bevel은 depth=치폭−2·bevelThickness로 보정해 생성 형상 z 길이=치폭을 유지하고 exact 치형은 bevelSize만큼 단면을 안쪽으로 잡아 마루가 OUT DIA에 닿게 할 것. 롱 15/35는 맞물림 구간 치폭이라 전체 길이를 50mm로 확정하지 말 것(도면 축방향 기준 확인 전 미확정, 구간 색 구분 표시 유지)","A7 원본 정합(V4.9): 피니언 중심은 기준 PCD 합이 아니라 설계 축간거리 A7_CENTER(FRONT 47.2·MID 41.6/29.8/49.0·REAR 47.4/37.7/59.9mm)에 둔다(2D/3D·기하 패널 a 작용·a7ForceData 삼각형 단일 출처, 절충 배치로 되돌리지 말 것). 세트 hand 기준은 선기어(S1 LH·S2 RH·S4 LH)로 제원표 방향·P/N·⊙/⊗가 일치하고(D1 MID 선 P/링 N, D3 선 N/링 P), F2는 피니언측 Fa1 합이라 요소 총합 S2 −F2·R2 +F2다 — MID를 Pin 기준으로 되돌리면 P/N이 원본과 반대가 된다. F1~F5·스러스트 계수·베어링 하중은 이 통일로 바꾸지 말 것. MAIN 오더 0(MID D3·D5, REAR D3) 사이드밴드는 –. 단면 배치는 A7_BEAR_ROWS 단일 출처(W·T1~T12·N1~N11·BB1 25개). 전위량은 x·mn으로 읽고(x=전위량/mn, 링 부호 반대 규약), 기초원은 기준 PCD·cosαt. 불일치(MID 링 OUT DIA 126.30/126.10, MID 캡쳐 중심거리 41.575/29.775/49.025, REAR 롱-링 전위 역산 차이, 롱 전체 길이)는 원본 확인 전 임의 확정 금지"],
@@ -26430,37 +26495,45 @@ three/build/three.module.js:
     var box=document.getElementById("handoff-data");
     if(!box) return;
     try{
-      box.textContent=JSON.stringify(buildHandoff(),null,2)
+      const handoff=buildHandoff();
+      box.textContent=JSON.stringify(handoff,null,2)
         .replace(/data:[^"\s]{200,}/g,"[data URI 제거됨 — 라이브러리 중복 금지]")
         .replace(/<\//g,"<\\/");
-    }catch(err){ /* 핸드오프 갱신 실패가 시뮬레이터를 막지 않게 한다 */ }
+      return handoff.self_check;
+    }catch(err){ return null; }
   }
   function scheduleHandoff(ev){
-    if(ev?.target?.closest?.("#nvLab"))return;
-    if(ev?.target?.closest?.("#cxLab")){
-      clearTimeout(window.cxSaveTimer);
-      window.cxSaveTimer=setTimeout(updateHandoff,300);
-      return;
-    }
-    if(hoTimer) clearTimeout(hoTimer);
-    // Coalesce repeated selections until the spring has settled.
-    var selecting=ev?.target?.closest?.(".gear-overlay,.mode-seg,.tab-bar,.view-seg,#plans73,.homeNav");
-    hoTimer=setTimeout(function(){ flushHybridPaint(); updateHandoff(); renderVerify(); },selecting?700:250);
+    queueSave712();
+    const target=ev?.target;
+    if(target?.closest?.("#nvLab,#ask712,#handoffDownloadBtn"))return;
+    clearTimeout(hoTimer);
+    const selecting=target?.closest?.(".gear-overlay,.mode-seg,.tab-bar,.view-seg,#plans73,.homeNav");
+    hoTimer=setTimeout(function(){flushHybridPaint();visibleVerify712()},selecting?400:250);
+
+
+
+
+
+
+
+
+
   }
   document.addEventListener("input",scheduleHandoff,true);
   document.addEventListener("change",scheduleHandoff,true);
   document.addEventListener("click",scheduleHandoff,true);
-  updateHandoff();
-  renderVerify();
+
+
 
   function downloadHandoff(){
     if(window.cxFwd&&!window.cxFwd.permit())return;
     if(document.querySelector('[data-v24="veh.tireR"][aria-invalid="true"]')){
-      alert("컨셉 설계의 타이어 동반경을 mm로 확인한 후 저장하십시오.");return;
+      window.ask712("컨셉 설계의 타이어 동반경을 mm로 확인한 후 저장하십시오.","확인",true);return;
     }
     var status=document.getElementById("handoffStatus");
     function say(msg){ if(status) status.textContent=msg; }
-    updateHandoff();
+    const chk=updateHandoff();
+    if(!chk){say("검산 정보를 준비하지 못했습니다. 다시 시도하세요.");return}
     if(window.cxFwd){
       var actual=JSON.parse(document.getElementById("handoff-data").textContent).codex_fwd;
       var desired=window.cxFwd.pack();
@@ -26470,6 +26543,7 @@ three/build/three.module.js:
       }
     }
     var clone=document.documentElement.cloneNode(true);
+    clone.setAttribute("data-handoff712","");
     /* 입력 현재값을 속성에 반영 (outerHTML은 property를 담지 않음) */
     var src=document.querySelectorAll("input,textarea,select");
     var dst=clone.querySelectorAll("input,textarea,select");
@@ -26553,13 +26627,13 @@ three/build/three.module.js:
       var blob=new Blob([html],{type:"text/html;charset=utf-8"});
       var url=URL.createObjectURL(blob);
       var d=new Date(), pad=function(n){ return (n<10?"0":"")+n; };
-      var name="Codex_FWD_V7.11_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
+      var name="Codex_FWD_V7.12_Handoff_"+d.getFullYear()+pad(d.getMonth()+1)+
                pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+".html";
       var a=document.createElement("a");
       a.href=url; a.download=name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); },4000);
-      var chk=runSelfCheck();
+
       say("내려받았어요 · "+pad(d.getHours())+":"+pad(d.getMinutes())+
           " 기준 제원 포함 · 자동 검산 "+(chk.ok?"통과":"경고 "+chk.warnings.length+"건"));
     }
@@ -26590,9 +26664,9 @@ three/build/three.module.js:
   if(hoBtn) hoBtn.addEventListener("click",downloadHandoff);
 
   /* 기본값 리셋: 일곱 모드 잇수·조합, 운전 조건, 반력 설정(배치각 포함),
-     치제원, 마이크로지오메트리를 초기값으로 되돌린다. 입력값은 브라우저에
-     자동 저장하지 않으므로, 현재 제원을 남기려면 핸드오프 HTML을 내려받는다.
-     오조작 방지로 두 번 눌러야 실행된다. */
+     치제원과 마이크로지오메트리를 초기값으로 되돌린다. */
+
+
   function resetDefaults(){
     quick68Reset();$("q68name").value="";design68Message("");
     window.nvLabApp?.reset();
@@ -26684,24 +26758,27 @@ three/build/three.module.js:
   }
   var resetBtn=document.getElementById("resetDefaultsBtn");
   if(resetBtn){
-    var resetArmed=false, resetTimer=null;
-    resetBtn.addEventListener("click",function(){
-      if(!resetArmed){
-        resetArmed=true;
-        resetBtn.classList.add("armed");
-        resetBtn.innerHTML="정말 리셋할까요?<span>한 번 더 누르면 초기화</span>";
-        resetTimer=setTimeout(function(){
-          resetArmed=false;
-          resetBtn.classList.remove("armed");
-          resetBtn.innerHTML="기본값으로 리셋<span>모든 입력 초기화</span>";
-        },8000);
-        return;
-      }
-      clearTimeout(resetTimer);
-      resetArmed=false;
-      resetBtn.classList.remove("armed");
-      resetBtn.innerHTML="기본값으로 리셋<span>모든 입력 초기화</span>";
+    resetBtn.addEventListener("click",async function(){
+      if(!await window.ask712("모든 입력과 설계안을 기본값으로 되돌릴까요? 저장하지 않은 변경 사항은 사라집니다.","초기화"))return;
+      glCam={};setView3D(false);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
       resetDefaults();
+      scheduleHandoff();
       var st=$("handoffStatus");
       if(st) st.textContent="기본값으로 되돌렸어요";
     });
@@ -26744,7 +26821,7 @@ three/build/three.module.js:
   }
   function specSnapshot(){
     var mg=currentModeGear();
-    return {kind:"planetary-gear-spec",version:8,app_version:"V7.11",
+    return {kind:"planetary-gear-spec",version:8,app_version:"V7.12",
       exported_at:new Date().toISOString(),
       mode:mg.mode,gear:mg.gear,
       hyb:hyb,force:force,stress:stress,micro:micro,adv:adv,
@@ -29025,7 +29102,7 @@ three/build/three.module.js:
     .tiny,footer{font-size:11px}footer{margin-top:12px;border-top:1px solid #7894a4;padding-top:6px;color:#3c5467}
     ${note.length||name.length>25?'h1{font-size:19px;margin:5px 0}h2{margin:7px 0 3px}td,th{padding:3px 4px}.warn{font-size:11px;padding:2px 7px;margin-top:2px}p{margin:3px 0}footer{margin-top:6px}':''}
     @media print{main{zoom:${note.join('').length>210?0.85:0.95}}body,main{background:white;width:100%;min-height:0;padding:0;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}section,table,tr{break-inside:avoid}header,h2{break-after:avoid}}
-    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.11　 ${date}</span></header>
+    </style><main><header><span>MUSE　 /　 P2 + P3　 ·　 4AT DESIGN REVIEW</span><span>V7.12　 ${date}</span></header>
     <h1>${name} · 설계 검토</h1>
     <div class="band"><b>${title}</b><span>필수 조건 통과　${allowed.length} / ${rows.length}안</span></div>
     <h2><span>01　</span>후보 비교　·　목표 1단 ${num(v24.inp.target.i1,3)} / 4단 ${num(v24.inp.target.i4,3)}</h2>
@@ -29055,7 +29132,7 @@ three/build/three.module.js:
     const {winners}=rank68Rows(q.result.picks,q.mechanics,q.reportVehicles,quick68Config());
     const dialog=document.createElement('dialog');
     dialog.id='review68';dialog.setAttribute('aria-label','설계 검토 보고서');
-    dialog.innerHTML='<div><label>검토 대상 <select></select></label><button type="button">인쇄 · PDF 저장</button><button type="button">보고서 HTML</button><button type="button">닫기</button></div><p>인쇄 창에서 PDF로 저장을 선택하세요. A4 세로, 머리글과 바닥글 해제를 권장합니다.</p><iframe title="설계 검토 보고서 미리보기"></iframe>';
+    dialog.innerHTML='<div><label>검토 대상 <select></select></label><button type="button">인쇄 · PDF 저장</button><button type="button">파일 저장 · HTML</button><button type="button">닫기</button></div><p>인쇄 창에서 PDF로 저장을 선택하세요. 인쇄 창이 열리지 않으면 파일 저장 후 Chrome 또는 Safari에서 여세요.</p><iframe title="설계 검토 보고서 미리보기"></iframe>';
     const sel=dialog.querySelector('select'),frame=dialog.querySelector('iframe');
     const [print,save,close]=dialog.querySelectorAll('button');
     q.result.picks.forEach((p,i)=>sel.add(new Option(quick68Name(p),i)));
@@ -29072,7 +29149,7 @@ three/build/three.module.js:
       w.onafterprint=fit;fit();print.disabled=false;
     };
     sel.onchange=()=>{print.disabled=true;frame.srcdoc=report68Html(q,+sel.value)};
-    print.onclick=()=>frame.contentWindow.print();
+    print.onclick=()=>{try{frame.contentWindow.print()}catch{window.ask712('파일 저장 후 브라우저에서 인쇄해 주세요.','확인',true)}};
     save.onclick=()=>{
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([frame.srcdoc],{type:'text/html;charset=utf-8'}));
@@ -29469,12 +29546,13 @@ three/build/three.module.js:
         const plan=design68Check(d);
         const scope=plan.onlyFwd?'전륜 A/B/C만':d.design?'제원과 전륜 A/B/C, 4단 설계안':'구버전 제원과 포함된 설정';
         if(v24.search.running||optState.running)throw Error('탐색 종료 후 다시 불러오세요.');
-        if(!confirm('불러올 항목 · '+scope+'\n 저장하지 않은 해당 변경 사항을 교체하시겠습니까?'))return;
+        if(!await window.ask712('불러올 항목 · '+scope+'\n 저장하지 않은 해당 변경 사항을 교체하시겠습니까?'))return;
         const before=structuredClone(design68Snapshot());
         try{design68Apply(d,plan)}
         catch(e){design68Apply(before,design68Check(before));throw e}
         if(!plan.onlyFwd&&!impact68Base){impact68Base=impact68Read(d.design?.baseline);impact68Draw()}
         design68Message('불러오기 완료 · '+scope+(d.design?' · 후보 '+d.design.candidates.length+'개':''));
+        scheduleHandoff();
       }catch(e){design68Message('불러오기 실패 · '+(e instanceof SyntaxError?'JSON 문법을 확인하세요.':e.message||'파일 형식을 확인하세요.'))}
     };
   }
@@ -31764,7 +31842,7 @@ three/build/three.module.js:
         v24RenderResults();
       }
     });
-    panel.addEventListener("click",function(e){
+    panel.addEventListener("click",async function(e){
       var ap=e.target.closest("[data-v24-apply]");
       if(ap){ v24ApplyCandidate(parseInt(ap.dataset.v24Apply,10));
         return; }
@@ -31791,7 +31869,7 @@ three/build/three.module.js:
         if(act==="hevTow"||act==="hevSolo"){
           v24.inp.veh.towMass=act==="hevTow"?5000*.45359237:0;
         }else{
-          if(!confirm("차량·모터·목표 기어비와 감속비 탐색 범위를 제안 사양으로 변경하고 견인을 해제합니다. 엔진과 배터리 입력은 유지합니다. 적용하시겠습니까?"))return;
+          if(!await window.ask712("차량·모터·목표 기어비와 감속비 탐색 범위를 제안 사양으로 변경하고 견인을 해제합니다. 엔진과 배터리 입력은 유지합니다. 적용하시겠습니까?"))return;
           v24.inp=hev64Inputs(v24.inp,act==="hev3759"?3.759:3.510,false);
           // A single exact ratio can exclude every integer gear pair.
           var d=v24.inp.drive;
@@ -35667,16 +35745,16 @@ three/build/three.module.js:
   }
 
   v25Bind();
-  /* 초기 렌더는 검증 상태 정의 전이라 건너뛴 항목이 있어, 전체 정의 후 한 번 다시 검증한다.
-     V4.3: 컨셉 모델 초기화 뒤 핸드오프 JSON도 갱신해
-     concept_design_4speed 스냅샷이 처음부터 포함되게 한다.
-     V4.4: 모든 입력 복원이 끝난 이 지점에서야 보존해 둔 저장본
-     JSON 갱신을 허용한다(그 전 updateHandoff는 무시). */
-  setTimeout(function(){
-    hoRestoreDone=true;
-    if(typeof renderVerify==="function") renderVerify();
-    if(typeof updateHandoff==="function") updateHandoff();
-  },0);
+  // Verification starts only after renderer detection and input restoration.
+
+
+
+
+
+
+
+
+
 
   /* ================= ISO 3D 보기 =================
      2D와 같은 각도 상태(state.th / simp.th / rav.th)를 읽어 그리므로
@@ -35800,9 +35878,12 @@ three/build/three.module.js:
       ?Math.max(2,Math.min(16,Math.ceil(Math.abs(twistRate*width)/0.05)))
       :1;
     if(isSoft3D) steps=Math.max(2,Math.ceil(steps/2));
+    // View-only flag is absent from the dimensional verification geometry.
+    const lite=opts.displayA7&&(isSoft3D||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4);
+    if(lite&&twistRate)steps=Math.max(2,Math.ceil(steps/2));
     var g=new THREE.ExtrudeGeometry(shape,{depth:depth,steps:steps,
       bevelEnabled:true,bevelThickness:bv.t,bevelSize:bv.s,
-      bevelSegments:1,curveSegments:isSoft3D?24:56});
+      bevelSegments:1,curveSegments:lite?12:isSoft3D?24:56});
     g.translate(0,0,-depth/2);
     if(twistRate){
       var pos=g.attributes.position,nor=g.attributes.normal;
@@ -36357,7 +36438,7 @@ three/build/three.module.js:
     function fw(set,key){ return g[set].face[key]*k; }
     function gearOpts(key,rim){
       var d=g.dims[key];
-      return {tipR:d.tipR*sc,rootR:d.rootR*sc,exact:true,
+      return {tipR:d.tipR*sc,rootR:d.rootR*sc,exact:true,displayA7:true,
         outerR:d.rootR*sc+(rim||0),
         helix:{betaDeg:d.betaDeg,hand:d.hand,Rp:d.refPCD/2*sc}};
     }
@@ -36560,7 +36641,7 @@ three/build/three.module.js:
     tex.anisotropy=4;
     var sp=new THREE.Sprite(new THREE.SpriteMaterial(
       {map:tex,depthTest:false,transparent:true}));
-    var w=big?216:140;
+    var w=(big?216:140)*(innerWidth<=360 ? .75 : 1);
     sp.scale.set(w,w*112/340,1);
     sp.renderOrder=30;
     return sp;
@@ -36630,9 +36711,45 @@ three/build/three.module.js:
     }
     return list;
   }
+  // Keep the anchor dots attached during rotation. The names stay in reading order.
+  function compactLabels712(list){
+    gl.wrap.querySelectorAll(".gl-key712,.gl-dot712").forEach(n=>n.remove());
+    glLabels.visible=innerWidth>360;
+    gl.dots712=[];
+    const host=gl.wrap.parentElement;
+    if(glLabels.visible){host.style.removeProperty("--key-height712");return}
+    const legend=document.createElement("div");
+    legend.className="gl-key712";
+    list.forEach((l,i)=>{
+      const row=document.createElement("span"),num=document.createElement("b");
+      num.textContent=String(i+1);
+      row.append(num,document.createTextNode(l.text));legend.append(row);
+      const dot=num.cloneNode(true);dot.className="gl-dot712";dot.setAttribute("aria-hidden","true");
+      gl.wrap.append(dot);gl.dots712.push({dot,point:new THREE.Vector3(),x:0,y:0});
+    });
+    gl.wrap.append(legend);gl.legend712=legend;
+    host.style.setProperty("--key-height712",legend.offsetHeight+"px");
+  }
+  function placeDots712(){
+    if(glLabels.visible)return;
+    const dots=gl.dots712;
+    dots.forEach((d,i)=>{
+      const v=d.point.copy(glLabels.children[i].position).project(gl.camera);
+      d.x=Math.round((1+v.x)*gl.w/2);d.y=Math.round((1-v.y)*gl.h/2);
+      d.dot.hidden=Math.abs(v.z)>1||d.x<0||d.x>gl.w||d.y<0||d.y>gl.h;
+      if(d.dot.hidden)return;
+      d.x=Math.max(11,Math.min(gl.w-11,d.x));d.y=Math.max(11,Math.min(gl.h-56,d.y));
+      for(let j=0;j<i;j++){
+        const other=dots[j];
+        if(!other.dot.hidden&&Math.abs(other.x-d.x)<20&&Math.abs(other.y-d.y)<20)
+          d.y=other.y+(other.y+21>gl.h-56?-21:21);
+      }
+      d.dot.style.transform="translate("+(d.x-9)+"px,"+(d.y-9)+"px)";
+    });
+  }
   function updateLabels(){
     var list=currentLabels();
-    var key=activeMode+"|"+list.map(function(l){
+    var key=activeMode+(innerWidth<=360?"small"+gl.w:"large")+"|"+list.map(function(l){
       return l.text+"/"+l.kind+"/"+l.a.join(","); }).join("|");
     if(key===glLabelKey) return false;
     glLabelKey=key;
@@ -36647,6 +36764,7 @@ three/build/three.module.js:
       sp.position.set(l.a[0],l.a[1],l.a[2]);
       glLabels.add(sp);
     });
+    compactLabels712(list);
     return true;
   }
 
@@ -36734,9 +36852,11 @@ three/build/three.module.js:
     var camMoved=gl.controls.update();
     glCam[activeMode]=gl.camera.position.clone();
     if(!state.playing&&!rebuilt&&!labelsChanged&&!camMoved&&!gl.forceRender) return;
+    const force712=gl.forceRender;
     gl.forceRender=false;
     var t0=performance.now();
     gl.renderer.render(gl.scene,gl.camera);
+    if(force712||camMoved||labelsChanged||rebuilt)placeDots712();
     var dt=performance.now()-t0;
     gl.slowFrames=dt>70?(gl.slowFrames||0)+1:0;
     if(gl.slowFrames>=3&&gl.renderer.getPixelRatio()>1){
@@ -36857,7 +36977,92 @@ three/build/three.module.js:
     btn.addEventListener("click",function(){ setView3D(true); });
     setView3D(false);
   }
-  setTimeout(init3D,40);
+  // Only simulator controls are persisted. Downloaded handoffs own their initial state.
+  const resumeKey712="muse.simulator.resume.v1:"+location.pathname;
+  const standalone712=document.documentElement.hasAttribute("data-handoff712");
+  let ready712=false, saveTimer712, last712="";
+  const groups712=[
+    [state,"Zs Zr fixed input"],[dbl,"Zs Zr fixed input"],
+    [simp,"Zs Zrf Zrr fc dc ib lrb"],[rav,"set cc lc sc lb cb sb"],
+    [lep,"set a b e c d"],[cst,"c1 c2 b1 b2"],
+    [a7,["gear","rev",...A7_ELS,...Object.keys(A7_DEF)].join(" ")]
+  ];
+  function save712(){
+    if(!ready712||standalone712)return;
+    try{
+      const f=window.cxFwd.snapshot();
+      const camera={};
+      for(const [mode,v] of Object.entries(glCam))if(v)camera[mode]=v.toArray();
+      if(view3D&&gl)camera[activeMode]=gl.camera.position.toArray();
+      const value=JSON.stringify({mode:activeMode,view3D,camera,
+        controls:groups712.map(([obj,keys])=>keys.split(" ").map(k=>obj[k])),
+        counts:pinionCount,active:f.active,internal:f.plans.map(p=>p.internal)});
+      if(value!==last712){localStorage.setItem(resumeKey712,value);last712=value}
+    }catch{} // Storage can be denied in embedded and file viewers.
+  }
+  function queueSave712(){
+    if(!ready712||standalone712)return;
+    clearTimeout(saveTimer712);saveTimer712=setTimeout(save712,350);
+  }
+  function restore712(){
+    if(standalone712)return;
+    const saved=JSON.parse(localStorage.getItem(resumeKey712)||"null");
+    if(!saved||!Object.hasOwn(glDirty,saved.mode))return;
+    const f=window.cxFwd.snapshot();
+    f.active=saved.active;
+    f.plans=f.plans.map((p,i)=>({...p,internal:window.gear69.validate(saved.internal[i])}));
+    const validated=window.cxFwd.validate(f);
+    const rows=groups712.map(([obj,keys],i)=>{
+      const row={};
+      keys.split(" ").forEach((k,j)=>{
+        const v=saved.controls[i][j];
+        const ok=k==="set"?Number.isInteger(v)&&Object.hasOwn(i===3?RAV_SETS:LEP_SETS,v):
+          k==="gear"?typeof v==="string"&&Object.hasOwn(A7_GEARS,v):
+          k==="fixed"||k==="input"?["sun","carrier","ring"].includes(v)||k==="fixed"&&v==="lock":
+          k.startsWith("Z")?Number.isInteger(v)&&v>=8&&v<=200:typeof v==="boolean";
+        if(!ok)throw Error("Invalid simulator controls");
+        row[k]=v;
+      });
+      return row;
+    });
+    const [s,d,m,,,,a]=rows;
+    if([s,d].some(x=>x.fixed===x.input)||s.Zr<=s.Zs||d.Zr<=d.Zs||
+       m.Zrf<=m.Zs||m.Zrr<=m.Zs||a.Zr1<=a.Zs1||a.Zr2<=a.Zs2||a.Zr34<=Math.max(a.Zs3,a.Zs4))return;
+    groups712.forEach(([obj],i)=>Object.assign(obj,rows[i]));
+    for(const k of Object.keys(pinionCount)){
+      const n=saved.counts?.[k];if(Number.isInteger(n)&&n>=2&&n<=8)pinionCount[k]=n;
+    }
+    document.querySelectorAll(".asm-count").forEach(el=>el.value=pinionCount[el.dataset.pinion]);
+    buildGears();resyncRing();refresh();draw();
+    buildDbl();resyncDbl();dblRefresh();dblDraw();
+    buildSimp();resyncSimp();simpRefresh();simpDraw();
+    buildRav();resyncRav();ravRefresh();ravDraw();
+    buildLep();resyncLep();lepRefresh();lepDraw();
+    buildA7();resyncA7();a7SyncInputs();a7Refresh();a7Draw();
+    window.cxFwd.load(validated,true);
+    cstRefresh();cstDraw();
+    if(saved.mode!==activeMode)document.querySelector('.mode-main[data-mode="'+saved.mode+'"]').click();
+    if(gl){
+      for(const k of Object.keys(glDirty)){
+        const p=saved.camera?.[k];
+        if(Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&Math.hypot(...p)>0)
+          glCam[k]=new THREE.Vector3(...p);
+      }
+      if(saved.view3D===true)setView3D(true);
+    }
+  }
+  function visibleVerify712(){
+    if(ready712&&!$("tabData").hidden)renderVerify();
+  }
+  window.addEventListener("pagehide",save712);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)save712()});
+  setTimeout(()=>{
+    init3D();
+    try{restore712()}catch{} // Ignore corrupt or unavailable local state.
+    ready712=hoRestoreDone=true;
+    if(gl)gl.controls.addEventListener("change",queueSave712);
+    visibleVerify712();
+  },40);
 
   requestAnimationFrame(frame);
 })();
@@ -37147,6 +37352,14 @@ three/build/three.module.js:
     var mode=currentMode();
     if(mode===lastScopeMode)return;
     lastScopeMode=mode;
+    const nv=$("tabBtnNV"), blocked=["simpson","rav","lep"].includes(mode);
+    nv.disabled=blocked;
+    nv.setAttribute("aria-disabled",String(blocked));
+    nv.title=blocked?(MODE_NAMES[mode]||mode)+" 전용 NVH 분석 미지원":"NVH 분석";
+    nv.setAttribute("aria-label",nv.title);
+    nv.querySelector("span").textContent=blocked?"미지원":"위상 · 오더 · 공진";
+    if(current==="tabNV"&&blocked){showTab("tabMain");return}
+    if(current==="tabNV")window.nvLabApp?.draw();
     if(mainTools) mainTools.hidden=(mode==="a7"||mode==="cst");
     var kind=(mode==="cst"||mode==="a7")?mode:"other";
     TABS.forEach(function(t){
@@ -37184,6 +37397,7 @@ three/build/three.module.js:
   var scrollPos={}, current="tabMain";
   var scroller=document.querySelector(".wrap");
   function showTab(panelId){
+    if(panelId==="tabNV"&&$("tabBtnNV").disabled)return;
     scrollPos[current]=scroller?scroller.scrollTop:window.scrollY;
     current=panelId;
     TABS.forEach(function(t){
@@ -37226,7 +37440,7 @@ three/build/three.module.js:
 </script>
 
 <script>
-/* Codex FWD V7.11 — independent concept workspace. No storage or network. */
+/* Codex FWD V7.12 — independent concept workspace. No storage or network. */
 (()=>{
 'use strict';
 const root=document.getElementById('cxLab'), $=id=>root.querySelector('#cx'+id);
@@ -37750,7 +37964,7 @@ function exportCSV(){
   if(obj.search?.plan===i)for(const a of obj.search.candidates)write(a,JSON.stringify(a.t))
  });
  const quote=v=>{let s=String(v??'');if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const a=document.createElement('a');a.download='Codex_FWD_V7.11.csv';
+ const a=document.createElement('a');a.download='Codex_FWD_V7.12.csv';
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -37765,7 +37979,7 @@ function inputGroups(s,p){
 function draw(){
  const s=state.step,p=active();root.dataset.stage=s;plane=0;
  candidates=[];
- root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.11</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
+ root.innerHTML='<div class="cxHead"><div><small>CODEX　 /　 FWD　 ·　 V7.12</small><h2>전륜 4속 설계 검토</h2></div><div class="subRail80" data-track80="cx-plans">'+[...abc].map((a,i)=>'<button data-plan="'+i+'" aria-pressed="'+(i===state.active)+'">안 '+a+'</button>').join('')+'</div></div>'+
  '<button type="button" id="cxInternal" data-action="internal"></button>'+
  '<div class="cxNav" data-track80="cx-steps">'+steps.map((a,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===s)+'">'+(i+1)+' '+a+'</button>').join('')+'</div>'+
  '<p class="cxHint">'+hints[s]+'</p><div class="cxGrid"><div><div class="cxBar"><b>'+abc[state.active]+'안 · '+steps[s]+'</b><small id="cxCount"></small></div>'+
@@ -37791,7 +38005,7 @@ function restore(o){
 function say(t){msg=t;$('Msg').textContent=t}
 function save(){
  const obj=pack(),a=document.createElement('a');
- a.download='Codex_FWD_V7.11_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
+ a.download='Codex_FWD_V7.12_'+abc[state.active]+'_'+obj.saved.replace(/[^0-9]/g,'')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('A/B/C 스냅샷 다운로드 요청 · '+a.download)
 }
@@ -37823,11 +38037,11 @@ root.addEventListener('change',async({target:t})=>{
  say('변경됨 · 저장 전');if(permit())results()
  }
  if(t===$('File')&&t.files.length){
- try{const next=restore(JSON.parse(await t.files[0].text()));if(confirm('현재 A/B/C를 파일의 세 설계안으로 교체할까요?')){window.cxFwd.load(next)}}
+ try{const next=restore(JSON.parse(await t.files[0].text()));if(await window.ask712('현재 A/B/C를 파일의 세 설계안으로 교체할까요?')){window.cxFwd.load(next)}}
  catch{say('호환되지 않는 파일입니다. 기존 설계안을 유지합니다.')}t.value=''
  }
 });
-root.addEventListener('click',ev=>{
+root.addEventListener('click',async ev=>{
  const btn=ev.target.closest('button');if(!btn)return;
  const {action,step,plan:id,copy,pick}=btn.dataset;
  if(action!=='clear'&&!permit())return;
@@ -37850,8 +38064,8 @@ root.addEventListener('click',ev=>{
  if(step!=null)state.step=+step;
  else if(id!=null)return selectPlan(+id);
  else if(action==='internal'){document.querySelector('[data-home=motion]').click();document.getElementById('basis69').click();return}
- else if(copy!=null){if(!confirm(abc[copy]+'안을 현재 안으로 덮어쓸까요?'))return;capture();state.plans[copy]=JSON.parse(JSON.stringify(active()));msg=abc[copy]+'안에 복사했습니다.'}
- else if(action==='demo'||action==='clear'){if(!confirm('현재 안의 입력과 메모를 교체할까요?'))return;const internal=window.gear69.read();state.plans[state.active]=plan(action==='demo'?example:preset);active().internal=internal;msg=action==='demo'?'내장 예시입니다. 확정 전에는 판정을 보류합니다.':'초기 가정으로 복원했습니다.'}
+ else if(copy!=null){if(!await window.ask712(abc[copy]+'안을 현재 안으로 덮어쓸까요?'))return;capture();state.plans[copy]=JSON.parse(JSON.stringify(active()));msg=abc[copy]+'안에 복사했습니다.'}
+ else if(action==='demo'||action==='clear'){if(!await window.ask712('현재 안의 입력과 메모를 교체할까요?'))return;const internal=window.gear69.read();state.plans[state.active]=plan(action==='demo'?example:preset);active().internal=internal;msg=action==='demo'?'내장 예시입니다. 확정 전에는 판정을 보류합니다.':'초기 가정으로 복원했습니다.'}
  else if(pick!=null){for(const [k,x] of Object.entries(candidates[pick].t))if(active().values[k]!==x){active().values[k]=x;active().status[k]=1}msg='후보 적용 · 변경한 잇수와 각도는 가정입니다.'}
  else return;
  draw();if(step!=null)root.scrollIntoView({block:'start'})
@@ -37859,7 +38073,7 @@ root.addEventListener('click',ev=>{
 try{const o=JSON.parse(document.getElementById('handoff-data').textContent).codex_fwd;if(o?.plans)state=restore(o)}catch{msg='저장본 형식을 확인하세요. 기본 상태로 열었습니다.'}
 window.cxFwd={driveExample:{...example},pack,permit,validate:restore,
  snapshot,select:selectPlan,
- load(next){state=next;window.gear69.apply(active().internal);recent=null;candidates=[];msg='JSON 복원 완료 · 결과 재계산';draw()},
+ load(next,resuming=false){state=next;window.gear69.apply(active().internal);recent=null;candidates=[];msg=resuming?'마지막 잇수 복원':'JSON 복원 완료 · 결과 재계산';draw()},
  reset(){state=fresh();window.gear69.apply(active().internal);msg='';draw()}};
 window.gear69.apply(active().internal);
 draw()
@@ -38433,7 +38647,7 @@ function csv(){
  const hz=abs(g.m)*frequency;
  rows.push([snapshot().label,j+1,r.ratio,s.rpm,g.name,g.ext?g.z+'T / '+g.r+'T':teeth(g)+'T',g.m,abs(g.m*r.ratio),hz,2*hz,3*hz,g.ext?'':g.c*s.rpm,...[1,2,3].map(k=>{const h=g.ext?NaN:positions(g,i).H(g.z,k);return finite(h)?h:''}),s.mode===1?'concept':'kinematic']);
  }));
- const a=document.createElement('a');a.download='Codex_NVH_V7.11.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ const a=document.createElement('a');a.download='Codex_NVH_V7.12.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 // Scalable pitch-circle schematic. Angles clockwise from 12 o'clock.
 const ink='var(--nv-ink)',grid='var(--nv-grid)',blue='var(--nv-blue)',green='var(--nv-green)',purple='var(--nv-violet)',red='var(--nv-red)';
@@ -39024,17 +39238,17 @@ function exportReport(){
  const setup=bar(config+'　'+fmt(s.rpm,1)+' rpm　'+fmt(s.torque,1)+' N·m　'+sampling)+
  note('상한 '+s.max+' rpm · '+(s.relative&&s.cap?s.cap+' Hz':'주파수 제한 없음')+' · 시스템 공진 '+(s.relative&&s.resOn?s.resHz+' ± '+s.width+' Hz':'꺼짐'));
  const samples=model?card('워터폴 표본 · 토크 반영 후',tb(['배수','rpm','Hz',model.unit],model.grids.flatMap((grid,j)=>grid.map(r=>[j+1,fmt(r,2),fmt(r*model.m*(j+1)/60,2),fmt(model.value(r,j+1),6)])))):'';
- doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.11</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
+ doc.innerHTML='<h1>유성기어 NVH 분석 보고서 · V7.12</h1>'+setup+stats()+(s.mode===3?doubleGuide(choice,positions(choice,s.q),s.mirror?-1:1):'')+kine()+geometry()+phase()+side()+modal()+waterfall()+tracking()+samples+
  note('설계 검토용 추정입니다. 실제 진동과 소음 수준을 판단하려면 계측 자료가 필요합니다.');
  }finally{renderWater=saved}
  doc.querySelectorAll('button').forEach(b=>b.replaceWith(b.getAttribute('aria-pressed')==='true'?b.textContent:''));
  doc.querySelectorAll('input').forEach(e=>e.replaceWith(' '+e.value+' '));
  doc.querySelectorAll('details').forEach(e=>e.open=true);
  const css=[...document.querySelectorAll('style')].find(e=>e.textContent.includes('#nvLab .nvHead'))?.textContent||'';
- const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.11</title><style>'+css+
+ const html='<!doctype html><html lang="ko"><meta charset="utf-8"><title>NVH V7.12</title><style>'+css+
  'body{margin:4% auto;width:92%;max-width:1050px;font-family:system-ui;--ink:#183451;--line:#cedae3;--panel:white;--muted:#486077}#nvLab .nvBands .nvScroll,#nvLab .nvScroll{max-height:none;overflow:visible}#nvLab .nvBands th{position:static}#nvLab table{width:100%;min-width:0;font-size:11px}#nvLab th,#nvLab td{white-space:normal;overflow-wrap:anywhere;padding:4px}#nvLab svg{max-width:100%;break-inside:avoid}tr,article{break-inside:avoid}h3{break-after:avoid}thead{display:table-header-group}@media print{@page{size:A4;margin:12mm}body{width:100%;margin:0}#nvLab section{padding:6px}#nvLab .nvPair{display:block}}</style>'+doc.outerHTML+'</html>';
  const a=document.createElement('a');
- a.download='Codex_NVH_V7.11_Report.html';
+ a.download='Codex_NVH_V7.12_Report.html';
  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -39071,7 +39285,7 @@ function draw(){
  row=all[s.d];frequency=s.rpm/60;ratio=row?.ratio;output=s.output?abs(ratio):1;scope=s.output?'출력축':'입력축';
  pg=row?.sets.filter(g=>!g.ext)||[];if(!pg[s.q])s.q=0;choice=pg[s.q];
  const v=src.fwd.plans[src.fwd.active].values;
- const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.11</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
+ const header='<div class="nvHead"><div><small>CODEX　 /　 NVH　 V7.12</small><h2>유성기어 시스템 NVH 분석</h2></div>'+bar(names.map((t,i)=>button('mode',i,t,i===s.mode)).join(''))+'</div>';
  let html=header+(restoreWarning?'<p role="alert">저장본에 유효하지 않은 위상 설정이 있어 해당 그룹에 등간격과 균등 분담을 적용했습니다.</p>':'')+'<nav>'+tabs.map((t,i)=>button('tab',i,t,i===s.tab)).join('')+'</nav>'+specs();
  if(!row){root.innerHTML=html+note('잇수 1~500, 링 > 선 및 외측 피니언, 그룹 수 1~12의 정수를 입력하십시오.');groupNvChoices80(root);return}
  const p=row.sets.find(g=>g.name==='P–M'),p3=p&&abs(p.u);
